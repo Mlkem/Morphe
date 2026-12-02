@@ -131,7 +131,7 @@ provide privacy.
 ## Patch catalog
 
 <!-- PATCHES_START -->
-> **[v1.0.0-dev.57](https://github.com/Mlkem/Morphe/releases/tag/v1.0.0-dev.57)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;49 patches total
+> **[v1.0.0-dev.58](https://github.com/Mlkem/Morphe/releases/tag/v1.0.0-dev.58)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;49 patches total
 <details>
 <summary>📦 Zoom Earth&nbsp;&nbsp;•&nbsp;&nbsp;7 patches</summary>
 <br>
@@ -399,7 +399,7 @@ provide privacy.
 
 | 🧪&nbsp;3.47.0 | 🧪&nbsp;3.46.0 | 🧪&nbsp;3.45.0 | 🧪&nbsp;3.44.0 | 🧪&nbsp;3.42.0 |
 | :---: | :---: | :---: | :---: | :---: |
-|  | Google Play release. Patching the original 3.46.0 XAPK and selecting CrossFit on a phone still need verification. |  |  |  |
+| Build 1850442830 was verified on ARM64 and 32-bit ARM. Select the original XAPK for your device. Class selection on a signed-in phone still needs testing. | Google Play release. Patching the original 3.46.0 XAPK and selecting CrossFit on a phone still need verification. |  |  |  |
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|

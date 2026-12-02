@@ -124,7 +124,7 @@
     },
     "com.oceanwing.battery.cam": {
       "name": "Anker eufy",
-      "revision": "99000fc18df60297666c0acf06c25a4fe8c3666f7338507f8049781afb520222",
+      "revision": "55666316db89a66ff96a6fc35fe726f3c152c087750d1cf20bdda3bda152b702",
       "supportedVersions": [
         "6.1.40_33274",
         "6.1.32_32827",
@@ -156,7 +156,7 @@
     },
     "com.pushpress.memberportal": {
       "name": "PushPress Members",
-      "revision": "6d4b90a4cc08d83c12deec9815bd61891f05d4f46c0c3237be88a531f27baf41",
+      "revision": "9e32bea2ca15b4a4e41d307b8bc9457a99a801bd2f1856260b31c490c616a682",
       "supportedVersions": [
         "3.47.0",
         "3.46.0",
@@ -236,9 +236,8 @@
       }
     }
   },
-  "generatedAt": "2026-12-02T13:04:12.352683+00:00",
-  "releaseUrl": "https://github.com/Mlkem/Morphe/releases/tag/v1.0.0-dev.57",
-  "releaseVersion": "1.0.0-dev.57",
-  "schema": 1,
-  "upstreamCheckedAt": "2026-12-02T13:54:00.346098+00:00"
+  "generatedAt": "2026-12-02T14:05:15.874253+00:00",
+  "releaseUrl": "https://github.com/Mlkem/Morphe/releases/tag/v1.0.0-dev.58",
+  "releaseVersion": "1.0.0-dev.58",
+  "schema": 1
 }

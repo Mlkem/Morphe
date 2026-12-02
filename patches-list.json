@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.0.0-dev.57",
+  "version": "1.0.0-dev.58",
   "patches": [
     {
       "name": "100 Zoom Earth favourites",
@@ -228,7 +228,7 @@
         {
           "packageName": "com.oceanwing.battery.cam",
           "name": "Anker eufy",
-          "description": "Use the original bundle including its asset pack and the native splits for your device. ARM64 verified on 6.1.32; 6.1.40 verified on armeabi-v7a. Phone testing pending.",
+          "description": "Use the full original bundle with its asset pack. On 6.1.40, the APKMirror bundle was verified for ARM64 and the APKPure XAPK for 32-bit ARM. Camera and notification tests are pending.",
           "apkFileType": "APKM",
           "appIconColor": null,
           "signatures": null,
@@ -864,7 +864,7 @@
         {
           "packageName": "com.oceanwing.battery.cam",
           "name": "Anker eufy",
-          "description": "Use the original bundle including its asset pack and the native splits for your device. ARM64 verified on 6.1.32; 6.1.40 verified on armeabi-v7a. Phone testing pending.",
+          "description": "Use the full original bundle with its asset pack. On 6.1.40, the APKMirror bundle was verified for ARM64 and the APKPure XAPK for 32-bit ARM. Camera and notification tests are pending.",
           "apkFileType": "APKM",
           "appIconColor": null,
           "signatures": null,
@@ -912,7 +912,7 @@
         {
           "packageName": "com.oceanwing.battery.cam",
           "name": "Anker eufy",
-          "description": "Use the original bundle including its asset pack and the native splits for your device. ARM64 verified on 6.1.32; 6.1.40 verified on armeabi-v7a. Phone testing pending.",
+          "description": "Use the full original bundle with its asset pack. On 6.1.40, the APKMirror bundle was verified for ARM64 and the APKPure XAPK for 32-bit ARM. Camera and notification tests are pending.",
           "apkFileType": "APKM",
           "appIconColor": null,
           "signatures": null,
@@ -1604,7 +1604,7 @@
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": null,
-              "description": null
+              "description": "Build 1850442830 was verified on ARM64 and 32-bit ARM. Select the original XAPK for your device. Class selection on a signed-in phone still needs testing."
             },
             {
               "version": "3.46.0",
