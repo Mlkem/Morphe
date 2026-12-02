@@ -5,6 +5,8 @@ This is opt-in and experimental. Enable experimental app versions in Morphe.
 
 ## Input and installation
 
+On December 2, 2026, Canadian Google Play listed 7.1.10. APKMirror published 7.2.21 on November 30, and the ARM64 APKPure archive identifies itself as 7.2.21 (2012282418). The released patch still targets 7.1.6. [Canadian Google Play](https://play.google.com/store/apps/details?id=com.songsterr&hl=en&gl=CA) · [7.2.21 APK variants](https://www.apkmirror.com/apk/songsterr/songsterr-guitar-tabs-chords/songsterr-guitar-tabs-chords-7-2-21-release/)
+
 - Package: `com.songsterr`; version **7.1.6**, code **2012282388**; Android 12L/API 32 or newer.
 - Use the supplied original `com.songsterr.apk`. Despite its filename, it is a
   split archive containing `base.apk`, ARM64 native libraries, English and Thai

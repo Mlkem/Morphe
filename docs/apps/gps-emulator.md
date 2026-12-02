@@ -4,6 +4,8 @@
 code 336**, Android 10/API 29 or later. It is opt-in and experimental until phone
 testing passes.
 
+On December 2, 2026, Canadian Google Play listed 3.40. APKMirror lists 3.40 (340) from November 20. APKPure also serves an older 13.28 APK (1328). Its manifest identifies the same package, and its signing certificate matches the developer certificate listed for 3.40. The higher build number belongs to the earlier upload. [Canadian Google Play](https://play.google.com/store/apps/details?id=com.rosteam.gpsemulator&hl=en&gl=CA) · [3.40 APK variants](https://www.apkmirror.com/apk/digitools-uy/gps-emulator/gps-emulator-3-40-release/) · [13.28 history](https://gps-emulator.uptodown.com/android/versions)
+
 ## Install and update
 
 1. Refresh the existing **mlkemac patches** `dev` source in Morphe and enable

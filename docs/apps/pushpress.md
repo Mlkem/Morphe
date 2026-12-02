@@ -8,6 +8,7 @@ Use the original PushPress Members XAPK. Morphe Desktop rebuilt the 3.47.0 XAPK 
 - Package: `com.pushpress.memberportal`
 - Versions targeted: `3.47.0`, `3.46.0`, `3.45.0`, `3.44.0`, `3.42.0` (all experimental)
 - 3.47.0 XAPK SHA-256: `39141f5d19e7242b852ef9452ecb3d87d0b55e4f6398235e12cc8beb744e955f`
+- On December 2, 2026, the APKPure 3.47.0 download (1850442830) contained the `armeabi-v7a` split for 32-bit ARM. A 3.47.0 ARM64 patch build remains unverified. [PushPress Members APK](https://apkpure.net/pushpress-members/com.pushpress.memberportal)
 - Earlier inputs inspected: 3.42.0 (`1780597459`, arm64-v8a) and 3.45.0 (`1850257266`, armeabi-v7a)
 - Patch name in Morphe: **Workouts: force CrossFit class**
 
