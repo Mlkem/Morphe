@@ -1,3 +1,9 @@
+## [1.0.0-dev.57](https://github.com/Mlkem/Morphe/compare/v1.0.0-dev.56...v1.0.0-dev.57) (2026-12-02)
+
+### ✨ New Features
+
+* support Niagara 1.16.40 and Gboard 18.8.2 beta and check every Canadian Play listing ([239d73e](https://github.com/Mlkem/Morphe/commit/239d73e58c1ebe618dbd0e7467a9f56aadb487af))
+
 ## [1.0.0-dev.56](https://github.com/Mlkem/Morphe/compare/v1.0.0-dev.55...v1.0.0-dev.56) (2026-11-27)
 
 ### 🚀 Updated App Support

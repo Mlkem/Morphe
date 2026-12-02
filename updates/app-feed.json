@@ -2,8 +2,9 @@
   "apps": {
     "bitpit.launcher": {
       "name": "Niagara Launcher",
-      "revision": "089aa2e7dddcd66139c839c339ac53a3af2e425ebaaf70666b03ab91bd42550b",
+      "revision": "fe06f1e84e00346142ba9ad5b2c4fc167f9ddc28e576705533851f423adaea09",
       "supportedVersions": [
+        "1.16.40",
         "1.16.39",
         "1.16.38",
         "1.16.37"
@@ -73,10 +74,11 @@
     },
     "com.google.android.inputmethod.latin": {
       "name": "Gboard",
-      "revision": "0c8f6c2ae362900b54e4088c07252c334efe10e50df27d9fc4f65136c6f8b3e2",
+      "revision": "c2a4445120e3f04eb6e318754d17aff1d74a627138ee044e15f46b52f5b0a840",
       "supportedVersions": [
         "18.6.10.1002251336-release-arm64-v8a",
         "18.6.7.1002251336-release-arm64-v8a",
+        "18.8.2.1022711984-beta-arm64-v8a",
         "18.8.0.1022711984-beta-arm64-v8a",
         "18.5.4.993608717-release-arm64-v8a"
       ],
@@ -234,9 +236,8 @@
       }
     }
   },
-  "generatedAt": "2026-11-27T09:48:09.951793+00:00",
-  "releaseUrl": "https://github.com/Mlkem/Morphe/releases/tag/v1.0.0-dev.56",
-  "releaseVersion": "1.0.0-dev.56",
-  "schema": 1,
-  "upstreamCheckedAt": "2026-12-02T12:54:25.698510+00:00"
+  "generatedAt": "2026-12-02T13:04:12.352683+00:00",
+  "releaseUrl": "https://github.com/Mlkem/Morphe/releases/tag/v1.0.0-dev.57",
+  "releaseVersion": "1.0.0-dev.57",
+  "schema": 1
 }
