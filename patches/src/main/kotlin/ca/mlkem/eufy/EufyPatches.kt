@@ -20,7 +20,7 @@ private val hookSuffixes = mapOf(
 private const val HOOK = "Lca/mlkem/eufy/CameraOnly;"
 private val eufy = Compatibility(
     name = "Anker eufy", packageName = PACKAGE, apkFileType = ApkFileType.APKM,
-    description = "Use the original bundle including its asset pack and the native splits for your device. ARM64 verified on 6.1.32; 6.1.40 verified on armeabi-v7a. Phone testing pending.",
+    description = "Use the full original bundle with its asset pack. On 6.1.40, the APKMirror bundle was verified for ARM64 and the APKPure XAPK for 32-bit ARM. Camera and notification tests are pending.",
     targets = hookSuffixes.keys.map { AppTarget(version = it, isExperimental = true, minSdk = 29) }
 )
 

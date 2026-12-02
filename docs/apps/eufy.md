@@ -8,9 +8,11 @@ and binary-checked 6.1.30_32823 (32823) APKMirror bundles use the same package,
 
 | Input | Desktop patch result | Device architecture |
 | --- | --- | --- |
-| [6.1.32_32827 complete APKM](https://www.apkmirror.com/apk/anker/anker-eufy/anker-eufy-6-1-32_32827-release/anker-eufy-6-1-32_32827-android-apk-download/) | All three options patched together. The 12 UI resource IDs match build 32823. | ARM64 output verified. Use this input for Galaxy S26 Ultra. |
+| [6.1.32_32827 complete APKM](https://www.apkmirror.com/apk/anker/anker-eufy/anker-eufy-6-1-32_32827-release/anker-eufy-6-1-32_32827-android-apk-download/) | All three options patched together. The 12 UI resource IDs match build 32823. | Earlier verified ARM64 input. |
 | [6.1.40_33274 APKPure XAPK](https://apkpure.net/eufy-security/com.oceanwing.battery.cam/download/6.1.40_33274) | All three options patched together. The patch uses a new table for the 12 UI resource IDs. | The checked XAPK and its patched output contain 32-bit ARM libraries. |
-| [6.1.40_33274 APKMirror bundle](https://www.apkmirror.com/apk/anker/anker-eufy/anker-eufy-6-1-40_33274-release/anker-eufy-6-1-40_33274-android-apk-download/) | Published November 24, after the previous patch tests. This input still needs a complete ARM64 patch build. | The listing includes both `arm64-v8a` and `armeabi-v7a` splits. |
+| [6.1.40_33274 APKMirror bundle](https://www.apkmirror.com/apk/anker/anker-eufy/anker-eufy-6-1-40_33274-release/anker-eufy-6-1-40_33274-android-apk-download/) | All three options rebuilt together. The six expected calls cover both Activity creation paths. All 3,168 original assets and retained libraries passed the content check. | Select the complete APKM and retain `arm64-v8a` for an ARM64 phone. |
+
+The 6.1.40 APKMirror input has SHA-256 `f33a7262b2cadda621a0ad9da0ad7199dc2a211e609a8227006e168f9ff661a1`. All 37 APK signatures matched Anker’s certificate. The encrypted payload and the original secondary DEX files were byte-identical after patching. Camera streaming and notification delivery still need testing with a real camera account.
 
 The original bases have the Anker signing certificate listed below. The asset pack, native libraries and both hook paths were checked after patching. Camera login, streaming and notifications still need a device test.
 
