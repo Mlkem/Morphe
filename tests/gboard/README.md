@@ -18,6 +18,8 @@ javac -cp "$MORPHE_JAR" -d "$TEST_CLASSES" tests/gboard/VerifyGboard.java
 java -Xmx4g -cp "$MORPHE_JAR:$TEST_CLASSES" VerifyGboard "$STOCK_APK" "$SOLO_APK"
 ```
 
+For the 18.8.2 ARM64 beta APKM, add `--disable-purge` to the Morphe patch command to retain its merged input. Run `VerifyGboard --beta-18.8.2 <merged-input.apk> <patched-output.apk>` to check the beta method names, popup behavior and stock payloads.
+
 For composition, build a baseline with all named patches from
 `jasonwu1994/Gboard-patches` v4.2.0-dev.2. Build a second APK from the same stock
 input with the identical selection plus this patch from the mlkemac bundle.

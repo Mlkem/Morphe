@@ -16,6 +16,27 @@ class FeedTests(unittest.TestCase):
   for page in ['no metadata',self.page('test.app','Varies with device'),self.page('test.app',None),'AF_initDataCallback({key: data:[']:
    self.assertIsNone(refresh.play_version(page,'test.app'))
  def test_reviews_are_not_versions(self):self.assertIsNone(refresh.play_version('Review version 99.0','test.app'))
+ def test_short_listing_before_full_listing(self):
+  short=[None]*78
+  short[77]=['test.app']
+  page="AF_initDataCallback({key: 'ds:7', data:"+json.dumps([None,[None,None,short]])+"});"
+  self.assertEqual('1.4',refresh.play_version(page+self.page('test.app','1.4'),'test.app'))
+ def test_store_date_without_version(self):
+  page=self.page('test.app',None)
+  data=json.loads(page.split('data:',1)[1].split(', sideChannel:',1)[0])
+  data[1][2][145]=[['Nov 24, 2026',[1795530717,828000000]]]
+  page='AF_initDataCallback({key: \'ds:8\', data:'+json.dumps(data)+', sideChannel: {}});'
+  self.assertEqual({'listedUpdatedOn':'Nov 24, 2026'},refresh.play_metadata(page,'test.app'))
+  self.assertEqual({},refresh.play_metadata(page,'other.app'))
+ def test_niagara_publisher_and_store_are_independent(self):
+  with patch.object(refresh,'fetch',side_effect=[self.page('bitpit.launcher','1.16.39'),'{"tag_name":"v1.16.40"}']):
+   result=refresh.check('bitpit.launcher')
+  self.assertEqual(('GitHub','1.16.40'),(result['source'],result['version']))
+  self.assertEqual(('Google Play','1.16.39'),(result['playStore']['source'],result['playStore']['version']))
+  with patch.object(refresh,'fetch',side_effect=[self.page('bitpit.launcher','1.16.39'),OSError()]):
+   result=refresh.check('bitpit.launcher')
+  self.assertEqual('unavailable',result['status'])
+  self.assertEqual('ok',result['playStore']['status'])
  def test_source_revisions_isolate_apps(self):
   before=catalog.revisions();p=ROOT/'extensions/canada/src/main/java/revision_test.tmp'
   try:

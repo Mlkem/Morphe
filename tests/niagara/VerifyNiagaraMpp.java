@@ -98,17 +98,34 @@ public final class VerifyNiagaraMpp {
         int proOverrides = 0;
         boolean build38 = before.containsKey("Lb/P7sI5PMvmtbovH;->Idx11cNZ15(Ljava/util/Set;Ljava/util/Set;Ljava/util/Set;)V");
         boolean build39 = before.containsKey("Lb/w4WGCoktdFYv3;->uVRhIfvQNmY(Ljava/util/Set;Ljava/util/Set;Ljava/util/Set;)V");
-        record Host(String controller, String changed, String feedChanged, String settings, String readyField, String query) {}
+        boolean build40 = before.containsKey("Lb/EzVhw1ShBcPosDl6ukTNb;->eSJGrvKPBPitfKIQMS3pC(Ljava/util/Set;Ljava/util/Set;Ljava/util/Set;)V");
+        record Host(String controller, String changed, String feedChanged, String settings, String readyField,
+                    String query, String callback, String read, String context) {}
         Host host;
-        if (build39) {
+        if (build40) {
+            host = new Host("Lb/EzVhw1ShBcPosDl6ukTNb;", "eSJGrvKPBPitfKIQMS3pC", "j2WwaX5R2WwdL",
+                "Lb/bGYfEVZdsCJ8crKdUheYBk;", "hDwx6njjQ8zMYlfRVZNs:Lb/ns5iRMrraeYoKbqhPCj41AE2Pg;", "Lb/WKWcZn0V1Mj6IBWjoxV7rX;",
+                "HppBWM4HaruFCW9tnH74Z7a(Ljava/lang/Object;)Ljava/lang/Object;",
+                "Lb/Z4zNZI2x9eHgzRlperD5hluS;->MvWg2UJfvpqZ1TQACM1oNW7w1gG(Lb/UmUR7lJ6M8CANDaObLKaAaZSAjf;ZZLb/XYRH1wYyjhHEAaRrJynST;)Ljava/lang/Object;",
+                "Lb/aHm79zCOqEup0;->mes4Vat1ymKaWQzpBHUn85btsVa()Lb/olZa74Kz3ydE1SHYlu0uQ1dY;");
+        } else if (build39) {
             host = new Host("Lb/w4WGCoktdFYv3;", "uVRhIfvQNmY", "hNAqVksS9ZOZ3L5wJi5pcqXB504JD",
-                "Lb/U7jH06DMrqjf561W7O;", "zPhBZvc6VO2PXx:Lb/pjQisL2N2t;", "Lb/JCqii6JDK9yGAkw;");
+                "Lb/U7jH06DMrqjf561W7O;", "zPhBZvc6VO2PXx:Lb/pjQisL2N2t;", "Lb/JCqii6JDK9yGAkw;",
+                "XOSX1MBUj1ZIzW(Ljava/lang/Object;)Ljava/lang/Object;",
+                "Lb/SXY0ZyEdzqENh;->aYPVRbn04J9qv(Lb/VwJRhBfgfGcviUyGVBjIDw9V7eJ;ZZLb/fiZMauRwmR6;)Ljava/lang/Object;",
+                "Lb/IFLD1qeGGFwZx5YNqHIFKRallE;->GY6UUxPTegIYX()Lb/OzzD4kHTZ3GQW9q5krL;");
         } else if (build38) {
             host = new Host("Lb/P7sI5PMvmtbovH;", "Idx11cNZ15", "dAqlsNOBOcwBdqab2iL3pe",
-                "Lb/Il9nLZSTco0tqHmWDubcE1UH7VJH;", "VJE51uPIoecJiKg0wuKHpmyliYfu:Lb/Qqn68ODSFrckn;", "Lb/B9ZYK85o3JvPks7of8tnbXtcon3IV;");
+                "Lb/Il9nLZSTco0tqHmWDubcE1UH7VJH;", "VJE51uPIoecJiKg0wuKHpmyliYfu:Lb/Qqn68ODSFrckn;", "Lb/B9ZYK85o3JvPks7of8tnbXtcon3IV;",
+                "Mp48tfHH45TRNN7q3taBNtTIbX(Ljava/lang/Object;)Ljava/lang/Object;",
+                "Lb/FdG6xMzPSaymcSpktNphRSSpiuQd;->jWvXewWdTvbuXsq9m9mUy(Lb/oF4VPGelezQL5RhSUQALi0;ZZLb/Gt2e7OqBn9CvfhW;)Ljava/lang/Object;",
+                "Lb/T3aZigmfOFNniS;->tmvaFiZ3YIQF7MAEfYHiQR52ffC()Lb/IdZUlMXZV6Pp17XJ;");
         } else {
             host = new Host("Lb/uXEn98dBZyHFNcs4SNt;", "QkO0iYBXnHfGs", "i31xkztVRqgXM6VmkhJG3j1ad1OM",
-                "Lb/rkhpNkl4D1;", "uP3MjWikAhbpaogvi8rIfV8OZg4pk:Lb/naks8ZxpaWirE;", "Lb/qBlsmBnzmgtZe0gU3u2b;");
+                "Lb/rkhpNkl4D1;", "uP3MjWikAhbpaogvi8rIfV8OZg4pk:Lb/naks8ZxpaWirE;", "Lb/qBlsmBnzmgtZe0gU3u2b;",
+                null,
+                null,
+                null);
         }
         String controller = host.controller(), changed = host.changed(), feedChanged = host.feedChanged();
         String settings = host.settings(), readyField = host.readyField();
@@ -165,13 +182,9 @@ public final class VerifyNiagaraMpp {
             check(added.startsWith(EXTENSION)||added.startsWith(UPDATES), "Unexpected class/stub packaged: "+added);
         String bridge="Lca/mlkem/niagara/NativeContinuation;-><init>(Lca/mlkem/niagara/NativeBridge$Done;)V";
         check(after.containsKey(bridge)==auto, "Auto-folder extension only included when selected");
-        if (auto && (build38 || build39)) {
-            String callback = build39 ? "XOSX1MBUj1ZIzW(Ljava/lang/Object;)Ljava/lang/Object;" : "Mp48tfHH45TRNN7q3taBNtTIbX(Ljava/lang/Object;)Ljava/lang/Object;";
-            check(after.containsKey(EXTENSION+"NativeContinuation;->"+callback), "Host continuation override");
-            String read = build39 ? "Lb/SXY0ZyEdzqENh;->aYPVRbn04J9qv(Lb/VwJRhBfgfGcviUyGVBjIDw9V7eJ;ZZLb/fiZMauRwmR6;)Ljava/lang/Object;"
-                                  : "Lb/FdG6xMzPSaymcSpktNphRSSpiuQd;->jWvXewWdTvbuXsq9m9mUy(Lb/oF4VPGelezQL5RhSUQALi0;ZZLb/Gt2e7OqBn9CvfhW;)Ljava/lang/Object;";
-            String context = build39 ? "Lb/IFLD1qeGGFwZx5YNqHIFKRallE;->GY6UUxPTegIYX()Lb/OzzD4kHTZ3GQW9q5krL;"
-                                     : "Lb/T3aZigmfOFNniS;->tmvaFiZ3YIQF7MAEfYHiQR52ffC()Lb/IdZUlMXZV6Pp17XJ;";
+        if (auto && host.read() != null) {
+            check(after.containsKey(EXTENSION+"NativeContinuation;->"+host.callback()), "Host continuation override");
+            String read = host.read(), context = host.context();
             check(before.containsKey(read) && before.containsKey(context), "Native database and coroutine contracts");
             Set<String> extensionStrings = new HashSet<>();
             for (Method m : after.values()) {

@@ -26,7 +26,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        version: ['1.16.38', '1.16.39']
+        version: ['1.16.38', '1.16.39', '1.16.40']
     env:
       NIAGARA_VERSION: ${{ matrix.version }}
     steps:

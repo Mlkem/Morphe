@@ -19,6 +19,7 @@ private const val PREVIOUS = "18.5.4.993608717-release-arm64-v8a"
 private const val CURRENT = "18.6.7.1002251336-release-arm64-v8a"
 
 private const val BETA = "18.8.0.1022711984-beta-arm64-v8a"
+private const val BETA_1882 = "18.8.2.1022711984-beta-arm64-v8a"
 
 private data class PopupBindings(
     val actionType: String,
@@ -44,6 +45,19 @@ private data class KeyboardBindings(
     val sharedReturn: Boolean = true
 )
 
+private val betaBindings = KeyboardBindings(
+    manager = "Lafri;", resolver = "Lafrp;", support = "aF", auto = "aq", oneHanded = "aI",
+    shortcut = "em", shortcutArg = "Laeuj;", setter = "aG", modeGetter = "ad", contextGetter = "t",
+    flagHolder = "Lafvg;", flagType = "Ladfh;", settings = "Lafvk;", options = "Lcka;",
+    eligibility = "Lafqt;->d(Landroid/content/Context;Lahws;)Z",
+    popup = PopupBindings(
+        actionType = "Lagkl;", listType = "Lauaz;", entry = "Lagmb;",
+        exactLookup = "a", fallbackLookup = "b", actionsField = "g",
+        typeField = "d", entriesField = "e", codeField = "d"
+    ),
+    boundsField = "K", optionsField = "w"
+)
+
 private val bindings = mapOf(
     "18.6.10.1002251336-release-arm64-v8a" to KeyboardBindings(
         manager = "Lsxu;", resolver = "Lsxy;", support = "ar", auto = "af", oneHanded = "au",
@@ -59,18 +73,8 @@ private val bindings = mapOf(
         eligibility = "Lpkk;->d(Landroid/content/Context;Lqpn;)Z",
         popup = PopupBindings(actionType = "Lpuc;", listType = "Lwhe;", entry = "Lpva;")
     ),
-    BETA to KeyboardBindings(
-        manager = "Lafri;", resolver = "Lafrp;", support = "aF", auto = "aq", oneHanded = "aI",
-        shortcut = "em", shortcutArg = "Laeuj;", setter = "aG", modeGetter = "ad", contextGetter = "t",
-        flagHolder = "Lafvg;", flagType = "Ladfh;", settings = "Lafvk;", options = "Lcka;",
-        eligibility = "Lafqt;->d(Landroid/content/Context;Lahws;)Z",
-        popup = PopupBindings(
-            actionType = "Lagkl;", listType = "Lauaz;", entry = "Lagmb;",
-            exactLookup = "a", fallbackLookup = "b", actionsField = "g",
-            typeField = "d", entriesField = "e", codeField = "d"
-        ),
-        boundsField = "K", optionsField = "w"
-    ),
+    BETA_1882 to betaBindings,
+    BETA to betaBindings,
     PREVIOUS to KeyboardBindings(
         manager = "Lpqw;", resolver = "Lpra;", support = "aq", auto = "ae", oneHanded = "at",
         shortcut = "fV", shortcutArg = "Lpev;", setter = "ag", modeGetter = "G", contextGetter = "H",
@@ -96,7 +100,11 @@ val disableGboardFloatingKeyboard = bytecodePatch(
         name = "Gboard", packageName = PACKAGE, apkFileType = ApkFileType.APK,
         description = "Optional add-on for stock ARM64 Gboard. Can be selected with " +
             "the standard Gboard patches, including GboardWu package rename, in one run.",
-        targets = bindings.keys.map { AppTarget(version = it, isExperimental = true, minSdk = 26) }
+        targets = bindings.keys.map {
+            if (it == BETA_1882) AppTarget(version = it, versionCodes = mapOf(SupportedAbi.ARM64_V8A to 176124990),
+                isExperimental = true, minSdk = 32, description = "Tested with the complete ARM64 APKM for Android 12L+.")
+            else AppTarget(version = it, isExperimental = true, minSdk = 26)
+        }
     ))
     execute {
         val version = packageMetadata.versionName

@@ -120,14 +120,70 @@ private val names39 = mapOf(
     "zb6WeGAkeFk01GxkRZTwjyHAD" to "iJIAAuVzJo9UdDTFoRcd",
 )
 
+private val names40 = mapOf(
+    "BLDdEWAqgmSgtBKrBHAE" to "HhOrfXl6ssk5jsBTZo7",
+    "C07CQRD69zoXzbLCDIVboCy" to "NVWQvD8H2vJcbyV7SixvZuivwhwJ",
+    "CGIzpDMt4IosrEXJSXs" to "h2x83uHUmFV6",
+    "DXrRefnGncAQzaLktSL" to "qWLvknHPTgigc4oOqvMO4t49g36",
+    "DwJZVMROBU3p2KDNJ9D" to "oeyCZl0b08TfSDqdHSFIOQg",
+    "F0o2ptD8ZHQLbx1bWQj" to "Sgjau53mADAPvV6zVy3PjEAw",
+    "F0zsLmDyNP46xTEokim0" to "SwIPupdz02qZhJFBo990",
+    "H6XY97VfBd" to "DgyN9lnKtoT6hEa",
+    "I60ZWJ2JJQswp5ncJqdmpckTw" to "jCuqD6hCiDGlVAniIxMz1mo",
+    "JEUXUvcuL2jZkaA3lVI" to "nLtvUKTLD6Vy",
+    "JgVnxRSDpXD" to "iWtqNgLAMy87syTfheLcgW7FJA",
+    "L9Z5UBTfh8XASMAYBb" to "HppBWM4HaruFCW9tnH74Z7a",
+    "Oi8EEimW6PCnY9wobOiEmnRL" to "Qp0nBYJwFjZYZ",
+    "QkO0iYBXnHfGs" to "eSJGrvKPBPitfKIQMS3pC",
+    "R22npmuNnAlm" to "yvDYRE8RFSS00l",
+    "RIsor1V85WbjA" to "jzBRQYMJd67zEEjDNkHlcJRDjXM",
+    "S3wX241M0r7dtme" to "GOH1h0KtRtc1MgKsPjOORsh91i",
+    "SVteKkH3agn3HfStY" to "tXImttBL8a6bpJjmBqBF55iDjBMc",
+    "T6TlZjUmR83SSjbLrA" to "YKf3MnZC0GhTAGJPm6cog5iG",
+    "UmorjzOdXluhk2" to "aHm79zCOqEup0",
+    "X8JK6Afqhu3Jnzb1WcuD" to "sdjM91oI9CDKgH4Vbcs",
+    "XsWJYGAdKRv0cKLyNiHqk" to "IvFeSsnXDosPH9fNYr9A191IO3VR",
+    "XxI9Vaz7yJV4E1n" to "jdB8DaXeII",
+    "bU2em0LRuS4u53QWXuuK" to "J3garr9FyiOnXrO",
+    "cZSAj6Yk6k2hoQSAAr0pYx9S" to "zUHA7GOuuHRE",
+    "dumwb6g03n1L1jCMzP9" to "fTPqC5whaMCY2",
+    "e7kYwfpmdAKwqffy3DHfqSmX" to "olZa74Kz3ydE1SHYlu0uQ1dY",
+    "fkQ3p3udaQCrDLpFpQUM2PoTI" to "a1UfWX6EIsF3GBsF",
+    "fu2rtCCigf7Xb3nmMK7yTDWm" to "qco27BdI3wbl",
+    "i31xkztVRqgXM6VmkhJG3j1ad1OM" to "j2WwaX5R2WwdL",
+    "jKmfyue9uxluWGPwaMZ" to "adVlCMPaphXO",
+    "kHCf7TXmMVX5vxaPS" to "MvWg2UJfvpqZ1TQACM1oNW7w1gG",
+    "mRNWiSrsK565ZtCunmotpr" to "yVwm69mGYGmqAWcp",
+    "n4PP3LbBEB9lzb" to "Eq7Xrbi4dTeMmuldg72xXs2YFv7g",
+    "naks8ZxpaWirE" to "ns5iRMrraeYoKbqhPCj41AE2Pg",
+    "oQcyEm0ip6kPEdWWSQwBH1uEgiSl" to "CCnAmRb9aMZywjd0j4iikGp",
+    "qBlsmBnzmgtZe0gU3u2b" to "WKWcZn0V1Mj6IBWjoxV7rX",
+    "qsNmvj5VLDnsPcq4Ge" to "Z4zNZI2x9eHgzRlperD5hluS",
+    "rNimljjbL3" to "mes4Vat1ymKaWQzpBHUn85btsVa",
+    "rkhpNkl4D1" to "bGYfEVZdsCJ8crKdUheYBk",
+    "rlRt8GlCrM" to "UVqjpZs74ImcUBC6MubvRp",
+    "rvL0E3ZQVo9XE" to "gVEU20T8RT3JgMDutCsqKSrfKV",
+    "u6kWpMmoNHeAi5BeY9jj" to "lFG7pjbStF",
+    "uP3MjWikAhbpaogvi8rIfV8OZg4pk" to "hDwx6njjQ8zMYlfRVZNs",
+    "uXEn98dBZyHFNcs4SNt" to "EzVhw1ShBcPosDl6ukTNb",
+    "vWXwYhWM2HZN" to "XYRH1wYyjhHEAaRrJynST",
+    "wU9F7hXH2h8KnHbCWy3Orm8APDQD" to "KwCUVp3SDyjBJ8NL",
+    "wf4rpUdaEtZBdN8GZLUNU8T" to "zgaWaef27g7KbhE5VlTZ2svOH",
+    "zb6WeGAkeFk01GxkRZTwjyHAD" to "Ajb4YGGS4jfP",
+)
+
 private val identifier = Regex("[A-Za-z0-9_]+")
 
-internal class FolderBindings(val names: Map<String, String>, val databaseReader: String) {
+internal class FolderBindings(
+    val names: Map<String, String>, val databaseReader: String,
+    val folderContents: String = names.getValue("DXrRefnGncAQzaLktSL")
+) {
     fun name(value: String): String = identifier.replace(value) { names[it.value] ?: it.value }
 }
 
 internal val folderBindings = mapOf(
     "1.16.38" to FolderBindings(names38, "jWvXewWdTvbuXsq9m9mUy"),
+    "1.16.40" to FolderBindings(names40, "MvWg2UJfvpqZ1TQACM1oNW7w1gG", "h2x83uHUmFV6"),
     "1.16.39" to FolderBindings(names39, "aYPVRbn04J9qv"),
 )
 
@@ -155,10 +211,14 @@ internal fun BytecodePatchContext.bindFolderExtension(bindings: FolderBindings) 
             instructions.forEachIndexed { index, instruction ->
                 val ref = (instruction as? ReferenceInstruction)?.reference as? StringReference
                 if (ref != null && instruction is OneRegisterInstruction) {
-                    // R8 assigned a different name to the four-argument database
-                    // reader than it did to other members sharing its old name.
-                    val mapped = if (type == pkg + "NativeBridge;" && old.name == "persisted" &&
-                        ref.string == "kHCf7TXmMVX5vxaPS") bindings.databaseReader else bindings.name(ref.string)
+                    // These reflected methods shared names with unrelated members in 1.16.37.
+                    val mapped = when {
+                        type == pkg + "NativeBridge;" && old.name == "persisted" &&
+                            ref.string == "kHCf7TXmMVX5vxaPS" -> bindings.databaseReader
+                        type == pkg + "NativeBridge;" && old.name == "contents" &&
+                            ref.string == "DXrRefnGncAQzaLktSL" -> bindings.folderContents
+                        else -> bindings.name(ref.string)
+                    }
                     if (mapped != ref.string) {
                         val string = ImmutableStringReference(mapped)
                         val updated = when (instruction.opcode) {

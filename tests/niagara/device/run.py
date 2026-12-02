@@ -22,7 +22,7 @@ def adb(*args,timeout=60,**kw): return run('adb',*args,timeout=timeout,**kw)
 def snapshot(name):
     adb('shell','uiautomator','dump','/sdcard/window.xml',check=False)
     xml=adb('shell','cat','/sdcard/window.xml',check=False)
-    (OUT/(name+'.xml')).write_text(xml)
+    (OUT/(name+'.xml')).write_text(xml,encoding='utf-8')
     with (OUT/(name+'.png')).open('wb') as f: subprocess.run(['adb','exec-out','screencap','-p'],stdout=f,check=False)
     try: return ET.fromstring(xml)
     except ET.ParseError: return ET.Element('none')

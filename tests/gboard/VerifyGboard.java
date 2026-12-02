@@ -129,11 +129,18 @@ public class VerifyGboard {
         }
         return s.toString();
     }
+    record PopupLayout(String type, String actionList, String actionType, String entries,
+                       String entryCode, String exact, String fallback) {
+        String lookup(String name) {
+            return "Lcom/google/android/libraries/inputmethod/metadata/SoftKeyDef;->" + name + "(" + type
+                + ")Lcom/google/android/libraries/inputmethod/metadata/ActionDef;";
+        }
+    }
     record Action(String type, List<Integer> entries) {}
     record Key(List<Action> actions) {}
     static boolean zero(Object value) { return value==null || Integer.valueOf(0).equals(value); }
     /** Executes the actual action-lookup DEX against merged/cached menu fixtures. */
-    static Action lookup(Method m, Key key, String type) {
+    static Action lookup(Method m, Key key, String type, PopupLayout popup) {
         Object[] r=new Object[m.getImplementation().getRegisterCount()];
         r[r.length-2]=key;r[r.length-1]=type;
         var code=code(m);int pc=0;Object result=null;
@@ -148,18 +155,18 @@ public class VerifyGboard {
                 case CHECK_CAST, NOP -> {}
                 case IGET_OBJECT -> {
                     String field=((ReferenceInstruction)i).getReference().toString();
-                    if(field.equals("Lcom/google/android/libraries/inputmethod/metadata/SoftKeyDef;->h:Lwns;"))r[a]=((Key)r[b]).actions();
-                    else if(field.equals("Lcom/google/android/libraries/inputmethod/metadata/ActionDef;->e:Lqae;"))r[a]=((Action)r[b]).type();
-                    else if(field.equals("Lcom/google/android/libraries/inputmethod/metadata/ActionDef;->f:Lwns;"))r[a]=((Action)r[b]).entries();
+                    if(field.equals(popup.actionList()))r[a]=((Key)r[b]).actions();
+                    else if(field.equals(popup.actionType()))r[a]=((Action)r[b]).type();
+                    else if(field.equals(popup.entries()))r[a]=((Action)r[b]).entries();
                     else throw new AssertionError("Unexpected popup field "+field);
                 }
                 case IGET -> {
-                    check(((ReferenceInstruction)i).getReference().toString().equals("Lqbc;->c:I"),"Reads popup keycode");
+                    check(((ReferenceInstruction)i).getReference().toString().equals(popup.entryCode()),"Reads popup keycode");
                     r[a]=(Integer)r[b];
                 }
                 case SGET_OBJECT -> {
                     String field=((ReferenceInstruction)i).getReference().toString();
-                    check(field.equals("Lqae;->a:Lqae;")||field.equals("Lqae;->b:Lqae;"),"Known action type");
+                    check(field.equals(popup.type()+"->a:"+popup.type())||field.equals(popup.type()+"->b:"+popup.type()),"Known action type");
                     r[a]=field.contains("->a:")?"PRESS":"LONG_PRESS";
                 }
                 case INVOKE_INTERFACE -> {
@@ -176,6 +183,7 @@ public class VerifyGboard {
                 case IF_EQZ -> {if(zero(r[a]))next=pc+((OffsetInstruction)i).getCodeOffset();}
                 case IF_NEZ -> {if(!zero(r[a]))next=pc+((OffsetInstruction)i).getCodeOffset();}
                 case IF_NE -> {if(!Objects.equals(r[a],r[b]))next=pc+((OffsetInstruction)i).getCodeOffset();}
+                case IF_EQ -> {if(Objects.equals(r[a],r[b]))next=pc+((OffsetInstruction)i).getCodeOffset();}
                 case GOTO, GOTO_16, GOTO_32 -> next=pc+((OffsetInstruction)i).getCodeOffset();
                 case RETURN_OBJECT -> {return zero(r[a])?null:(Action)r[a];}
                 default -> throw new AssertionError("Unexpected popup instruction "+i.getOpcode());
@@ -203,25 +211,44 @@ public class VerifyGboard {
             System.out.println("PASS: all 49 saved and temporary keyboard mode combinations");
             return;
         }
-        Path input=Path.of(args[0]), output=Path.of(args[1]);
+        boolean beta = args.length == 3 && args[0].equals("--beta-18.8.2");
+        Path input=Path.of(args[beta ? 1 : 0]), output=Path.of(args[beta ? 2 : 1]);
         var before=hashes(input);var after=hashes(output);
         before.keySet().removeIf(n->n.matches("classes[0-9]*\\.dex"));
         after.keySet().removeIf(n->n.matches("classes[0-9]*\\.dex"));
+        if (beta) {
+            // The startup-update dependency edits the merged manifest and resource table.
+            for (String resource : List.of("AndroidManifest.xml", "resources.arsc")) {
+                check(before.remove(resource) != null && after.remove(resource) != null, "Missing " + resource);
+            }
+        }
         check(before.equals(after),"All non-DEX application files retained");
         var originals=methods(input);var patched=methods(output);
-        check(originals.keySet().equals(patched.keySet()),"All method identities retained");
-        Set<String> changes=Set.of("Lpra;->a()I","Lpqw;->aq()Z","Lpqw;->ae()Z","Lpqw;->ag(IZZ)Z","Lpqw;->at(Z)Z",
-            "Lpqw;->fV(Lpev;Landroid/view/inputmethod/EditorInfo;)J",
-            "Lcom/google/android/libraries/inputmethod/metadata/SoftKeyDef;->g(Lqae;)Lcom/google/android/libraries/inputmethod/metadata/ActionDef;",
-            "Lcom/google/android/libraries/inputmethod/metadata/SoftKeyDef;->h(Lqae;)Lcom/google/android/libraries/inputmethod/metadata/ActionDef;");
-        for(String key:originals.keySet())if(!changes.contains(key))
-            check(body(originals.get(key)).equals(body(patched.get(key))),"Unchanged method "+key);
-        Method resolve=patched.get("Lpra;->a()I");
-        Method support=patched.get("Lpqw;->aq()Z");
-        Method auto=patched.get("Lpqw;->ae()Z");
-        Method setter=patched.get("Lpqw;->ag(IZZ)Z");
-        Method oneHanded=patched.get("Lpqw;->at(Z)Z");
-        Method shortcutState=patched.get("Lpqw;->fV(Lpev;Landroid/view/inputmethod/EditorInfo;)J");
+        if (beta) {
+            check(patched.keySet().containsAll(originals.keySet()), "Missing stock methods");
+            for (String key : patched.keySet()) if (!originals.containsKey(key))
+                check(key.startsWith("Lca/mlkem/updates/"), "Unexpected added method " + key);
+        } else {
+            check(originals.keySet().equals(patched.keySet()), "All method identities retained");
+        }
+        String manager = beta ? "Lafri;->" : "Lpqw;->";
+        Method resolve = patched.get(beta ? "Lafrp;->a()I" : "Lpra;->a()I");
+        Method support = patched.get(manager + (beta ? "aF()Z" : "aq()Z"));
+        Method auto = patched.get(manager + (beta ? "aq()Z" : "ae()Z"));
+        Method setter = patched.get(manager + (beta ? "aG(IZZ)Z" : "ag(IZZ)Z"));
+        Method oneHanded = patched.get(manager + (beta ? "aI(Z)Z" : "at(Z)Z"));
+        Method shortcutState = patched.get(manager + (beta ? "em(Laeuj;" : "fV(Lpev;")
+            + "Landroid/view/inputmethod/EditorInfo;)J");
+        String metadata = "Lcom/google/android/libraries/inputmethod/metadata/";
+        PopupLayout popup = beta
+            ? new PopupLayout("Lagkl;", metadata+"SoftKeyDef;->g:Lauaz;", metadata+"ActionDef;->d:Lagkl;",
+                metadata+"ActionDef;->e:Lauaz;", "Lagmb;->d:I", "a", "b")
+            : new PopupLayout("Lqae;", metadata+"SoftKeyDef;->h:Lwns;", metadata+"ActionDef;->e:Lqae;",
+                metadata+"ActionDef;->f:Lwns;", "Lqbc;->c:I", "g", "h");
+        Set<String> changes = Set.of(resolve.toString(), support.toString(), auto.toString(), setter.toString(),
+            oneHanded.toString(), shortcutState.toString(), popup.lookup(popup.exact()), popup.lookup(popup.fallback()));
+        for (String key : originals.keySet()) if (!changes.contains(key))
+            check(body(originals.get(key)).equals(body(patched.get(key))), "Unchanged method " + key);
         checkSavedModes(resolve);
         for(int requested:new int[]{Integer.MIN_VALUE,-1,0,1,2,3,4,5,6,255,Integer.MAX_VALUE}) {
             Object[] r=new Object[15];Arrays.fill(r,"untouched");r[12]=requested;
@@ -242,8 +269,8 @@ public class VerifyGboard {
                 "One-handed shortcut hidden for every keyboard/editor combination");
         }
         List<Method> popupMethods=new ArrayList<>();int popupCases=0;
-        for(String name:List.of("g","h")) {
-            String signature="Lcom/google/android/libraries/inputmethod/metadata/SoftKeyDef;->"+name+"(Lqae;)Lcom/google/android/libraries/inputmethod/metadata/ActionDef;";
+        for(String name:List.of(popup.exact(),popup.fallback())) {
+            String signature=popup.lookup(name);
             Method original=originals.get(signature), filtered=patched.get(signature);popupMethods.add(filtered);
             for(List<Integer> entries:List.of(List.<Integer>of(),List.of(-10057),List.of(-10057,-10018),
                     List.of(-10018,-10057),List.of(66,-10057,-10018),List.of(-10057,-10057),
@@ -253,9 +280,9 @@ public class VerifyGboard {
                     var actions=new ArrayList<Action>();if(hasPress)actions.add(press);actions.add(longPress);
                     Key key=new Key(actions);
                     for(String type:new String[]{null,"PRESS","LONG_PRESS","SLIDE_UP"}) {
-                        Action baselineAction=lookup(original,key,type);
+                        Action baselineAction=lookup(original,key,type,popup);
                         Action expected=baselineAction!=null && baselineAction.type().equals("LONG_PRESS") && baselineAction.entries().contains(-10057)?null:baselineAction;
-                        Action actual=lookup(filtered,key,type);
+                        Action actual=lookup(filtered,key,type,popup);
                         check(actual==expected,"Merged popup filtering: "+name+" entries="+entries+" press="+hasPress+" query="+type+" expected="+expected+" actual="+actual);
                         if(type!=null && type.equals("LONG_PRESS"))check(baselineAction==longPress,"Baseline exposes the reported popup");
                         popupCases++;
@@ -289,7 +316,7 @@ public class VerifyGboard {
         System.out.println("PASS: long-press shortcut state is empty for all four keyboard/editor combinations.");
         System.out.println("PASS: "+popupCases+" merged popup cases: one-handed popups removed; normal taps and other actions preserved.");
         System.out.println("PASS: 8 changed methods pass register/type analysis; "+methods+" methods decoded.");
-        System.out.println("PASS: all resources, native libraries and every other method retained.");
+        System.out.println("PASS: stock assets, native libraries and unrelated method bodies retained.");
         System.out.println(assertions+" assertions; Android/device runtime testing remains pending.");
     }
 }

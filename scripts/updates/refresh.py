@@ -11,15 +11,26 @@ ROOT=Path(__file__).resolve().parents[2]
 MAX_BYTES=4_000_000
 VERSION=re.compile(r'^[vV]?\d+(?:[._]\d+)*(?:[-._][A-Za-z0-9][A-Za-z0-9._+\-]*)?$')
 def valid_version(value):return isinstance(value,str) and len(value)<=100 and bool(VERSION.fullmatch(value))
-def play_version(page,package):
+def play_metadata(page,package):
+ result={}
  for match in re.finditer(r'AF_initDataCallback\(\{key:.*?data:',page):
   try:
    data,_=json.JSONDecoder().raw_decode(page[match.end():].lstrip());app=data[1][2]
    if app[77][0]!=package:continue
-   version=app[140][0][0][0]
-   return version if valid_version(version) else None
   except (ValueError,TypeError,IndexError,KeyError):continue
- return None
+  try:
+   version=app[140][0][0][0]
+   if valid_version(version):result['version']=version
+  except (TypeError,IndexError,KeyError):pass
+  try:
+   date=app[145][0][0]
+   if isinstance(date,str) and re.fullmatch(r'[A-Z][a-z]{2} \d{1,2}, \d{4}',date):result['listedUpdatedOn']=date
+  except (TypeError,IndexError,KeyError):pass
+  if 'version' in result and 'listedUpdatedOn' in result:break
+ return result
+
+def play_version(page,package):
+ return play_metadata(page,package).get('version')
 class NoRedirect(urllib.request.HTTPRedirectHandler):
  def redirect_request(self,request,fp,code,message,headers,newurl):return None
 def fetch(url):
@@ -34,23 +45,28 @@ def fetch(url):
   data=response.read(MAX_BYTES+1)
   if len(data)>MAX_BYTES:raise ValueError('Response too large')
   return data.decode('utf-8')
-def check(package):
+def check_source(package,source):
  checked=datetime.now(timezone.utc).isoformat()
- if package=='bitpit.launcher':
-  source='GitHub';url='https://github.com/NiagaraLauncher/Niagara-Issues/releases/latest';api='https://api.github.com/repos/NiagaraLauncher/Niagara-Issues/releases/latest'
+ if source=='GitHub':
+  url='https://github.com/NiagaraLauncher/Niagara-Issues/releases/latest';api='https://api.github.com/repos/NiagaraLauncher/Niagara-Issues/releases/latest'
  else:
-  source='Google Play';url=f'https://play.google.com/store/apps/details?id={package}&hl=en&gl=CA';api=url
+  url=f'https://play.google.com/store/apps/details?id={package}&hl=en&gl=CA';api=url
  try:
   content=fetch(api)
   if source=='GitHub':
    release=json.loads(content);version=release.get('tag_name','').removeprefix('v')
-   if release.get('draft') or release.get('prerelease') or not valid_version(version):version=None
-  else:version=play_version(content,package)
-  result={'status':'ok' if version else 'version_unavailable','source':source,'url':url,'checkedAt':checked}
-  if version:result['version']=version
-  return result
+   fields={'version':version} if valid_version(version) and not release.get('draft') and not release.get('prerelease') else {}
+  else:fields=play_metadata(content,package)
+  return {'status':'ok' if 'version' in fields else 'version_unavailable','source':source,'url':url,'checkedAt':checked,**fields}
  except (urllib.error.URLError,ValueError,TimeoutError,OSError) as error:
   return {'status':'unavailable','source':source,'url':url,'checkedAt':checked,'error':type(error).__name__}
+
+def check(package):
+ play=check_source(package,'Google Play')
+ if package!='bitpit.launcher':return play
+ publisher=check_source(package,'GitHub')
+ publisher['playStore']=play
+ return publisher
 def refresh(path):
  feed=json.loads(path.read_text());assert feed['schema']==1
  for package,app in feed['apps'].items():

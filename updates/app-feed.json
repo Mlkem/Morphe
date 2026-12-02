@@ -9,7 +9,15 @@
         "1.16.37"
       ],
       "upstream": {
-        "checkedAt": "2026-12-02T03:02:53.432791+00:00",
+        "checkedAt": "2026-12-02T12:54:10.758099+00:00",
+        "playStore": {
+          "checkedAt": "2026-12-02T12:54:10.431929+00:00",
+          "listedUpdatedOn": "Dec 2, 2026",
+          "source": "Google Play",
+          "status": "ok",
+          "url": "https://play.google.com/store/apps/details?id=bitpit.launcher&hl=en&gl=CA",
+          "version": "1.16.39"
+        },
         "source": "GitHub",
         "status": "ok",
         "url": "https://github.com/NiagaraLauncher/Niagara-Issues/releases/latest",
@@ -24,7 +32,8 @@
         "26.31"
       ],
       "upstream": {
-        "checkedAt": "2026-12-02T03:02:54.326674+00:00",
+        "checkedAt": "2026-12-02T12:54:11.637473+00:00",
+        "listedUpdatedOn": "Oct 29, 2026",
         "source": "Google Play",
         "status": "ok",
         "url": "https://play.google.com/store/apps/details?id=ca.walmart.ecommerceapp&hl=en&gl=CA",
@@ -40,7 +49,8 @@
         "32.19.0.100"
       ],
       "upstream": {
-        "checkedAt": "2026-12-02T03:02:55.196861+00:00",
+        "checkedAt": "2026-12-02T12:54:12.653999+00:00",
+        "listedUpdatedOn": "Oct 27, 2026",
         "source": "Google Play",
         "status": "ok",
         "url": "https://play.google.com/store/apps/details?id=com.amazon.mShop.android.shopping&hl=en&gl=CA",
@@ -54,7 +64,8 @@
         "2026.10.26.1012468012.Release"
       ],
       "upstream": {
-        "checkedAt": "2026-12-02T03:02:56.364426+00:00",
+        "checkedAt": "2026-12-02T12:54:13.670383+00:00",
+        "listedUpdatedOn": "Nov 23, 2026",
         "source": "Google Play",
         "status": "version_unavailable",
         "url": "https://play.google.com/store/apps/details?id=com.google.android.gm&hl=en&gl=CA"
@@ -70,7 +81,8 @@
         "18.5.4.993608717-release-arm64-v8a"
       ],
       "upstream": {
-        "checkedAt": "2026-12-02T03:02:57.207702+00:00",
+        "checkedAt": "2026-12-02T12:54:15.455847+00:00",
+        "listedUpdatedOn": "Nov 24, 2026",
         "source": "Google Play",
         "status": "version_unavailable",
         "url": "https://play.google.com/store/apps/details?id=com.google.android.inputmethod.latin&hl=en&gl=CA"
@@ -84,7 +96,8 @@
         "1.4.11"
       ],
       "upstream": {
-        "checkedAt": "2026-12-02T03:02:58.055473+00:00",
+        "checkedAt": "2026-12-02T12:54:16.474046+00:00",
+        "listedUpdatedOn": "Jun 22, 2026",
         "source": "Google Play",
         "status": "ok",
         "url": "https://play.google.com/store/apps/details?id=com.musicleague.app&hl=en&gl=CA",
@@ -99,7 +112,8 @@
         "6.1"
       ],
       "upstream": {
-        "checkedAt": "2026-12-02T03:02:59.892917+00:00",
+        "checkedAt": "2026-12-02T12:54:17.492168+00:00",
+        "listedUpdatedOn": "Oct 21, 2026",
         "source": "Google Play",
         "status": "ok",
         "url": "https://play.google.com/store/apps/details?id=com.neave.zoomearth&hl=en&gl=CA",
@@ -116,7 +130,8 @@
         "6.1.20_31181"
       ],
       "upstream": {
-        "checkedAt": "2026-12-02T03:03:00.741641+00:00",
+        "checkedAt": "2026-12-02T12:54:18.526413+00:00",
+        "listedUpdatedOn": "Nov 16, 2026",
         "source": "Google Play",
         "status": "ok",
         "url": "https://play.google.com/store/apps/details?id=com.oceanwing.battery.cam&hl=en&gl=CA",
@@ -131,7 +146,7 @@
         "1.4"
       ],
       "upstream": {
-        "checkedAt": "2026-12-02T03:03:01.764421+00:00",
+        "checkedAt": "2026-12-02T12:54:19.554863+00:00",
         "source": "Google Play",
         "status": "version_unavailable",
         "url": "https://play.google.com/store/apps/details?id=com.openwith.app&hl=en&gl=CA"
@@ -148,7 +163,8 @@
         "3.42.0"
       ],
       "upstream": {
-        "checkedAt": "2026-12-02T03:03:02.609192+00:00",
+        "checkedAt": "2026-12-02T12:54:20.553529+00:00",
+        "listedUpdatedOn": "Nov 21, 2026",
         "source": "Google Play",
         "status": "ok",
         "url": "https://play.google.com/store/apps/details?id=com.pushpress.memberportal&hl=en&gl=CA",
@@ -162,7 +178,8 @@
         "3.36"
       ],
       "upstream": {
-        "checkedAt": "2026-12-02T03:03:03.452823+00:00",
+        "checkedAt": "2026-12-02T12:54:21.572944+00:00",
+        "listedUpdatedOn": "Nov 19, 2026",
         "source": "Google Play",
         "status": "ok",
         "url": "https://play.google.com/store/apps/details?id=com.rosteam.gpsemulator&hl=en&gl=CA",
@@ -176,7 +193,8 @@
         "7.1.6"
       ],
       "upstream": {
-        "checkedAt": "2026-12-02T03:03:05.038850+00:00",
+        "checkedAt": "2026-12-02T12:54:22.601908+00:00",
+        "listedUpdatedOn": "Dec 1, 2026",
         "source": "Google Play",
         "status": "ok",
         "url": "https://play.google.com/store/apps/details?id=com.songsterr&hl=en&gl=CA",
@@ -191,7 +209,8 @@
         "4.26.1"
       ],
       "upstream": {
-        "checkedAt": "2026-12-02T03:03:06.573592+00:00",
+        "checkedAt": "2026-12-02T12:54:23.667928+00:00",
+        "listedUpdatedOn": "Nov 11, 2026",
         "source": "Google Play",
         "status": "ok",
         "url": "https://play.google.com/store/apps/details?id=com.thaidigitalplatform.tagthai&hl=en&gl=CA",
@@ -206,7 +225,8 @@
         "12.11.0"
       ],
       "upstream": {
-        "checkedAt": "2026-12-02T03:03:07.428022+00:00",
+        "checkedAt": "2026-12-02T12:54:24.684314+00:00",
+        "listedUpdatedOn": "Oct 28, 2026",
         "source": "Google Play",
         "status": "ok",
         "url": "https://play.google.com/store/apps/details?id=com.wongnai.android&hl=en&gl=CA",
@@ -218,5 +238,5 @@
   "releaseUrl": "https://github.com/Mlkem/Morphe/releases/tag/v1.0.0-dev.56",
   "releaseVersion": "1.0.0-dev.56",
   "schema": 1,
-  "upstreamCheckedAt": "2026-12-02T03:03:10.582919+00:00"
+  "upstreamCheckedAt": "2026-12-02T12:54:25.698510+00:00"
 }

@@ -67,7 +67,7 @@ enables the shared local Pro flag used by fonts, wallpaper themes and other
 features. Online services retain their normal account authorization. Phone
 testing is pending. [Pro setup and limits](docs/apps/niagara-pro.md).
 
-The experimental **Automatic app folders** patch supports official Niagara **1.16.39, 1.16.38 and 1.16.37**.
+The experimental **Automatic app folders** patch supports official Niagara **1.16.40, 1.16.39, 1.16.38 and 1.16.37**.
 New apps are placed in native category folders, then their standalone icons are hidden.
 Use **Niagara Settings → Productivity → Auto folders** for category switches,
 sorting existing apps, and restoring icons. See [Niagara details](docs/apps/niagara.md).
@@ -76,7 +76,7 @@ sorting existing apps, and restoring icons. See [Niagara details](docs/apps/niag
 
 | App / utility | Target | Included source | Status |
 | --- | --- | --- | --- |
-| Niagara Launcher | `bitpit.launcher` 1.16.39, 1.16.38, 1.16.37 | Automatic folders on all three versions, membership restoration on 1.16.39 and 1.16.38, local Pro on 1.16.37 | Opt-in experimental; [Pro](docs/apps/niagara-pro.md) / [folders](docs/apps/niagara.md) |
+| Niagara Launcher | `bitpit.launcher` 1.16.40, 1.16.39, 1.16.38, 1.16.37 | Automatic folders on all four versions, purchase restoration on 1.16.40, 1.16.39 and 1.16.38, local Pro on 1.16.37 | Opt-in experimental; [Pro](docs/apps/niagara-pro.md) / [folders](docs/apps/niagara.md) |
 | Amazon Shopping | `com.amazon.mShop.android.shopping` 32.20.2.100 (1243262206), 32.20.0.100 (1243260206), 32.19.0.100 (1243250306) | Aeroplan cart review, local order history and optional native referral | Opt-in experimental; [setup and limits](docs/apps/amazon-aeroplan.md) |
 | Gmail | `com.google.android.gm` 2026.10.26.1012468012.Release | Account visibility setting; separate GmsCore copy | Experimental; [setup and limits](docs/apps/gmail.md) |
 | Anker eufy | `com.oceanwing.battery.cam` 6.1.40 (32-bit), 6.1.32 (ARM64), 6.1.30, 6.1.20 | Camera-focused tabs and native promotion cleanup | Experimental; [scope and phone checks](docs/apps/eufy.md) |
@@ -89,7 +89,7 @@ sorting existing apps, and restoring icons. See [Niagara details](docs/apps/niag
 | GPS Emulator | `com.rosteam.gpsemulator` 3.36 (336) | Fresh Pro patch; 1,000 favourites | Opt-in beta; phone testing pending |
 | TAGTHAi | `com.thaidigitalplatform.tagthai` 4.26.1 (text selection), 4.25.1 | Accessibility, screenshots, text panel | Known white-screen launch failure in dev.7 and dev.8; diagnosis pending |
 | Songsterr | `com.songsterr` 7.1.6 (2012282388) | Highest local premium tier; player/UI/ad gates | Opt-in; server features and phone runtime unverified |
-| Gboard | `com.google.android.inputmethod.latin` 18.6.10 and 18.6.7 stable, 18.8.0 beta or 18.5.4 arm64 | Optional floating and one-handed mode block alongside standard Gboard patches | Opt-in beta; phone testing pending |
+| Gboard | `com.google.android.inputmethod.latin` 18.6.10 and 18.6.7 stable, 18.8.2 and 18.8.0 beta or 18.5.4 arm64 | Optional floating and one-handed mode block alongside standard Gboard patches | Opt-in beta; phone testing pending |
 | Merge XAPK only | Universal | Merge-only 1.0.0 | Opt-in; uses Morphe's merge/sign flow |
 
 The Amazon Aeroplan patch, Music League Hermes patch, Walmart Remove Shop patch and universal merge utility
@@ -102,7 +102,7 @@ See [TAGTHAi setup and limits](docs/apps/tagthai.md). See
 validation](docs/apps/openwith.md). Walmart price history records prices you actually encounter;
 it does not provide past prices from a remote database. See [Walmart details](docs/apps/walmart-canada.md).
 
-For Gboard, select the **original stock Gboard 18.6.10 stable, 18.8.0 beta or 18.5.4 arm64 APK**, then add
+For Gboard, select the **original stock Gboard 18.8.2 beta ARM64 APKM, or a supported standalone ARM64 APK**, then add
 **Disable Gboard floating and one-handed modes** alongside your usual patches in the same run.
 See [Gboard installation and compatibility](docs/apps/gboard.md).
 
