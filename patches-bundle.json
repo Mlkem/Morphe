@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-02T13:03:56",
-  "description": "## [1.0.0-dev.57](https://github.com/Mlkem/Morphe/compare/v1.0.0-dev.56...v1.0.0-dev.57) (2026-12-02)\n\n### ✨ New Features\n\n* support Niagara 1.16.40 and Gboard 18.8.2 beta and check every Canadian Play listing ([239d73e](https://github.com/Mlkem/Morphe/commit/239d73e58c1ebe618dbd0e7467a9f56aadb487af))",
-  "download_url": "https://github.com/Mlkem/Morphe/releases/download/v1.0.0-dev.57/patches-1.0.0-dev.57.mpp",
+  "created_at": "2026-12-02T14:04:55",
+  "description": "## [1.0.0-dev.58](https://github.com/Mlkem/Morphe/compare/v1.0.0-dev.57...v1.0.0-dev.58) (2026-12-02)\n\n### 🐛 Bug Fixes\n\n* identify verified ARM64 inputs for eufy and PushPress ([68361c3](https://github.com/Mlkem/Morphe/commit/68361c359398528ca2d88201c05b2728d2ecabf4))",
+  "download_url": "https://github.com/Mlkem/Morphe/releases/download/v1.0.0-dev.58/patches-1.0.0-dev.58.mpp",
   "signature_download_url": "",
-  "version": "1.0.0-dev.57"
+  "version": "1.0.0-dev.58"
 }

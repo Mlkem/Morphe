@@ -1,3 +1,9 @@
+## [1.0.0-dev.58](https://github.com/Mlkem/Morphe/compare/v1.0.0-dev.57...v1.0.0-dev.58) (2026-12-02)
+
+### 🐛 Bug Fixes
+
+* identify verified ARM64 inputs for eufy and PushPress ([68361c3](https://github.com/Mlkem/Morphe/commit/68361c359398528ca2d88201c05b2728d2ecabf4))
+
 ## [1.0.0-dev.57](https://github.com/Mlkem/Morphe/compare/v1.0.0-dev.56...v1.0.0-dev.57) (2026-12-02)
 
 ### ✨ New Features
