@@ -14,6 +14,8 @@ and binary-checked 6.1.30_32823 (32823) APKMirror bundles use the same package,
 
 The 6.1.40 APKMirror input has SHA-256 `f33a7262b2cadda621a0ad9da0ad7199dc2a211e609a8227006e168f9ff661a1`. All 37 APK signatures matched Anker’s certificate. The encrypted payload and the original secondary DEX files were byte-identical after patching. Camera streaming and notification delivery still need testing with a real camera account.
 
+Both the original Anker-signed splits and the dev.58 patched APK installed in a clean Android 15 emulator with ARM64 translation. Both processes exited during startup with signal 9. The emulator could therefore confirm installation only. The cause of the exits was undetermined.
+
 The original bases have the Anker signing certificate listed below. The asset pack, native libraries and both hook paths were checked after patching. Camera login, streaming and notifications still need a device test.
 
 ## 6.1.30_32823 (32823) — binary-verified candidate, phone test pending

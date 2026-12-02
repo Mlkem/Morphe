@@ -2,6 +2,8 @@
 
 **4.26.1 (4261001)** supports **Select TAGTHAi text**. The original ARM64 split bundle passed desktop patching with the updated Flutter accessibility channel binding. The other two patches target 4.25.1. [APK source](https://apkpure.net/tagthai/com.thaidigitalplatform.tagthai)
 
+The published dev.58 bundle rebuilt the unmodified 4.26.1 ARM64 XAPK on December 2 with text selection enabled on its own. The patcher reported success for patching and rebuilding. Interacting with the selection panel on a phone remains untested.
+
 ## 4.25.1
 
 Package **`com.thaidigitalplatform.tagthai`**, version **4.25.1 (4251001)**,

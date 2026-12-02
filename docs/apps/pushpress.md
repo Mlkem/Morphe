@@ -2,6 +2,8 @@
 
 Use the original PushPress Members XAPK. Morphe Desktop rebuilt the 3.47.0 XAPK (1850442830) and the resulting activity constructor calls the CrossFit selector. Selecting a class on a phone still needs verification.
 
+The ARM64 build from the published dev.58 bundle installed in a disposable Android 15 emulator. It stayed running and displayed the Members App welcome screen and “Let’s get started” button. Signed-in workouts were outside the test.
+
 ## Target
 
 - App: PushPress Members

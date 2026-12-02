@@ -10,6 +10,8 @@ replace that build. The corrected bridge uses the menu's own account converter.
 
 ## Original input
 
+The newer `2026.11.09.1019722178.Release` (66177385) was checked on December 2 with a local display-only prototype. Its account-list filter, inbox initialization, avatar action and two modern settings-menu actions were present in the rebuilt APK. The complete original account list and all 387,682 original method entries were retained. This test covered the display changes only. The full published patch targets the October input below.
+
 - Package: `com.google.android.gm`
 - Version: `2026.10.26.1012468012.Release`, code `66141086`
 - APKMirror variant: arm64-v8a, 480–640dpi, Android 10+
