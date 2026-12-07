@@ -20,6 +20,7 @@ private const val CURRENT = "18.6.7.1002251336-release-arm64-v8a"
 
 private const val BETA = "18.8.0.1022711984-beta-arm64-v8a"
 private const val BETA_1882 = "18.8.2.1022711984-beta-arm64-v8a"
+private const val RELEASE_1883 = "18.8.3.1022711984-release-arm64-v8a"
 
 private data class PopupBindings(
     val actionType: String,
@@ -59,6 +60,17 @@ private val betaBindings = KeyboardBindings(
 )
 
 private val bindings = mapOf(
+    RELEASE_1883 to KeyboardBindings(
+        manager = "Lptv;", resolver = "Lptz;", support = "au", auto = "af", oneHanded = "aw",
+        shortcut = "gk", shortcutArg = "Lpho;", setter = "ai", modeGetter = "H", contextGetter = "I",
+        flagHolder = "Lpvn;", flagType = "Lomh;", settings = "Lpvr;", options = "Lazo;",
+        eligibility = "Lptm;->d(Landroid/content/Context;Lqzm;)Z",
+        popup = PopupBindings(
+            actionType = "Lqdz;", listType = "Lwyx;", entry = "Lqey;",
+            exactLookup = "a", fallbackLookup = "b", actionsField = "f",
+            typeField = "c", entriesField = "d", codeField = "c"
+        )
+    ),
     "18.6.10.1002251336-release-arm64-v8a" to KeyboardBindings(
         manager = "Lsxu;", resolver = "Lsxy;", support = "ar", auto = "af", oneHanded = "au",
         shortcut = "in", shortcutArg = "Lslr;", setter = "ah", modeGetter = "H", contextGetter = "I",
@@ -101,9 +113,13 @@ val disableGboardFloatingKeyboard = bytecodePatch(
         description = "Optional add-on for stock ARM64 Gboard. Can be selected with " +
             "the standard Gboard patches, including GboardWu package rename, in one run.",
         targets = bindings.keys.map {
-            if (it == BETA_1882) AppTarget(version = it, versionCodes = mapOf(SupportedAbi.ARM64_V8A to 176124990),
-                isExperimental = true, minSdk = 32, description = "Tested with the complete ARM64 APKM for Android 12L+.")
-            else AppTarget(version = it, isExperimental = true, minSdk = 26)
+            when (it) {
+                RELEASE_1883 -> AppTarget(version = it, versionCodes = mapOf(SupportedAbi.ARM64_V8A to 176125038),
+                    isExperimental = true, minSdk = 26, description = "ARM64 standalone APK (Android 8+) or complete XAPK (Android 12L+).")
+                BETA_1882 -> AppTarget(version = it, versionCodes = mapOf(SupportedAbi.ARM64_V8A to 176124990),
+                    isExperimental = true, minSdk = 32, description = "Tested with the complete ARM64 APKM for Android 12L+.")
+                else -> AppTarget(version = it, isExperimental = true, minSdk = 26)
+            }
         }
     ))
     execute {

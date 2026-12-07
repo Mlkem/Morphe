@@ -136,6 +136,23 @@ public class VerifyGboard {
                 + ")Lcom/google/android/libraries/inputmethod/metadata/ActionDef;";
         }
     }
+    record KeyboardLayout(String manager, String resolver, String support, String auto, String setter,
+                          String oneHanded, String shortcut, PopupLayout popup) {}
+    static KeyboardLayout layout(String target) {
+        String metadata = "Lcom/google/android/libraries/inputmethod/metadata/";
+        return switch (target) {
+            case "--release-18.8.3" -> new KeyboardLayout("Lptv;->", "Lptz;->a()I", "au()Z", "af()Z",
+                "ai(IZZ)Z", "aw(Z)Z", "gk(Lpho;", new PopupLayout("Lqdz;", metadata+"SoftKeyDef;->f:Lwyx;",
+                metadata+"ActionDef;->c:Lqdz;", metadata+"ActionDef;->d:Lwyx;", "Lqey;->c:I", "a", "b"));
+            case "--beta-18.8.2" -> new KeyboardLayout("Lafri;->", "Lafrp;->a()I", "aF()Z", "aq()Z",
+                "aG(IZZ)Z", "aI(Z)Z", "em(Laeuj;", new PopupLayout("Lagkl;", metadata+"SoftKeyDef;->g:Lauaz;",
+                metadata+"ActionDef;->d:Lagkl;", metadata+"ActionDef;->e:Lauaz;", "Lagmb;->d:I", "a", "b"));
+            case "--release-18.5.4" -> new KeyboardLayout("Lpqw;->", "Lpra;->a()I", "aq()Z", "ae()Z",
+                "ag(IZZ)Z", "at(Z)Z", "fV(Lpev;", new PopupLayout("Lqae;", metadata+"SoftKeyDef;->h:Lwns;",
+                metadata+"ActionDef;->e:Lqae;", metadata+"ActionDef;->f:Lwns;", "Lqbc;->c:I", "g", "h"));
+            default -> throw new IllegalArgumentException("Unknown Gboard target " + target);
+        };
+    }
     record Action(String type, List<Integer> entries) {}
     record Key(List<Action> actions) {}
     static boolean zero(Object value) { return value==null || Integer.valueOf(0).equals(value); }
@@ -211,12 +228,16 @@ public class VerifyGboard {
             System.out.println("PASS: all 49 saved and temporary keyboard mode combinations");
             return;
         }
-        boolean beta = args.length == 3 && args[0].equals("--beta-18.8.2");
-        Path input=Path.of(args[beta ? 1 : 0]), output=Path.of(args[beta ? 2 : 1]);
+        if (args.length != 2 && args.length != 3)
+            throw new IllegalArgumentException("Expected [target] <baseline.apk> <patched.apk>");
+        String target = args.length == 3 ? args[0] : "--release-18.5.4";
+        KeyboardLayout keyboard = layout(target);
+        boolean hasUpdateDependency = !target.equals("--release-18.5.4");
+        Path input=Path.of(args[args.length-2]), output=Path.of(args[args.length-1]);
         var before=hashes(input);var after=hashes(output);
         before.keySet().removeIf(n->n.matches("classes[0-9]*\\.dex"));
         after.keySet().removeIf(n->n.matches("classes[0-9]*\\.dex"));
-        if (beta) {
+        if (hasUpdateDependency) {
             // The startup-update dependency edits the merged manifest and resource table.
             for (String resource : List.of("AndroidManifest.xml", "resources.arsc")) {
                 check(before.remove(resource) != null && after.remove(resource) != null, "Missing " + resource);
@@ -224,27 +245,22 @@ public class VerifyGboard {
         }
         check(before.equals(after),"All non-DEX application files retained");
         var originals=methods(input);var patched=methods(output);
-        if (beta) {
+        if (hasUpdateDependency) {
             check(patched.keySet().containsAll(originals.keySet()), "Missing stock methods");
             for (String key : patched.keySet()) if (!originals.containsKey(key))
                 check(key.startsWith("Lca/mlkem/updates/"), "Unexpected added method " + key);
         } else {
             check(originals.keySet().equals(patched.keySet()), "All method identities retained");
         }
-        String manager = beta ? "Lafri;->" : "Lpqw;->";
-        Method resolve = patched.get(beta ? "Lafrp;->a()I" : "Lpra;->a()I");
-        Method support = patched.get(manager + (beta ? "aF()Z" : "aq()Z"));
-        Method auto = patched.get(manager + (beta ? "aq()Z" : "ae()Z"));
-        Method setter = patched.get(manager + (beta ? "aG(IZZ)Z" : "ag(IZZ)Z"));
-        Method oneHanded = patched.get(manager + (beta ? "aI(Z)Z" : "at(Z)Z"));
-        Method shortcutState = patched.get(manager + (beta ? "em(Laeuj;" : "fV(Lpev;")
+        String manager = keyboard.manager();
+        Method resolve = patched.get(keyboard.resolver());
+        Method support = patched.get(manager + keyboard.support());
+        Method auto = patched.get(manager + keyboard.auto());
+        Method setter = patched.get(manager + keyboard.setter());
+        Method oneHanded = patched.get(manager + keyboard.oneHanded());
+        Method shortcutState = patched.get(manager + keyboard.shortcut()
             + "Landroid/view/inputmethod/EditorInfo;)J");
-        String metadata = "Lcom/google/android/libraries/inputmethod/metadata/";
-        PopupLayout popup = beta
-            ? new PopupLayout("Lagkl;", metadata+"SoftKeyDef;->g:Lauaz;", metadata+"ActionDef;->d:Lagkl;",
-                metadata+"ActionDef;->e:Lauaz;", "Lagmb;->d:I", "a", "b")
-            : new PopupLayout("Lqae;", metadata+"SoftKeyDef;->h:Lwns;", metadata+"ActionDef;->e:Lqae;",
-                metadata+"ActionDef;->f:Lwns;", "Lqbc;->c:I", "g", "h");
+        PopupLayout popup = keyboard.popup();
         Set<String> changes = Set.of(resolve.toString(), support.toString(), auto.toString(), setter.toString(),
             oneHanded.toString(), shortcutState.toString(), popup.lookup(popup.exact()), popup.lookup(popup.fallback()));
         for (String key : originals.keySet()) if (!changes.contains(key))
@@ -264,8 +280,8 @@ public class VerifyGboard {
             Object[] r={null,"this",enabled};
             check(execute(oneHanded,r,Map.of(),0,-1)==0,"One-handed eligibility disabled for "+enabled);
         }
-        for(Object keyboard:new Object[]{null,"keyboard"})for(Object editor:new Object[]{null,"editor"}) {
-            check(execute(shortcutState,new Object[]{"this",keyboard,editor},Map.of(),0,-1)==0,
+        for(Object inputKeyboard:new Object[]{null,"keyboard"})for(Object editor:new Object[]{null,"editor"}) {
+            check(execute(shortcutState,new Object[]{"this",inputKeyboard,editor},Map.of(),0,-1)==0,
                 "One-handed shortcut hidden for every keyboard/editor combination");
         }
         List<Method> popupMethods=new ArrayList<>();int popupCases=0;
