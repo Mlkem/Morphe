@@ -74,8 +74,9 @@
     },
     "com.google.android.inputmethod.latin": {
       "name": "Gboard",
-      "revision": "c2a4445120e3f04eb6e318754d17aff1d74a627138ee044e15f46b52f5b0a840",
+      "revision": "5527c2ecfa850335f4bff125a6c68e6b7ce5c67aa7079da433811f348f130968",
       "supportedVersions": [
+        "18.8.3.1022711984-release-arm64-v8a",
         "18.6.10.1002251336-release-arm64-v8a",
         "18.6.7.1002251336-release-arm64-v8a",
         "18.8.2.1022711984-beta-arm64-v8a",
@@ -236,9 +237,8 @@
       }
     }
   },
-  "generatedAt": "2026-12-02T14:05:15.874253+00:00",
-  "releaseUrl": "https://github.com/Mlkem/Morphe/releases/tag/v1.0.0-dev.58",
-  "releaseVersion": "1.0.0-dev.58",
-  "schema": 1,
-  "upstreamCheckedAt": "2026-12-07T08:34:53.018665+00:00"
+  "generatedAt": "2026-12-07T12:34:07.708300+00:00",
+  "releaseUrl": "https://github.com/Mlkem/Morphe/releases/tag/v1.0.0-dev.59",
+  "releaseVersion": "1.0.0-dev.59",
+  "schema": 1
 }

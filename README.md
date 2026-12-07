@@ -131,7 +131,7 @@ provide privacy.
 ## Patch catalog
 
 <!-- PATCHES_START -->
-> **[v1.0.0-dev.58](https://github.com/Mlkem/Morphe/releases/tag/v1.0.0-dev.58)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;49 patches total
+> **[v1.0.0-dev.59](https://github.com/Mlkem/Morphe/releases/tag/v1.0.0-dev.59)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;49 patches total
 <details>
 <summary>📦 Zoom Earth&nbsp;&nbsp;•&nbsp;&nbsp;7 patches</summary>
 <br>
@@ -292,9 +292,9 @@ provide privacy.
 
 **🎯 Supported versions:**
 
-| 🧪&nbsp;18.6.10.1002251336-release-arm64-v8a | 🧪&nbsp;18.6.7.1002251336-release-arm64-v8a | 🧪&nbsp;18.8.2.1022711984-beta-arm64-v8a | 🧪&nbsp;18.8.0.1022711984-beta-arm64-v8a | 🧪&nbsp;18.5.4.993608717-release-arm64-v8a |
-| :---: | :---: | :---: | :---: | :---: |
-|  |  | Tested with the complete ARM64 APKM for Android 12L+. |  |  |
+| 🧪&nbsp;18.8.3.1022711984-release-arm64-v8a | 🧪&nbsp;18.6.10.1002251336-release-arm64-v8a | 🧪&nbsp;18.6.7.1002251336-release-arm64-v8a | 🧪&nbsp;18.8.2.1022711984-beta-arm64-v8a | 🧪&nbsp;18.8.0.1022711984-beta-arm64-v8a | 🧪&nbsp;18.5.4.993608717-release-arm64-v8a |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| ARM64 standalone APK (Android 8+) or complete XAPK (Android 12L+). |  |  | Tested with the complete ARM64 APKM for Android 12L+. |  |  |
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
