@@ -2,7 +2,7 @@
   "apps": {
     "bitpit.launcher": {
       "name": "Niagara Launcher",
-      "revision": "e2d4e9d1e24033695b7f9bfe3eb8eae451d3f6c7f55373c994bead898e7903e4",
+      "revision": "7b6b1ce18b5bc0a402ff076b17f8e672150048e5e8aae012283016dace5d2b5f",
       "supportedVersions": [
         "1.16.41",
         "1.16.40",
@@ -241,9 +241,8 @@
       }
     }
   },
-  "generatedAt": "2026-12-12T17:53:23.535786+00:00",
-  "releaseUrl": "https://github.com/Mlkem/Morphe/releases/tag/v1.0.0-dev.62",
-  "releaseVersion": "1.0.0-dev.62",
-  "schema": 1,
-  "upstreamCheckedAt": "2026-12-12T17:54:04.781486+00:00"
+  "generatedAt": "2026-12-12T18:31:38.548547+00:00",
+  "releaseUrl": "https://github.com/Mlkem/Morphe/releases/tag/v1.0.0-dev.63",
+  "releaseVersion": "1.0.0-dev.63",
+  "schema": 1
 }
