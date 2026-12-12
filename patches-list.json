@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.0.0-dev.61",
+  "version": "1.0.0-dev.62",
   "patches": [
     {
       "name": "100 Zoom Earth favourites",
@@ -79,7 +79,7 @@
     },
     {
       "name": "Aeroplan shopping for Walmart Canada",
-      "description": "Offer Aeroplan shopping when Walmart starts. Cart review is also available on demand in Patch Tools.",
+      "description": "Offer Aeroplan shopping when Walmart starts. Drag the referral status bar on the shopping or Aeroplan review screen. Open cart review from Patch Tools.",
       "default": false,
       "category": null,
       "compatiblePackages": [
