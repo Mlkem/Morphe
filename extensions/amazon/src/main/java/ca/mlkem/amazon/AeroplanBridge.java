@@ -46,10 +46,12 @@ public final class AeroplanBridge {
     }
 
     public static void onWalmartStart(Activity activity) {
-        if (offered || activity == null || activity.isFinishing()) return;
-        offered = true;
+        if (activity == null || activity.isFinishing()) return;
         activity.getWindow().getDecorView().post(() -> {
             if (activity.isFinishing() || activity.isDestroyed()) return;
+            WalmartNativeStatus.attach(activity);
+            if (offered) return;
+            offered = true;
             publishShortcut(activity);
             new AlertDialog.Builder(activity).setTitle("Shop with Aeroplan")
                     .setMessage("Activate the eStore offer, then shop in the Walmart app.")

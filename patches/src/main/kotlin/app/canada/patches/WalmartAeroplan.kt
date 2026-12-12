@@ -10,7 +10,7 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 val walmartAeroplan = bytecodePatch(
     name = "Aeroplan shopping for Walmart Canada",
-    description = "Offer Aeroplan shopping when Walmart starts. Cart review is also available on demand in Patch Tools.",
+    description = "Offer Aeroplan shopping when Walmart starts. Drag the referral status bar on the shopping or Aeroplan review screen. Open cart review from Patch Tools.",
     default = false
 ) {
     compatibleWith(canada)

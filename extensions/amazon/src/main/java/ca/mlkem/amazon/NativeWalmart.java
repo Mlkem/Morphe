@@ -48,8 +48,10 @@ final class NativeWalmart {
         try {
             AeroplanBridge.suppressStartupOffer();
             activity.startActivity(open);
+            WalmartNativeStatus.state = WalmartNativeStatus.State.SENT;
             return true;
         } catch (ActivityNotFoundException | SecurityException unavailable) {
+            WalmartNativeStatus.state = WalmartNativeStatus.State.FAILED;
             return false;
         }
     }

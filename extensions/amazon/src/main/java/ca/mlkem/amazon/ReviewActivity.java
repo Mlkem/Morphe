@@ -108,7 +108,8 @@ public final class ReviewActivity extends Activity {
         });
         root.addView(nativeShopping);
         banner = new TextView(this); banner.setTextSize(14); banner.setTextColor(Color.WHITE);
-        banner.setPadding(dp(12),dp(8),dp(12),dp(8)); banner.setOnClickListener(v -> review()); root.addView(banner);
+        banner.setPadding(dp(12),dp(8),dp(12),dp(8)); banner.setOnClickListener(v -> review());
+        if (!walmart) root.addView(banner);
         retry = new Button(this);
         retry.setAllCaps(false); retry.setText("Retry referral in Walmart");
         retry.setOnClickListener(v -> {
@@ -124,7 +125,10 @@ public final class ReviewActivity extends Activity {
             if (pendingHandoff() && handoff.recoveryLink() != null) openReferralInBrowser(handoff.recoveryLink());
         });
         root.addView(browser);
-        frame = new FrameLayout(this); root.addView(frame,new LinearLayout.LayoutParams(-1,0,1)); setContentView(root);
+        frame = new FrameLayout(this);
+        View shoppingPage = walmart ? new WalmartStatusOverlay(this, frame, banner) : frame;
+        root.addView(shoppingPage, new LinearLayout.LayoutParams(-1, 0, 1));
+        setContentView(root);
         startOffer();
     }
     private Button action(LinearLayout bar, String name, View.OnClickListener click) {
@@ -133,6 +137,7 @@ public final class ReviewActivity extends Activity {
     }
     private int dp(int value) { return Math.round(getResources().getDisplayMetrics().density*value); }
     private void startOffer() {
+        if (walmart) WalmartNativeStatus.state = WalmartNativeStatus.State.WAITING;
         destroyTabs(); visit = new ReferralVisit(walmart); handoff = walmart ? new WalmartHandoff() : null; liveRules=null; lastCart=null; lastAmazonReview=null; rate="";
         nativeTarget = webFallback = null;
         nativeShopping.setVisibility(walmart ? View.VISIBLE : View.GONE);
