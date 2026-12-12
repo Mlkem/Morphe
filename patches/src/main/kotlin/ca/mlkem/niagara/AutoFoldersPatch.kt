@@ -23,28 +23,30 @@ val autoFolders = bytecodePatch(
     dependsOn(ca.mlkem.updates.startupUpdates)
     compatibleWith(Compatibility(
         name = "Niagara Launcher", packageName = "bitpit.launcher", apkFileType = ApkFileType.APK,
-        description = "Use official Niagara Launcher 1.16.37 through 1.16.41 from NiagaraLauncher/Niagara-Issues on GitHub. Experimental until phone tested.",
-        targets = listOf("1.16.41", "1.16.40", "1.16.39", "1.16.38", "1.16.37").map { AppTarget(version = it, minSdk = 26, isExperimental = true) }
+        description = "Use the original Niagara Launcher APK for 1.16.37 through 1.16.41. Both 1.16.41 builds (1647 and 1648) are supported.",
+        targets = niagaraBuilds.keys.map { AppTarget(version = it, minSdk = 26, isExperimental = true) }
     ))
     extendWith("extensions/niagara-auto-folders.mpe")
     execute {
         val version = packageMetadata.versionName
-        val expectedCode = mapOf("1.16.37" to "1643", "1.16.38" to "1644", "1.16.39" to "1645", "1.16.40" to "1646", "1.16.41" to "1647")[version]
-        check(packageMetadata.packageName == "bitpit.launcher" && expectedCode != null && packageMetadata.versionCode == expectedCode) {
-            "Automatic app folders requires an original Niagara 1.16.37 through 1.16.41 APK."
+        val code = packageMetadata.versionCode
+        val input = "${packageMetadata.packageName} $version (build $code)"
+        check(packageMetadata.packageName == "bitpit.launcher" && code in niagaraBuilds[version].orEmpty()) {
+            "Automatic app folders received $input. Select an original supported Niagara APK. For 1.16.41 use build 1647 or 1648."
         }
-        val bindings = folderBindings[version]
+        val bindings = folderBindingsByCode[code]
         fun host(value: String) = bindings?.name(value) ?: value
         val controllerType = host(CONTROLLER)
         val builderType = host(BUILDER)
-        val controller = mutableClassDefBy(controllerType)
+        val controller = mutableClassDefByOrNull(controllerType)
+            ?: error("The folder code in $input does not match the selected build. Select the original Niagara APK.")
         val init = controller.methods.single { it.name == "<init>" && it.parameterTypes.size == 23 }
         val changed = Fingerprint(definingClass = controllerType, name = host("QkO0iYBXnHfGs"),
             parameters = listOf("Ljava/util/Set;", "Ljava/util/Set;", "Ljava/util/Set;"), returnType = "V").method
         val resume = Fingerprint(definingClass = "Lbitpit/launcher/ui/HomeActivity;", name = "onResume", parameters = emptyList(), returnType = "V").method
         val settings = Fingerprint(definingClass = host("Lb/rkhpNkl4D1;"), name = host("QkO0iYBXnHfGs"),
             parameters = listOf("Lbitpit/launcher/settings/SettingsActivity;", builderType), returnType = host("Lb/X8JK6Afqhu3Jnzb1WcuD;")).method
-        val feedChangedName = if (version == "1.16.41") "gIZNwhK0m0EFcSnyIMa6ljaND40s6" else host("i31xkztVRqgXM6VmkhJG3j1ad1OM")
+        val feedChangedName = bindings?.feedChanged ?: "i31xkztVRqgXM6VmkhJG3j1ad1OM"
         val feedChanged = controller.methods.single { it.name == feedChangedName && it.parameterTypes.size == 7 }
         val hooks = listOf(init, changed, feedChanged, resume, settings)
         check(hooks.none { method -> method.instructions.any { (it as? ReferenceInstruction)?.reference.toString().startsWith(HOOK) } }) {

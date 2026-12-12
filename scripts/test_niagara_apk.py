@@ -18,17 +18,35 @@ releases = {
     '1.16.38': ('5418283952b13848eb1891b0f01e3acba98e29d017b933b2e034c99a5df5f0df', ('auto', 'restore', 'folders-restore')),
 }
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument('--version', choices=releases)
-selected = parser.parse_args().version
+parser.add_argument('--version', choices=[*releases, '1.16.41-1648'])
+parser.add_argument('--apk-1648', type=Path, help='Use a local publisher-signed 1.16.41 build 1648 APK')
+args = parser.parse_args()
+
+def verify(release, apk, digests, modes):
+    if hashlib.sha256(apk.read_bytes()).hexdigest() not in digests:
+        raise ValueError(f'Niagara APK digest mismatch for {release}')
+    for mode in modes:
+        subprocess.run(['java', '-Xmx3g', '-cp', os.pathsep.join(map(str, [classes, desktop])),
+                        'VerifyNiagaraMpp', str(apk), str(mpp), str(out/release/mode), mode], check=True)
+
 for release, (expected, modes) in releases.items():
-    if selected and selected != release:
+    if args.version and args.version != release:
         continue
     apk = out / f'Niagara_Launcher_v{release}-release.apk'
     if not apk.exists() or hashlib.sha256(apk.read_bytes()).hexdigest() != expected:
         url = f'https://github.com/NiagaraLauncher/Niagara-Issues/releases/download/v{release}/{apk.name}'
         with urllib.request.urlopen(url, timeout=120) as response:
             apk.write_bytes(response.read())
-    assert hashlib.sha256(apk.read_bytes()).hexdigest() == expected, f'Official APK digest mismatch for {release}'
-    for mode in modes:
-        subprocess.run(['java', '-Xmx3g', '-cp', os.pathsep.join(map(str, [classes, desktop])),
-                        'VerifyNiagaraMpp', str(apk), str(mpp), str(out/release/mode), mode], check=True)
+    verify(release, apk, {expected}, modes)
+
+if args.version in (None, '1.16.41-1648'):
+    # Same publisher certificate and identical contents in all 2,065 ZIP entries.
+    # Uptodown's file 1250500775 and the APKPure download differ in packaging.
+    digests = {'8e788ec9cc58459e614172dce94723afa32c9314003d8b80d396560ff9b050d4',
+               '9d72c8afab8af243a58d63ea996b3d3315edcc430e2bf3597794d7816a90b667'}
+    apk = args.apk_1648 or out/'Niagara-1.16.41-1648.apk'
+    if not args.apk_1648 and (not apk.exists() or hashlib.sha256(apk.read_bytes()).hexdigest() not in digests):
+        url = 'https://d.apkpure.net/b/APK/bitpit.launcher?versionCode=1648'
+        subprocess.run(['curl', '--fail', '--location', '--silent', '--show-error', '--retry', '3',
+                        '--max-time', '120', '--output', str(apk), url], check=True)
+    verify('1.16.41-1648', apk, digests, ('auto', 'restore', 'folders-restore'))

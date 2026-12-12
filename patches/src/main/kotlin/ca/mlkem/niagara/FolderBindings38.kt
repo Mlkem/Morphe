@@ -224,22 +224,80 @@ private val names41 = mapOf(
     "zb6WeGAkeFk01GxkRZTwjyHAD" to "gIZNwhK0m0EFcSnyIMa6ljaND40s6",
 )
 
+// Niagara 1.16.41 build 1648 was obfuscated separately from build 1647.
+private val names41Build1648 = mapOf(
+    "BLDdEWAqgmSgtBKrBHAE" to "pbC0KM1ozvSjik3yC",
+    "C07CQRD69zoXzbLCDIVboCy" to "kesjefDTvu",
+    "CGIzpDMt4IosrEXJSXs" to "drT4lgVhsvEHKUoA0RyEmnYA",
+    "DXrRefnGncAQzaLktSL" to "br2sUzklSK98cnsMNGcZbV9Wof7B",
+    "DwJZVMROBU3p2KDNJ9D" to "YXdCaOr5BGPiOi80xfsoJ79ZNved",
+    "F0o2ptD8ZHQLbx1bWQj" to "mpdF4TIRMAox1P",
+    "F0zsLmDyNP46xTEokim0" to "XwMUOd0DZ8B7coudcxxtT0Alx5",
+    "H6XY97VfBd" to "rrGsUG11DV35POLULdcxe",
+    "I60ZWJ2JJQswp5ncJqdmpckTw" to "LpXm81LQfBLqXHcv839n",
+    "JEUXUvcuL2jZkaA3lVI" to "lotIxwozTj2D30OW45WqHqK",
+    "JgVnxRSDpXD" to "O5Htojw4gH48xWoBAZB35PH2",
+    "L9Z5UBTfh8XASMAYBb" to "CtnzqOnsfA0",
+    "Oi8EEimW6PCnY9wobOiEmnRL" to "ZdT3OEm6THh",
+    "QkO0iYBXnHfGs" to "nWDXYEOfAkZRUyj1yR",
+    "R22npmuNnAlm" to "vog1m9CoNT6OtP",
+    "RIsor1V85WbjA" to "sA7TqxZJWI2c7ACEnhQS",
+    "S3wX241M0r7dtme" to "nrIjgC3qXx8VYwKz2zxq",
+    "SVteKkH3agn3HfStY" to "jFexEPid7ouIyt",
+    "T6TlZjUmR83SSjbLrA" to "plSuexlaFKC1m09smvkX5QctGn9EC",
+    "UmorjzOdXluhk2" to "RZzovgGVaCqVtbnNPPX",
+    "X8JK6Afqhu3Jnzb1WcuD" to "QNPcmmWJN5",
+    "XsWJYGAdKRv0cKLyNiHqk" to "lz6xUmSp015f",
+    "XxI9Vaz7yJV4E1n" to "UGbctH9DvjHYkv1lxl",
+    "bU2em0LRuS4u53QWXuuK" to "f2w4Ir2KidydcdbfEkBd",
+    "cZSAj6Yk6k2hoQSAAr0pYx9S" to "ay3DQxExCw0ZDC",
+    "dumwb6g03n1L1jCMzP9" to "FjI0YzJfw5ZqvvfWKi8",
+    "e7kYwfpmdAKwqffy3DHfqSmX" to "zCJIPR7VyQ",
+    "fkQ3p3udaQCrDLpFpQUM2PoTI" to "bEhtu8BEhhG7KcVVxb9udEIsBV1hL",
+    "fu2rtCCigf7Xb3nmMK7yTDWm" to "drT4lgVhsvEHKUoA0RyEmnYA",
+    "i31xkztVRqgXM6VmkhJG3j1ad1OM" to "JWWiDf6Tu5IRYtrS1IJsDqcDnq",
+    "jKmfyue9uxluWGPwaMZ" to "W8fH3pf5xIgtyxjsZQQv",
+    "kHCf7TXmMVX5vxaPS" to "DDd4JRqv2LEcsu",
+    "mRNWiSrsK565ZtCunmotpr" to "HZD5bhs8aNEkrHGnEgT7oHfXucEXK",
+    "n4PP3LbBEB9lzb" to "erD9Mp861uIaK1cdmGHj1Ql",
+    "naks8ZxpaWirE" to "ZtjhhPTUp2Fh6ijndfxFli3",
+    "oQcyEm0ip6kPEdWWSQwBH1uEgiSl" to "TpIZfl2oomiXKI0",
+    "qBlsmBnzmgtZe0gU3u2b" to "eRsBDJJb6abTPeTmNN",
+    "qsNmvj5VLDnsPcq4Ge" to "GetyclnATTyeU6WlCyMWukr4",
+    "rNimljjbL3" to "sA7TqxZJWI2c7ACEnhQS",
+    "rkhpNkl4D1" to "COWY0BzlMzYrY",
+    "rlRt8GlCrM" to "y378Cf9WGBrjD9MJKE3euFgrAIB2Q",
+    "rvL0E3ZQVo9XE" to "bfDFvhFdm8SpeZyr",
+    "u6kWpMmoNHeAi5BeY9jj" to "lIHNxaRq3IcyregODT6GUtui9yOQ",
+    "uP3MjWikAhbpaogvi8rIfV8OZg4pk" to "bKkXZhHrZGE0hCYeVLb7Ci",
+    "uXEn98dBZyHFNcs4SNt" to "uMg5lXQAuxXzaPpsjuTRCvPcaSQ",
+    "vWXwYhWM2HZN" to "CTmPTqXQ6bMDZ9xjYKvKEmTn0td",
+    "wU9F7hXH2h8KnHbCWy3Orm8APDQD" to "Bl8dNzCYDJ8",
+    "wf4rpUdaEtZBdN8GZLUNU8T" to "SBM3uBpR27X7Rve",
+    "zb6WeGAkeFk01GxkRZTwjyHAD" to "CpF9Y7jVSqnrHM7otDeAMeIAH7pH6",
+)
+
 private val identifier = Regex("[A-Za-z0-9_]+")
 
 internal class FolderBindings(
     val names: Map<String, String>, val databaseReader: String,
     val folderContents: String = names.getValue("DXrRefnGncAQzaLktSL"),
-    val appListReader: String = names.getValue("CGIzpDMt4IosrEXJSXs")
+    val appListReader: String = names.getValue("CGIzpDMt4IosrEXJSXs"),
+    val feedChanged: String = names.getValue("i31xkztVRqgXM6VmkhJG3j1ad1OM")
 ) {
     fun name(value: String): String = identifier.replace(value) { names[it.value] ?: it.value }
 }
 
-internal val folderBindings = mapOf(
-    "1.16.38" to FolderBindings(names38, "jWvXewWdTvbuXsq9m9mUy"),
-    "1.16.41" to FolderBindings(names41, databaseReader = "CLCSKo3Km8Ja3",
-        folderContents = "mqmtd1Z1vCEyQEi", appListReader = "CLCSKo3Km8Ja3"),
-    "1.16.40" to FolderBindings(names40, "MvWg2UJfvpqZ1TQACM1oNW7w1gG", "h2x83uHUmFV6"),
-    "1.16.39" to FolderBindings(names39, "aYPVRbn04J9qv"),
+internal val folderBindingsByCode = mapOf(
+    "1644" to FolderBindings(names38, "jWvXewWdTvbuXsq9m9mUy"),
+    "1645" to FolderBindings(names39, "aYPVRbn04J9qv"),
+    "1646" to FolderBindings(names40, "MvWg2UJfvpqZ1TQACM1oNW7w1gG", "h2x83uHUmFV6"),
+    "1647" to FolderBindings(names41, databaseReader = "CLCSKo3Km8Ja3",
+        folderContents = "mqmtd1Z1vCEyQEi", appListReader = "CLCSKo3Km8Ja3",
+        feedChanged = "gIZNwhK0m0EFcSnyIMa6ljaND40s6"),
+    "1648" to FolderBindings(names41Build1648, databaseReader = "br2sUzklSK98cnsMNGcZbV9Wof7B",
+        folderContents = "drT4lgVhsvEHKUoA0RyEmnYA", appListReader = "SDJY2p4xcOxpOtax5v7",
+        feedChanged = "CpF9Y7jVSqnrHM7otDeAMeIAH7pH6"),
 )
 
 // Bind only our injected folder extension to the new host. Its continuation directly
