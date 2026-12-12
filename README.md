@@ -131,7 +131,7 @@ provide privacy.
 ## Patch catalog
 
 <!-- PATCHES_START -->
-> **[v1.0.0-dev.59](https://github.com/Mlkem/Morphe/releases/tag/v1.0.0-dev.59)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;49 patches total
+> **[v1.0.0-dev.60](https://github.com/Mlkem/Morphe/releases/tag/v1.0.0-dev.60)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;49 patches total
 <details>
 <summary>📦 Zoom Earth&nbsp;&nbsp;•&nbsp;&nbsp;7 patches</summary>
 <br>
@@ -163,8 +163,8 @@ provide privacy.
 
 **🎯 Supported versions:**
 
-| 🧪&nbsp;32.20.2.100 | 🧪&nbsp;32.20.0.100 | 🧪&nbsp;32.19.0.100 |
-| :---: | :---: | :---: |
+| 🧪&nbsp;32.21.0.100 | 🧪&nbsp;32.20.2.100 | 🧪&nbsp;32.20.0.100 | 🧪&nbsp;32.19.0.100 |
+| :---: | :---: | :---: | :---: |
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
@@ -249,14 +249,14 @@ provide privacy.
 
 **🎯 Supported versions:**
 
-| 🧪&nbsp;1.16.40 | 🧪&nbsp;1.16.39 | 🧪&nbsp;1.16.38 | 🧪&nbsp;1.16.37 |
-| :---: | :---: | :---: | :---: |
+| 🧪&nbsp;1.16.41 | 🧪&nbsp;1.16.40 | 🧪&nbsp;1.16.39 | 🧪&nbsp;1.16.38 | 🧪&nbsp;1.16.37 |
+| :---: | :---: | :---: | :---: | :---: |
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
-| [Automatic app folders](#automatic-app-folders) | Automatically sorts newly installed apps into native Niagara folders in Favorites, then hides their separate app-list icons after saving. Ten local categories with live switches in Settings > Productivity > Auto folders. Includes sort-existing and restore controls. Unknown apps go to Other Apps. Preserves pinned favorites, manually hidden apps and other profiles. Niagara 1.16.37 through 1.16.40; phone testing pending. |  |
+| [Automatic app folders](#automatic-app-folders) | Automatically sorts newly installed apps into native Niagara folders in Favorites, then hides their separate app-list icons after saving. Ten local categories with live switches in Settings > Productivity > Auto folders. Includes sort-existing and restore controls. Unknown apps go to Other Apps. Preserves pinned favorites, manually hidden apps and other profiles. Niagara 1.16.37 through 1.16.41; phone testing pending. |  |
 | [Enable Niagara Pro](#enable-niagara-pro) | Enables local Pro features in Niagara Launcher 1.16.37. Works independently of Automatic app folders. Online services still require their normal account authorization. Phone testing pending. |  |
-| [Restore Niagara Pro membership](#restore-niagara-pro-membership) | Adds Restore Niagara Pro to Android’s Share menu for membership email links. Niagara verifies the original purchase. Supports Niagara 1.16.40 (1646), 1.16.39 (1645) or 1.16.38 (1644). |  |
+| [Restore Niagara Pro membership](#restore-niagara-pro-membership) | Adds Restore Niagara Pro to Android’s Share menu for membership email links. Niagara verifies the original purchase. Supports Niagara 1.16.41 (1647), 1.16.40 (1646), 1.16.39 (1645) or 1.16.38 (1644). |  |
 
 </details>
 
@@ -310,8 +310,8 @@ provide privacy.
 
 **🎯 Supported versions:**
 
-| 🧪&nbsp;12.11.1 | 🧪&nbsp;12.11.0 |
-| :---: | :---: |
+| 🧪&nbsp;12.11.2 | 🧪&nbsp;12.11.1 | 🧪&nbsp;12.11.0 |
+| :---: | :---: | :---: |
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|

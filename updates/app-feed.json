@@ -2,8 +2,9 @@
   "apps": {
     "bitpit.launcher": {
       "name": "Niagara Launcher",
-      "revision": "fe06f1e84e00346142ba9ad5b2c4fc167f9ddc28e576705533851f423adaea09",
+      "revision": "e2d4e9d1e24033695b7f9bfe3eb8eae451d3f6c7f55373c994bead898e7903e4",
       "supportedVersions": [
+        "1.16.41",
         "1.16.40",
         "1.16.39",
         "1.16.38",
@@ -43,8 +44,9 @@
     },
     "com.amazon.mShop.android.shopping": {
       "name": "Amazon Shopping",
-      "revision": "24068e6d8ce86417fa495c5828e1a7f1095f73843358831139bada1e8121104f",
+      "revision": "fc183ed1b54d825c17e204bd816bdf0d109d1b50887f3a332396683a6a7bc6bb",
       "supportedVersions": [
+        "32.21.0.100",
         "32.20.2.100",
         "32.20.0.100",
         "32.19.0.100"
@@ -206,9 +208,10 @@
     },
     "com.thaidigitalplatform.tagthai": {
       "name": "TAGTHAi",
-      "revision": "7fbb7b519117d5025ae8b3a76e5f875610436b883e380c0df8939ef4386ec752",
+      "revision": "b3d65c2c456dce839758f60e849e64c8b5d30531b1c0062b48f4d824a355a8b1",
       "supportedVersions": [
         "4.25.1",
+        "4.26.2",
         "4.26.1"
       ],
       "upstream": {
@@ -222,8 +225,9 @@
     },
     "com.wongnai.android": {
       "name": "Wongnai",
-      "revision": "25a59594b76287df68e28e7ff5d89fde0f07f52b8771dc5e9e0712440041c772",
+      "revision": "859debb94ff32e94f6f7856656208e5ef3329ff7ed9d5d5e8e6d28e0ff5e83a2",
       "supportedVersions": [
+        "12.11.2",
         "12.11.1",
         "12.11.0"
       ],
@@ -237,9 +241,8 @@
       }
     }
   },
-  "generatedAt": "2026-12-07T12:34:07.708300+00:00",
-  "releaseUrl": "https://github.com/Mlkem/Morphe/releases/tag/v1.0.0-dev.59",
-  "releaseVersion": "1.0.0-dev.59",
-  "schema": 1,
-  "upstreamCheckedAt": "2026-12-12T09:45:45.016033+00:00"
+  "generatedAt": "2026-12-12T16:57:31.151581+00:00",
+  "releaseUrl": "https://github.com/Mlkem/Morphe/releases/tag/v1.0.0-dev.60",
+  "releaseVersion": "1.0.0-dev.60",
+  "schema": 1
 }

@@ -1,3 +1,9 @@
+## [1.0.0-dev.60](https://github.com/Mlkem/Morphe/compare/v1.0.0-dev.59...v1.0.0-dev.60) (2026-12-12)
+
+### 🐛 Bug Fixes
+
+* support updated Niagara, Amazon, TAGTHAi and Wongnai apps ([f4d3c32](https://github.com/Mlkem/Morphe/commit/f4d3c328f8f6d6f2610f2bf0d409ee6bd55e815c))
+
 ## [1.0.0-dev.59](https://github.com/Mlkem/Morphe/compare/v1.0.0-dev.58...v1.0.0-dev.59) (2026-12-07)
 
 ### 🐛 Bug Fixes
