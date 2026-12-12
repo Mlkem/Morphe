@@ -1,3 +1,9 @@
+## [1.0.0-dev.63](https://github.com/Mlkem/Morphe/compare/v1.0.0-dev.62...v1.0.0-dev.63) (2026-12-12)
+
+### 🐛 Bug Fixes
+
+* **niagara:** support both Launcher 1.16.41 builds in automatic folders ([d55d474](https://github.com/Mlkem/Morphe/commit/d55d47422a3ed22df1c777c94e0b87205c39aa38))
+
 ## [1.0.0-dev.62](https://github.com/Mlkem/Morphe/compare/v1.0.0-dev.61...v1.0.0-dev.62) (2026-12-12)
 
 ### 🐛 Bug Fixes
