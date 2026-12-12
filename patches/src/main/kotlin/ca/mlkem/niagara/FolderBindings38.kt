@@ -172,17 +172,72 @@ private val names40 = mapOf(
     "zb6WeGAkeFk01GxkRZTwjyHAD" to "Ajb4YGGS4jfP",
 )
 
+private val names41 = mapOf(
+    "BLDdEWAqgmSgtBKrBHAE" to "I0gLolZ4NodNKmi27zM0z3",
+    "C07CQRD69zoXzbLCDIVboCy" to "rVRWxZPpRPgx4mN",
+    "CGIzpDMt4IosrEXJSXs" to "mqmtd1Z1vCEyQEi",
+    "DXrRefnGncAQzaLktSL" to "ShF31MM9nQwX",
+    "DwJZVMROBU3p2KDNJ9D" to "dnLVVFpt2bzFMQcpVLUyo",
+    "F0o2ptD8ZHQLbx1bWQj" to "VcDJwmJkO2W3srczE9mj1W",
+    "F0zsLmDyNP46xTEokim0" to "t2hHwIdlyEfYI",
+    "H6XY97VfBd" to "vYZGapo8XPlufAK3a6gid1VR",
+    "I60ZWJ2JJQswp5ncJqdmpckTw" to "Q6GjcLBpinVK3HfBz4rObUbRjw",
+    "JEUXUvcuL2jZkaA3lVI" to "Rj39o3Ai9Xut8UDZT",
+    "JgVnxRSDpXD" to "cZ1AmzSAMv3SsPu4Ou3",
+    "L9Z5UBTfh8XASMAYBb" to "ROvDWBOYMpS09leWSfLw",
+    "Oi8EEimW6PCnY9wobOiEmnRL" to "le5Ta7KOrbhw",
+    "QkO0iYBXnHfGs" to "DAfntlELqVGt",
+    "R22npmuNnAlm" to "VBwObbnu9Z2PgdKVS",
+    "RIsor1V85WbjA" to "UpuX2Gv4JmhlqrOQXYO1h",
+    "S3wX241M0r7dtme" to "PHItXI2rHo1PqtpOX4KK",
+    "SVteKkH3agn3HfStY" to "cF1xWB5ImMoIN",
+    "T6TlZjUmR83SSjbLrA" to "kpyZFH47sM",
+    "UmorjzOdXluhk2" to "dBBQHaN9SQjIXvQXs",
+    "X8JK6Afqhu3Jnzb1WcuD" to "RBGct8lPrMjwXz9E9keyP8Lap",
+    "XsWJYGAdKRv0cKLyNiHqk" to "a3q0xL0tOys7AYm",
+    "XxI9Vaz7yJV4E1n" to "XdYW9agkaMt57pXhvXwUbYLenk",
+    "bU2em0LRuS4u53QWXuuK" to "zysnOrXD4xAy4y3lXn7SWv7meHHXV",
+    "cZSAj6Yk6k2hoQSAAr0pYx9S" to "lQdHGtzQMb9r5SKmJO7",
+    "dumwb6g03n1L1jCMzP9" to "gSl3lpZ94A9Uol",
+    "e7kYwfpmdAKwqffy3DHfqSmX" to "cgKXR1bflrjSEYLSc33tnY",
+    "fkQ3p3udaQCrDLpFpQUM2PoTI" to "jbdJRbhjHiCESi70ysnXR",
+    "fu2rtCCigf7Xb3nmMK7yTDWm" to "BD0LGlGrOtthbPRW1ymxtgX",
+    "i31xkztVRqgXM6VmkhJG3j1ad1OM" to "kvShAXU1osZN9c5TRUk1s9Ra",
+    "jKmfyue9uxluWGPwaMZ" to "rUSHeTd34A264ZniRr7zKP",
+    "kHCf7TXmMVX5vxaPS" to "excOttz4Eg6G3r6gNFdYGHAwjq9HA",
+    "mRNWiSrsK565ZtCunmotpr" to "mEubxYqe4NybmDImCMhCEc",
+    "n4PP3LbBEB9lzb" to "EXa6WYSOhd2TM9roSpEaCZX",
+    "naks8ZxpaWirE" to "U4f8CFClTJ",
+    "oQcyEm0ip6kPEdWWSQwBH1uEgiSl" to "lrae2ZyXopxHDhV3RJ",
+    "qBlsmBnzmgtZe0gU3u2b" to "KvhtkjoKLJUJwLo6cifLdusgVhU0",
+    "qsNmvj5VLDnsPcq4Ge" to "ZyE26dMIInzcD",
+    "rNimljjbL3" to "UpuX2Gv4JmhlqrOQXYO1h",
+    "rkhpNkl4D1" to "CH9EifraV8LkeHETv7",
+    "rlRt8GlCrM" to "BAw0FlFW2U5f3s5Jcjst",
+    "rvL0E3ZQVo9XE" to "XIFrFkFhxxnE7ZgRB7M7MQUSPZf79",
+    "u6kWpMmoNHeAi5BeY9jj" to "OrE7a3FC92tB46mr0",
+    "uP3MjWikAhbpaogvi8rIfV8OZg4pk" to "dMAUFBQcHqhKuupPoqhbW7G7XOu",
+    "uXEn98dBZyHFNcs4SNt" to "ao8On8Krom6SAacULZ",
+    "vWXwYhWM2HZN" to "bTGPFLgduHUk",
+    "wU9F7hXH2h8KnHbCWy3Orm8APDQD" to "eoyis7fkOx",
+    "wf4rpUdaEtZBdN8GZLUNU8T" to "NmElhTcGPTr9zdxZKGicU",
+    "zb6WeGAkeFk01GxkRZTwjyHAD" to "gIZNwhK0m0EFcSnyIMa6ljaND40s6",
+)
+
 private val identifier = Regex("[A-Za-z0-9_]+")
 
 internal class FolderBindings(
     val names: Map<String, String>, val databaseReader: String,
-    val folderContents: String = names.getValue("DXrRefnGncAQzaLktSL")
+    val folderContents: String = names.getValue("DXrRefnGncAQzaLktSL"),
+    val appListReader: String = names.getValue("CGIzpDMt4IosrEXJSXs")
 ) {
     fun name(value: String): String = identifier.replace(value) { names[it.value] ?: it.value }
 }
 
 internal val folderBindings = mapOf(
     "1.16.38" to FolderBindings(names38, "jWvXewWdTvbuXsq9m9mUy"),
+    "1.16.41" to FolderBindings(names41, databaseReader = "CLCSKo3Km8Ja3",
+        folderContents = "mqmtd1Z1vCEyQEi", appListReader = "CLCSKo3Km8Ja3"),
     "1.16.40" to FolderBindings(names40, "MvWg2UJfvpqZ1TQACM1oNW7w1gG", "h2x83uHUmFV6"),
     "1.16.39" to FolderBindings(names39, "aYPVRbn04J9qv"),
 )
@@ -217,6 +272,8 @@ internal fun BytecodePatchContext.bindFolderExtension(bindings: FolderBindings) 
                             ref.string == "kHCf7TXmMVX5vxaPS" -> bindings.databaseReader
                         type == pkg + "NativeBridge;" && old.name == "contents" &&
                             ref.string == "DXrRefnGncAQzaLktSL" -> bindings.folderContents
+                        type == pkg + "NativeBridge;" && old.name == "apps" &&
+                            ref.string == "CGIzpDMt4IosrEXJSXs" -> bindings.appListReader
                         else -> bindings.name(ref.string)
                     }
                     if (mapped != ref.string) {

@@ -16,7 +16,7 @@ assert len(amazon['compatiblePackages']) == 1
 amazon_target=amazon['compatiblePackages'][0]
 assert amazon_target['packageName'] == 'com.amazon.mShop.android.shopping'
 assert amazon_target['apkFileType'] == 'APKM'
-assert [t['version'] for t in amazon_target['targets']] == ['32.20.2.100', '32.20.0.100', '32.19.0.100']
+assert [t['version'] for t in amazon_target['targets']] == ['32.21.0.100', '32.20.2.100', '32.20.0.100', '32.19.0.100']
 assert all(t['isExperimental'] and t['minSdk'] == 31 for t in amazon_target['targets'])
 assert amazon['options'] == [], 'Aeroplan account values belong only in device settings'
 walmart_aeroplan=next(p for p in patches if p['name']=='Aeroplan shopping for Walmart Canada')
@@ -26,7 +26,7 @@ assert wa['packageName']=='ca.walmart.ecommerceapp' and [t['version'] for t in w
 niagara=next(p for p in patches if p['name']=='Automatic app folders')
 assert not niagara['default']
 assert niagara['compatiblePackages'][0]['packageName']=='bitpit.launcher'
-assert [t['version'] for t in niagara['compatiblePackages'][0]['targets']]==['1.16.40', '1.16.39', '1.16.38', '1.16.37']
+assert [t['version'] for t in niagara['compatiblePackages'][0]['targets']]==['1.16.41', '1.16.40', '1.16.39', '1.16.38', '1.16.37']
 assert niagara['compatiblePackages'][0]['targets'][0]['isExperimental']
 niagara_pro=next(p for p in patches if p['name']=='Enable Niagara Pro')
 assert niagara_pro['default'] is False and niagara_pro['options']==[]
@@ -39,7 +39,7 @@ restore = next(p for p in patches if p['name'] == 'Restore Niagara Pro membershi
 assert not restore['default'] and len(restore['compatiblePackages']) == 1
 restore_target = restore['compatiblePackages'][0]
 assert restore_target['packageName'] == 'bitpit.launcher'
-assert [(t['version'], t['isExperimental']) for t in restore_target['targets']] == [('1.16.40', True), ('1.16.39', True), ('1.16.38', True)]
+assert [(t['version'], t['isExperimental']) for t in restore_target['targets']] == [('1.16.41', True), ('1.16.40', True), ('1.16.39', True), ('1.16.38', True)]
 legacy_zoom=next(p for p in patches if p['name']=='Remove LiteAPKS nag')
 assert legacy_zoom['default'] is False, 'Legacy 6.1 popup patch must be opt-in'
 assert len(legacy_zoom['compatiblePackages']) == 1
@@ -83,7 +83,7 @@ assert wongnai['default'] is False, 'Untested Wongnai patch must remain opt-in'
 assert len(wongnai['compatiblePackages']) == 1
 wongnai_target=wongnai['compatiblePackages'][0]
 assert wongnai_target['packageName'] == 'com.wongnai.android'
-assert [t['version'] for t in wongnai_target['targets']] == ['12.11.1', '12.11.0']
+assert [t['version'] for t in wongnai_target['targets']] == ['12.11.2', '12.11.1', '12.11.0']
 assert all(t['isExperimental'] for t in wongnai_target['targets'])
 pushpress=next(p for p in patches if p['name']=='Workouts: force CrossFit class')
 assert pushpress['default'] is True
@@ -103,7 +103,7 @@ tagthai=[p for p in patches if any(c['packageName']=='com.thaidigitalplatform.ta
 assert len(tagthai)==3
 for p in tagthai:
     assert not p['default']
-    assert [t['version'] for t in p['compatiblePackages'][0]['targets']]==(['4.26.1', '4.25.1'] if p['name'] == 'Select TAGTHAi text' else ['4.25.1'])
+    assert [t['version'] for t in p['compatiblePackages'][0]['targets']]==(['4.26.2', '4.26.1', '4.25.1'] if p['name'] == 'Select TAGTHAi text' else ['4.25.1'])
     assert all(t['minSdk']==28 and t['isExperimental'] for t in p['compatiblePackages'][0]['targets'])
 gps=next(p for p in patches if p['name']=='Enable GPS Emulator Pro')
 assert gps['default'] is False, 'GPS Emulator must remain opt-in'

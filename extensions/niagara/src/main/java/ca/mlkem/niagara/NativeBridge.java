@@ -53,7 +53,7 @@ public final class NativeBridge {
     public static Object terminal() throws Exception {
         return proxy("b.UmorjzOdXluhk2", (p, m, a) -> {
             if (m.getName().equals("rNimljjbL3")) return emptyContext();
-            if (m.getName().equals("DXrRefnGncAQzaLktSL")) return null;
+            if (m.getDeclaringClass() != Object.class && m.getParameterCount() == 1 && m.getReturnType() == void.class) return null;
             if (m.getName().equals("hashCode")) return System.identityHashCode(p);
             if (m.getName().equals("equals")) return p == a[0];
             return "AutoFolders continuation";
@@ -96,7 +96,8 @@ public final class NativeBridge {
             System.currentTimeMillis(), 3, 0, 0, null, null, 0, 3805440);
         put(entity, "XxI9Vaz7yJV4E1n", 0xff4b8076);
         Object action = proxy("b.vWXwYhWM2HZN", (p, m, a) -> {
-            if (m.getName().equals("QkO0iYBXnHfGs")) return call(a[0], "kHCf7TXmMVX5vxaPS", entity);
+            if (m.getDeclaringClass() != Object.class && m.getParameterCount() == 1 && m.getReturnType() == Object.class)
+                return call(a[0], "kHCf7TXmMVX5vxaPS", entity);
             if (m.getName().equals("hashCode")) return System.identityHashCode(p);
             if (m.getName().equals("equals")) return p == a[0];
             return "AutoFolders create";

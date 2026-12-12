@@ -115,11 +115,16 @@ val allowScreenshots = bytecodePatch(
     }
 }
 
-private val textChannelTypes = mapOf("4.26.1" to "Lu4/j;", "4.25.1" to "LB3/k;")
+private data class TextTarget(val versionCode: String, val channelType: String)
+private val textTargets = mapOf(
+    "4.26.2" to TextTarget("4262001", "LW4/s;"),
+    "4.26.1" to TextTarget("4261001", "Lu4/j;"),
+    "4.25.1" to TextTarget("4251001", "LB3/k;"),
+)
 private val textVersions = Compatibility(
     packageName = "com.thaidigitalplatform.tagthai", name = "TAGTHAi",
     apkFileType = ApkFileType.APKM,
-    targets = textChannelTypes.keys.map { AppTarget(version = it, isExperimental = true, minSdk = 28) }
+    targets = textTargets.keys.map { AppTarget(version = it, isExperimental = true, minSdk = 28) }
 )
 
 val selectText = bytecodePatch(
@@ -134,11 +139,11 @@ val selectText = bytecodePatch(
     extendWith("extensions/tagthai-text.mpe")
     execute {
         val version = packageMetadata.versionName
-        val expectedCode = if (version == "4.26.1") "4261001" else "4251001"
-        check(packageMetadata.packageName == textVersions.packageName && version in textChannelTypes &&
-            packageMetadata.versionCode == expectedCode) { "Unsupported TAGTHAi text selection input." }
+        val textTarget = textTargets[version]
+        check(packageMetadata.packageName == textVersions.packageName && textTarget != null &&
+            packageMetadata.versionCode == textTarget.versionCode) { "Unsupported TAGTHAi text selection input." }
         if (version == "4.25.1") requireOriginalVersion()
-        val channelType = textChannelTypes.getValue(checkNotNull(version))
+        val channelType = textTarget.channelType
         val constructor = Fingerprint(definingClass = BRIDGE, name = "<init>", returnType = "V",
             parameters = listOf("Landroid/view/View;", channelType,
                 "Landroid/view/accessibility/AccessibilityManager;", "Landroid/content/ContentResolver;",

@@ -23,7 +23,7 @@ import kotlin.jvm.functions.Function1;
 /** Version-specific ad request blocking for the user's Wongnai APK. */
 public final class WongnaiAdPatch {
     private static final String PACKAGE = "com.wongnai.android";
-    private static final List<String> VERSIONS = Arrays.asList("12.11.1", "12.11.0");
+    private static final List<String> VERSIONS = Arrays.asList("12.11.2", "12.11.1", "12.11.0");
     private static final String PHOTO_MODEL = "Lcom/wongnai/android/legacy/photo2/model/UiPhotoAds;";
     // Owner, method, static/instance, then the exact parameter types.
     private static String[][] loaders(String version) {

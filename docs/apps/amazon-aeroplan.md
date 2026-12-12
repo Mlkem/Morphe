@@ -10,11 +10,14 @@ The native Amazon screen has a tappable **Aeroplan** badge. It shows whether thi
 
 | Version | Version code |
 | --- | --- |
+| [32.21.0.100 ARM64 XAPK](https://d.apkpure.net/b/XAPK/com.amazon.mShop.android.shopping?versionCode=1243270506&nc=arm64-v8a) | 1243270506 |
 | [32.20.2.100](https://www.apkmirror.com/apk/amazon-mobile-llc/amazon-shopping/amazon-shopping-32-20-2-100-release/amazon-shopping-32-20-2-100-android-apk-download/) | 1243262206 |
 | 32.20.0.100 | 1243260206 |
 | 32.19.0.100 | 1243250306 |
 
-Supply the full APKM, including its ABI and density splits. Each version name must
+On 32.21.0.100 the rebuilt app calls the Aeroplan helper once when the shopping screen resumes. The rest of that method and all 235 original asset and ARM64 library files passed comparison. Live referral credit requires an eligible purchase and was outside this test.
+
+Supply the full APKM or XAPK, including its ABI and density splits. Each version name must
 match its reviewed version code; other builds are rejected.
 
 ## Setup and use

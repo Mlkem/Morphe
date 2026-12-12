@@ -1,6 +1,6 @@
 # Wongnai ad cleanup
 
-The opt-in **Disable Wongnai Google ads** patch supports `com.wongnai.android` 12.11.1 (487) and 12.11.0 (485). Both original bundles passed desktop patching. The new version moves one ad loader into a different class. Device testing remains pending. [APK source](https://apkpure.net/wongnai-restaurants-reviews/com.wongnai.android)
+The opt-in **Disable Wongnai Google ads** patch supports `com.wongnai.android` 12.11.2 (488), 12.11.1 (487) and 12.11.0 (485). On 12.11.2 the rebuilt app skips the five identified Google ad requests and sends photo ads to Wongnai's existing fallback. All 14 original asset and ARM64 library files matched the input. Device testing remains pending. [12.11.2 ARM64 XAPK](https://d.apkpure.net/b/XAPK/com.wongnai.android?versionCode=488&nc=arm64-v8a)
 
 Import this MPP as a local patch bundle, select the original Wongnai
 XAPK and enable this patch. It can be used by itself; it already includes the
