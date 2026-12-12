@@ -117,18 +117,20 @@ def fixture(suffix,label,category,version=1):
     adb('install','-r',signed)
     return pkg
 def database():
-    # Never combine a fresh database with a WAL left over from an earlier pull.
+    # Snapshot only Niagara's database and its SQLite sidecars after stop().
+    # Android may remove unrelated analytics journals while adb pulls a directory.
     target=Path(tempfile.mkdtemp(prefix='db-',dir=OUT))
-    adb('pull','/data/user/0/bitpit.launcher/databases/.',target)
-    for path in target.iterdir():
-        if path.name.endswith(('-wal','-shm','-journal')): continue
-        try:
-            db=sqlite3.connect(path)
-            names={r[0] for r in db.execute("select name from sqlite_master where type='table'")}
-            if {'App','Feed','Shortcut'}<=names: return db
-            db.close()
-        except sqlite3.DatabaseError: pass
-    raise AssertionError('Native launcher database not found')
+    directory='/data/user/0/bitpit.launcher/databases/'
+    files=set(adb('shell','ls','-1',directory).splitlines())
+    assert 'DataBase' in files, 'Native launcher database not found'
+    for name in ('DataBase','DataBase-wal','DataBase-shm','DataBase-journal'):
+        if name in files: adb('pull',directory+name,target/name)
+    assert not adb('shell','pidof','bitpit.launcher',check=False),'Launcher restarted during database snapshot'
+    db=sqlite3.connect(target/'DataBase')
+    names={r[0] for r in db.execute("select name from sqlite_master where type='table'")}
+    if {'App','Feed','Shortcut'}<=names: return db
+    db.close()
+    raise AssertionError('Native launcher tables not found')
 def check_sorted(pkg,title,hidden=True):
     with closing(database()) as db:
         app=db.execute('select id from App where package_name=?',(pkg,)).fetchone()
