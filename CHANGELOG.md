@@ -1,3 +1,9 @@
+## [1.0.0-dev.64](https://github.com/Mlkem/Morphe/compare/v1.0.0-dev.63...v1.0.0-dev.64) (2026-12-12)
+
+### 🐛 Bug Fixes
+
+* **amazon:** make the Aeroplan tracking bar draggable in shopping and web review ([efc79ae](https://github.com/Mlkem/Morphe/commit/efc79ae3e47b4b1cadf33b67490898c17c74a8c8))
+
 ## [1.0.0-dev.63](https://github.com/Mlkem/Morphe/compare/v1.0.0-dev.62...v1.0.0-dev.63) (2026-12-12)
 
 ### 🐛 Bug Fixes
