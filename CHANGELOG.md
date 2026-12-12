@@ -1,3 +1,9 @@
+## [1.0.0-dev.62](https://github.com/Mlkem/Morphe/compare/v1.0.0-dev.61...v1.0.0-dev.62) (2026-12-12)
+
+### 🐛 Bug Fixes
+
+* **walmart:** make Aeroplan status draggable on both shopping screens ([b0349ea](https://github.com/Mlkem/Morphe/commit/b0349ead6c60455c23c4863540643a3f4a170c5a))
+
 ## [1.0.0-dev.61](https://github.com/Mlkem/Morphe/compare/v1.0.0-dev.60...v1.0.0-dev.61) (2026-12-12)
 
 ### 🐛 Bug Fixes
