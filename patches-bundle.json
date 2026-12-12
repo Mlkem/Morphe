@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-12T18:31:23",
-  "description": "## [1.0.0-dev.63](https://github.com/Mlkem/Morphe/compare/v1.0.0-dev.62...v1.0.0-dev.63) (2026-12-12)\n\n### 🐛 Bug Fixes\n\n* **niagara:** support both Launcher 1.16.41 builds in automatic folders ([d55d474](https://github.com/Mlkem/Morphe/commit/d55d47422a3ed22df1c777c94e0b87205c39aa38))",
-  "download_url": "https://github.com/Mlkem/Morphe/releases/download/v1.0.0-dev.63/patches-1.0.0-dev.63.mpp",
+  "created_at": "2026-12-12T18:41:52",
+  "description": "## [1.0.0-dev.64](https://github.com/Mlkem/Morphe/compare/v1.0.0-dev.63...v1.0.0-dev.64) (2026-12-12)\n\n### 🐛 Bug Fixes\n\n* **amazon:** make the Aeroplan tracking bar draggable in shopping and web review ([efc79ae](https://github.com/Mlkem/Morphe/commit/efc79ae3e47b4b1cadf33b67490898c17c74a8c8))",
+  "download_url": "https://github.com/Mlkem/Morphe/releases/download/v1.0.0-dev.64/patches-1.0.0-dev.64.mpp",
   "signature_download_url": "",
-  "version": "1.0.0-dev.63"
+  "version": "1.0.0-dev.64"
 }

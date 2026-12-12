@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.0.0-dev.63",
+  "version": "1.0.0-dev.64",
   "patches": [
     {
       "name": "100 Zoom Earth favourites",
@@ -31,7 +31,7 @@
     },
     {
       "name": "Aeroplan shopping",
-      "description": "Opens the official Aeroplan referral in Amazon Shopping and shows when the link was sent. Optional web review checks cart timing, categories and local order summaries.",
+      "description": "Opens the official Aeroplan referral in Amazon Shopping and shows when the link was sent. Drag the tracking bar in Amazon or web cart review. Tap it for referral details. Optional web review checks cart timing, categories and local order summaries.",
       "default": false,
       "category": null,
       "compatiblePackages": [

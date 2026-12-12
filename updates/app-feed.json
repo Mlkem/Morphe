@@ -28,7 +28,7 @@
     },
     "ca.walmart.ecommerceapp": {
       "name": "Walmart Canada",
-      "revision": "77ce0b7d22aa9ff2fede3537402fb536385a11192e1d5f2739db898cdde04794",
+      "revision": "b33b2c0141155caf3a7f920c53b4e348a27553f4f5a0d8503d25e2d2f3f11417",
       "supportedVersions": [
         "26.41.2",
         "26.31"
@@ -44,7 +44,7 @@
     },
     "com.amazon.mShop.android.shopping": {
       "name": "Amazon Shopping",
-      "revision": "fa92f073ee363b910ada7775f8e01cc1f6f9319d2e54991724c877ee93489625",
+      "revision": "46348deb7ce391125f96915c863d206571ac7edb3fcf63b7f1fe7359dd0d1de6",
       "supportedVersions": [
         "32.21.0.100",
         "32.20.2.100",
@@ -241,9 +241,8 @@
       }
     }
   },
-  "generatedAt": "2026-12-12T18:31:38.548547+00:00",
-  "releaseUrl": "https://github.com/Mlkem/Morphe/releases/tag/v1.0.0-dev.63",
-  "releaseVersion": "1.0.0-dev.63",
-  "schema": 1,
-  "upstreamCheckedAt": "2026-12-12T18:32:27.802357+00:00"
+  "generatedAt": "2026-12-12T18:42:09.760769+00:00",
+  "releaseUrl": "https://github.com/Mlkem/Morphe/releases/tag/v1.0.0-dev.64",
+  "releaseVersion": "1.0.0-dev.64",
+  "schema": 1
 }

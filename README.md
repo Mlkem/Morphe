@@ -132,7 +132,7 @@ provide privacy.
 ## Patch catalog
 
 <!-- PATCHES_START -->
-> **[v1.0.0-dev.63](https://github.com/Mlkem/Morphe/releases/tag/v1.0.0-dev.63)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;49 patches total
+> **[v1.0.0-dev.64](https://github.com/Mlkem/Morphe/releases/tag/v1.0.0-dev.64)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;49 patches total
 <details>
 <summary>📦 Zoom Earth&nbsp;&nbsp;•&nbsp;&nbsp;7 patches</summary>
 <br>
@@ -169,7 +169,7 @@ provide privacy.
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
-| [Aeroplan shopping](#aeroplan-shopping) | Opens the official Aeroplan referral in Amazon Shopping and shows when the link was sent. Optional web review checks cart timing, categories and local order summaries. |  |
+| [Aeroplan shopping](#aeroplan-shopping) | Opens the official Aeroplan referral in Amazon Shopping and shows when the link was sent. Drag the tracking bar in Amazon or web cart review. Tap it for referral details. Optional web review checks cart timing, categories and local order summaries. |  |
 
 </details>
 
