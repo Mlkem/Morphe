@@ -1,3 +1,9 @@
+## [1.0.0-dev.61](https://github.com/Mlkem/Morphe/compare/v1.0.0-dev.60...v1.0.0-dev.61) (2026-12-12)
+
+### 🐛 Bug Fixes
+
+* **zoomearth:** support both popup patch selections on 6.3.3 ([4290984](https://github.com/Mlkem/Morphe/commit/42909847ecc88094410bcf9d7f253390722184af))
+
 ## [1.0.0-dev.60](https://github.com/Mlkem/Morphe/compare/v1.0.0-dev.59...v1.0.0-dev.60) (2026-12-12)
 
 ### 🐛 Bug Fixes
