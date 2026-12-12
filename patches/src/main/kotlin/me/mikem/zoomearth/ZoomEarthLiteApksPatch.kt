@@ -19,19 +19,10 @@ private val liteDexHashes = mapOf(
     "classes3.dex" to "0a2dbbb1821d49e34b80912414b6bfbe4fe16b44b4d795d687b8a38f39ae2de7"
 )
 
-val removeZoomEarthLitePromotions = rawResourcePatch(
-    name = "Remove Zoom Earth LiteAPKs promotions",
-    description = "Removes the two injected promotional startup calls from the supplied working LiteAPKs 6.3.3 APK. " +
-        "Preserves its restored startup methods and DEX layout. Use this APK as input; do not select the original-only startup patch. Phone retest required.",
-    default = false
-) {
-    dependsOn(ca.mlkem.updates.startupUpdates)
-    compatibleWith(Compatibility(
-        name = "Zoom Earth", packageName = "com.neave.zoomearth", apkFileType = ApkFileType.APK,
-        description = "Exact supplied LiteAPKs 6.3.3 (52) APK required; original Play archive is not supported by this patch.",
-        targets = listOf(AppTarget(version = "6.3.3", isExperimental = true, minSdk = 26))
-    ))
+// Both user-facing popup selections share this dependency. Morphe applies it once.
+internal val liteApks633PopupCleanup = rawResourcePatch {
     execute {
+        if (packageMetadata.versionName == "6.1") return@execute
         check(packageMetadata.packageName == "com.neave.zoomearth" &&
             packageMetadata.versionName == "6.3.3" && packageMetadata.versionCode == "52") {
             "Requires the supplied working Zoom Earth LiteAPKs 6.3.3 (52) APK."
@@ -75,5 +66,22 @@ val removeZoomEarthLitePromotions = rawResourcePatch(
         val checksum = Adler32().apply { update(bytes, 12, bytes.size - 12) }.value.toInt()
         ByteBuffer.wrap(bytes).order(ByteOrder.LITTLE_ENDIAN).putInt(8, checksum)
         get("classes.dex").writeBytes(bytes)
+    }
+}
+
+val removeZoomEarthLitePromotions = rawResourcePatch(
+    name = "Remove Zoom Earth LiteAPKs promotions",
+    description = "Removes the two injected promotional startup calls from the supplied working LiteAPKs 6.3.3 APK. " +
+        "Preserves its restored startup methods and DEX layout. Use this APK as input; do not select the original-only startup patch. Phone retest required.",
+    default = false
+) {
+    dependsOn(ca.mlkem.updates.startupUpdates, liteApks633PopupCleanup)
+    compatibleWith(Compatibility(
+        name = "Zoom Earth", packageName = "com.neave.zoomearth", apkFileType = ApkFileType.APK,
+        description = "Exact supplied LiteAPKs 6.3.3 (52) APK required; original Play archive is not supported by this patch.",
+        targets = listOf(AppTarget(version = "6.3.3", isExperimental = true, minSdk = 26))
+    ))
+    execute {
+        check(packageMetadata.versionName == "6.3.3") { "Requires Zoom Earth LiteAPKs 6.3.3 (52)." }
     }
 }

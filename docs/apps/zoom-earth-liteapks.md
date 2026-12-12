@@ -28,11 +28,10 @@ or distributed inside the patch bundle.
    earlier original ZIP, installed original app, saved original copy or exported
    `Zoom_Earth-v6.3.3-mlkemac_patches-v1.0.0-dev.11.apk`. Updating the patch source
    does not replace the chosen input.
-3. Select **Remove Zoom Earth LiteAPKs promotions**, plus the desired feature
-   patches below. They are all opt-in.
-4. Leave **Allow Zoom Earth patched installation** and the legacy
-   **Remove LiteAPKS nag** unselected. They target different inputs.
-5. Build, sign and install with your usual Morphe signing key, then test launch,
+3. Select **Remove LiteAPKS nag** or **Remove Zoom Earth LiteAPKs promotions**.
+   Selecting both removes the same two startup calls once. The older name also
+   supports the matching 6.1 repack. The popup cleanup works on its own.
+4. Build, sign and install with your usual Morphe signing key, then test launch,
    live weather/map loading and resume. A differently signed installed APK cannot
    be updated in place; retain/export wanted app data before replacing it.
 
@@ -58,8 +57,9 @@ thread and a promotional dialog. It changes **12 instruction bytes** and header
 checksums only; it neither returns early from `onCreate` nor rebuilds DEX pools.
 The promotional classes remain packaged but these two startup calls no longer run.
 
-`classes2.dex`, `classes3.dex`, the manifest, native libraries, resources and all
-other app entries remain unchanged. Feature selections edit only
+`classes2.dex`, `classes3.dex`, assets and native libraries match the supplied
+input after popup cleanup. Current Morphe builds also add the collection's update
+provider and rebuild the manifest and resource table. Feature selections edit
 `assets/public/assets/js/app.js`. Both verified JavaScript variants normalize to
 the exact original asset hash; unrecognized changes are rejected. The cleanup
 rejects the original Play archive, modified DEX files and repeated application.
@@ -70,6 +70,26 @@ Original and comparison APKs, extracted app code and signing keys are not
 published. [Validation record](zoom-earth-liteapks-validation.json).
 
 ## Verification and phone retest
+
+The December 12 test applied each public popup selection separately and both
+together to the supplied 6.3.3 APK. Every output had identical app entries.
+Its main DEX matched the independently checked two-call edit from November.
+Each selection rejected the stock 6.3.3 archive. Applying the cleanup to an
+already cleaned APK also failed before creating an output.
+
+On a fresh Android 15 emulator with networking off, the supplied APK displayed
+the LiteAPKs download dialog on first launch. The patched copy opened without
+the dialog. After switching away and returning, the same process displayed
+Zoom Earth's map controls and its “No connection” message. Live imagery and
+physical-phone behavior still need a device test.
+
+To repeat the current bundle check with JDK 21 and Morphe Desktop:
+
+```sh
+python3 tests/zoomearth/verify_popup_selections.py "$MORPHE_DESKTOP_JAR" "$COLLECTION_MPP" "$WORKING_LITE_APK" "$STOCK_ZOOM_ARCHIVE"
+```
+
+### Historical dev.11 tests
 
 The real-APK harness checks every nonempty combination of the four feature
 patches and cleanup: **31 combinations**, reverse execution order, input

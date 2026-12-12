@@ -33,9 +33,8 @@ verified desktop output.
    **Experimental app versions**.
 2. Select the original **6.3.3 ZIP/APKM**, including its device splits. If the
    picker excludes ZIP files, rename a copy to `.apkm`.
-3. Select **Allow Zoom Earth patched installation**, plus whichever of the four
-   feature patches you want. Do **not** select the legacy
-   **Remove LiteAPKS nag** patch: that remains limited to its modified 6.1 input.
+3. The two LiteAPKs popup selections apply only to the repacked app. The
+   original Play archive has no LiteAPKs popup.
 4. Build, sign and install using your usual Morphe key. Keep that key for later
    updates. Android requires matching signatures to update an installed app.
 5. Check launch and live weather/map loading before relying on this build.
@@ -160,4 +159,6 @@ temporary signing keys are not published. [Machine record](zoom-earth-validation
   Morphe patch log. Confirm the source version and exact patch selections, then
   compare the APK's DEX and JavaScript with the desktop output before another retry.
 
-The legacy 6.1 LiteAPKS/9MOD popup-removal patch is now **opt-in and experimental**. It must resolve both original dialog fingerprints before any bytecode changes; an unmatched or different 6.1 APK is rejected. This prevents the earlier partial-mutation path but does **not** establish phone compatibility or support for 6.3.3.
+**Remove LiteAPKS nag** is opt-in and experimental. On 6.1 it requires both
+original dialog fingerprints. On the supplied 6.3.3 repack it uses the same
+two-call cleanup as **Remove Zoom Earth LiteAPKs promotions**.

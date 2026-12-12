@@ -12,6 +12,7 @@ private val ZOOM_EARTH = Compatibility(
     packageName = "com.neave.zoomearth",
     apkFileType = ApkFileType.APK,
     targets = listOf(
+        AppTarget(version = "6.3.3", isExperimental = true, minSdk = 26),
         AppTarget(version = "6.1", isExperimental = true),
     ),
 )
@@ -39,13 +40,17 @@ private object LiteApksDialogBuilderAltFingerprint : Fingerprint(
 @Suppress("unused")
 val removeLiteApksNagPatch = bytecodePatch(
     name = "Remove LiteAPKS nag",
-    description = "Legacy Zoom Earth 6.1 LiteAPKS/9MOD popup cleanup. Both original fingerprints must match; unverified on a phone.",
+    description = "Removes the promotional popup from the matching Zoom Earth LiteAPKs repack. On 6.3.3 it shares the Remove Zoom Earth LiteAPKs promotions cleanup. On 6.1 it checks both dialog builders.",
     default = false,
 ) {
-    dependsOn(ca.mlkem.updates.startupUpdates)
+    dependsOn(ca.mlkem.updates.startupUpdates, liteApks633PopupCleanup)
     compatibleWith(ZOOM_EARTH)
 
     execute {
+        if (packageMetadata.versionName == "6.3.3") return@execute
+        check(packageMetadata.packageName == "com.neave.zoomearth" && packageMetadata.versionName == "6.1") {
+            "Requires a supported Zoom Earth LiteAPKs repack."
+        }
         // Resolve both version-specific methods before changing either. The
         // older implementation could leave a partially modified input if the
         // second fingerprint failed after the first return was inserted.

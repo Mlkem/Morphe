@@ -41,9 +41,9 @@ restore_target = restore['compatiblePackages'][0]
 assert restore_target['packageName'] == 'bitpit.launcher'
 assert [(t['version'], t['isExperimental']) for t in restore_target['targets']] == [('1.16.41', True), ('1.16.40', True), ('1.16.39', True), ('1.16.38', True)]
 legacy_zoom=next(p for p in patches if p['name']=='Remove LiteAPKS nag')
-assert legacy_zoom['default'] is False, 'Legacy 6.1 popup patch must be opt-in'
+assert legacy_zoom['default'] is False, 'LiteAPKs popup patch must be opt-in'
 assert len(legacy_zoom['compatiblePackages']) == 1
-assert [t['version'] for t in legacy_zoom['compatiblePackages'][0]['targets']] == ['6.1']
+assert [t['version'] for t in legacy_zoom['compatiblePackages'][0]['targets']] == ['6.3.3', '6.1']
 assert all(t['isExperimental'] for t in legacy_zoom['compatiblePackages'][0]['targets'])
 zoom_names={'Enable Zoom Earth Pro features','Remove Zoom Earth ads','100 Zoom Earth favourites','Quiet Zoom Earth prompts','Allow Zoom Earth patched installation','Remove Zoom Earth LiteAPKs promotions'}
 zoom=[p for p in patches if p['name'] in zoom_names]

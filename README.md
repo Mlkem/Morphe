@@ -110,9 +110,10 @@ See [Gboard installation and compatibility](docs/apps/gboard.md).
 
 [Download the tested Walmart Canada 26.31 (26310017) APKM](https://www.apkmirror.com/apk/walmart/walmart-shopping-made-easy/walmart-grocery-shopping-26-31-release/walmart-grocery-shopping-26-31-android-apk-download/).
 The 26.41.2 update was verified against the original ARM64 APKPure XAPK (26410201); select that original local file for this version. The direct APKMirror link above remains the legacy 26.31 input.
-APKMirror may not carry every supported app/version; use a matching original local
-file when needed. The legacy Zoom Earth 6.1 popup-removal patch requires its
-matching modified input. Do not select it for the new 6.3.3 patches.
+For the promotional popup in the supplied Zoom Earth LiteAPKs 6.3.3 APK, select
+either **Remove LiteAPKS nag** or **Remove Zoom Earth LiteAPKs promotions**.
+Both names apply the same cleanup. The older name also supports the matching
+6.1 repack. [Zoom Earth inputs and test results](docs/apps/zoom-earth-liteapks.md).
 
 ## Release channels
 
