@@ -10,9 +10,9 @@
         "1.16.37"
       ],
       "upstream": {
-        "checkedAt": "2026-12-11T15:23:37.804119+00:00",
+        "checkedAt": "2026-12-12T09:45:33.013760+00:00",
         "playStore": {
-          "checkedAt": "2026-12-11T15:23:37.586459+00:00",
+          "checkedAt": "2026-12-12T09:45:32.831192+00:00",
           "listedUpdatedOn": "Dec 10, 2026",
           "source": "Google Play",
           "status": "ok",
@@ -33,7 +33,7 @@
         "26.31"
       ],
       "upstream": {
-        "checkedAt": "2026-12-11T15:23:38.853470+00:00",
+        "checkedAt": "2026-12-12T09:45:33.923546+00:00",
         "listedUpdatedOn": "Dec 10, 2026",
         "source": "Google Play",
         "status": "ok",
@@ -50,12 +50,12 @@
         "32.19.0.100"
       ],
       "upstream": {
-        "checkedAt": "2026-12-11T15:23:39.785759+00:00",
+        "checkedAt": "2026-12-12T09:45:34.751283+00:00",
         "listedUpdatedOn": "Dec 5, 2026",
         "source": "Google Play",
         "status": "ok",
         "url": "https://play.google.com/store/apps/details?id=com.amazon.mShop.android.shopping&hl=en&gl=CA",
-        "version": "32.20.2.100"
+        "version": "32.21.0.100"
       }
     },
     "com.google.android.gm": {
@@ -65,7 +65,7 @@
         "2026.10.26.1012468012.Release"
       ],
       "upstream": {
-        "checkedAt": "2026-12-11T15:23:40.703402+00:00",
+        "checkedAt": "2026-12-12T09:45:35.579614+00:00",
         "listedUpdatedOn": "Dec 10, 2026",
         "source": "Google Play",
         "status": "version_unavailable",
@@ -84,7 +84,7 @@
         "18.5.4.993608717-release-arm64-v8a"
       ],
       "upstream": {
-        "checkedAt": "2026-12-11T15:23:41.610883+00:00",
+        "checkedAt": "2026-12-12T09:45:36.418417+00:00",
         "listedUpdatedOn": "Dec 3, 2026",
         "source": "Google Play",
         "status": "version_unavailable",
@@ -99,7 +99,7 @@
         "1.4.11"
       ],
       "upstream": {
-        "checkedAt": "2026-12-11T15:23:42.703530+00:00",
+        "checkedAt": "2026-12-12T09:45:37.250227+00:00",
         "listedUpdatedOn": "Jun 22, 2026",
         "source": "Google Play",
         "status": "ok",
@@ -115,7 +115,7 @@
         "6.1"
       ],
       "upstream": {
-        "checkedAt": "2026-12-11T15:23:43.626895+00:00",
+        "checkedAt": "2026-12-12T09:45:38.107261+00:00",
         "listedUpdatedOn": "Oct 21, 2026",
         "source": "Google Play",
         "status": "ok",
@@ -133,7 +133,7 @@
         "6.1.20_31181"
       ],
       "upstream": {
-        "checkedAt": "2026-12-11T15:23:44.613350+00:00",
+        "checkedAt": "2026-12-12T09:45:38.950518+00:00",
         "listedUpdatedOn": "Dec 7, 2026",
         "source": "Google Play",
         "status": "ok",
@@ -149,7 +149,7 @@
         "1.4"
       ],
       "upstream": {
-        "checkedAt": "2026-12-11T15:23:45.528078+00:00",
+        "checkedAt": "2026-12-12T09:45:39.777860+00:00",
         "source": "Google Play",
         "status": "version_unavailable",
         "url": "https://play.google.com/store/apps/details?id=com.openwith.app&hl=en&gl=CA"
@@ -166,8 +166,8 @@
         "3.42.0"
       ],
       "upstream": {
-        "checkedAt": "2026-12-11T15:23:46.437586+00:00",
-        "listedUpdatedOn": "Nov 21, 2026",
+        "checkedAt": "2026-12-12T09:45:40.676982+00:00",
+        "listedUpdatedOn": "Nov 20, 2026",
         "source": "Google Play",
         "status": "ok",
         "url": "https://play.google.com/store/apps/details?id=com.pushpress.memberportal&hl=en&gl=CA",
@@ -181,12 +181,12 @@
         "3.36"
       ],
       "upstream": {
-        "checkedAt": "2026-12-11T15:23:47.355183+00:00",
-        "listedUpdatedOn": "Dec 10, 2026",
+        "checkedAt": "2026-12-12T09:45:41.512205+00:00",
+        "listedUpdatedOn": "Dec 11, 2026",
         "source": "Google Play",
         "status": "ok",
         "url": "https://play.google.com/store/apps/details?id=com.rosteam.gpsemulator&hl=en&gl=CA",
-        "version": "3.41"
+        "version": "3.44"
       }
     },
     "com.songsterr": {
@@ -196,8 +196,8 @@
         "7.1.6"
       ],
       "upstream": {
-        "checkedAt": "2026-12-11T15:23:48.259142+00:00",
-        "listedUpdatedOn": "Dec 11, 2026",
+        "checkedAt": "2026-12-12T09:45:42.417438+00:00",
+        "listedUpdatedOn": "Dec 10, 2026",
         "source": "Google Play",
         "status": "ok",
         "url": "https://play.google.com/store/apps/details?id=com.songsterr&hl=en&gl=CA",
@@ -212,7 +212,7 @@
         "4.26.1"
       ],
       "upstream": {
-        "checkedAt": "2026-12-11T15:23:49.163282+00:00",
+        "checkedAt": "2026-12-12T09:45:43.246233+00:00",
         "listedUpdatedOn": "Dec 1, 2026",
         "source": "Google Play",
         "status": "ok",
@@ -228,7 +228,7 @@
         "12.11.0"
       ],
       "upstream": {
-        "checkedAt": "2026-12-11T15:23:50.060181+00:00",
+        "checkedAt": "2026-12-12T09:45:44.114879+00:00",
         "listedUpdatedOn": "Dec 3, 2026",
         "source": "Google Play",
         "status": "ok",
@@ -241,5 +241,5 @@
   "releaseUrl": "https://github.com/Mlkem/Morphe/releases/tag/v1.0.0-dev.59",
   "releaseVersion": "1.0.0-dev.59",
   "schema": 1,
-  "upstreamCheckedAt": "2026-12-11T15:23:50.955647+00:00"
+  "upstreamCheckedAt": "2026-12-12T09:45:45.016033+00:00"
 }
