@@ -10,6 +10,16 @@ replace that build. The corrected bridge uses the menu's own account converter.
 
 ## Original input
 
+### December 7 build
+
+**The separate Gmail copy is unsupported on `2026.12.07.1039710455.Release` (66261091).** The dev.60 catalog keeps its October target. The original ARM64 APKMirror bundle had SHA-256 `2d83df124356a310891606cd8041f433adb534a09e2532f7217568d9f425e529`. All 28 component APKs passed Android signature verification.
+
+On December 12, a display-only test build preserved all 398,350 original methods and the complete account list. Five account-picker, avatar, inbox and settings hooks passed structural checks. All 11 account-visibility tests passed with synthetic accounts, including hiding, restoring and keeping the current account reachable.
+
+A separately signed test copy then installed alongside stock Gmail on Android 15. After its private data provider was routed to the copy, it opened Gmail’s welcome activity and exited. Package verification rejected the copy’s package name and signing certificate before sign-in. The account switcher, mail sync and notifications could not be verified in the separate copy. The test used a disposable emulator with no user accounts. [Original release listing](https://www.apkmirror.com/apk/google-inc/gmail/gmail-2026-12-07-1039710455-release-release/)
+
+### Earlier builds
+
 The newer `2026.11.09.1019722178.Release` (66177385) was checked on December 2 with a local display-only prototype. Its account-list filter, inbox initialization, avatar action and two modern settings-menu actions were present in the rebuilt APK. The complete original account list and all 387,682 original method entries were retained. This test covered the display changes only. The full published patch targets the October input below.
 
 - Package: `com.google.android.gm`
