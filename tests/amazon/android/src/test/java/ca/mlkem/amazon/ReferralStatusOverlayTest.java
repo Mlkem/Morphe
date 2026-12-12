@@ -16,9 +16,9 @@ import static org.robolectric.Shadows.shadowOf;
 
 @RunWith(RobolectricTestRunner.class)
 @Config(manifest = Config.NONE, sdk = 35)
-public class WalmartStatusOverlayTest {
+public class ReferralStatusOverlayTest {
     Activity activity;
-    WalmartStatusOverlay overlay;
+    ReferralStatusOverlay overlay;
     TextView status;
     int reviews, pageClicks;
 
@@ -33,20 +33,28 @@ public class WalmartStatusOverlayTest {
         status.setOnClickListener(v -> reviews++);
         View page = new View(activity);
         page.setOnClickListener(v -> pageClicks++);
-        overlay = new WalmartStatusOverlay(activity, page, status);
+        overlay = new ReferralStatusOverlay(activity, page, status);
         activity.setContentView(overlay);
         layout(600, 900);
     }
 
     private void layout(int width, int height) {
-        overlay.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
+        layout(overlay, width, height);
+    }
+
+    private static void layout(ReferralStatusOverlay target, int width, int height) {
+        target.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
                 View.MeasureSpec.makeMeasureSpec(height, View.MeasureSpec.EXACTLY));
-        overlay.layout(0, 0, width, height);
+        target.layout(0, 0, width, height);
     }
 
     private void touch(int action, int x, int y) {
+        touch(overlay, action, x, y);
+    }
+
+    private static void touch(ReferralStatusOverlay target, int action, int x, int y) {
         MotionEvent event = MotionEvent.obtain(10, 30, action, x, y, 0);
-        try { overlay.dispatchTouchEvent(event); } finally { event.recycle(); }
+        try { target.dispatchTouchEvent(event); } finally { event.recycle(); }
     }
 
     @Test public void dragsInBothAxesAndKeepsTheFullBarVisibleAfterResizeAndReopen() {
@@ -93,7 +101,7 @@ public class WalmartStatusOverlayTest {
         AeroplanBridge.suppressStartupOffer();
         AeroplanBridge.onWalmartStart(activity);
         shadowOf(android.os.Looper.getMainLooper()).idle();
-        WalmartStatusOverlay nativeOverlay = activity.getWindow().getDecorView().findViewWithTag(WalmartNativeStatus.TAG);
+        ReferralStatusOverlay nativeOverlay = activity.getWindow().getDecorView().findViewWithTag(WalmartNativeStatus.TAG);
         assertNotNull(nativeOverlay);
         AeroplanBridge.onWalmartStart(activity);
         shadowOf(android.os.Looper.getMainLooper()).idle();
@@ -121,7 +129,7 @@ public class WalmartStatusOverlayTest {
         View item = new View(activity);
         item.setOnClickListener(v -> pageClicks++);
         shopping.addView(item);
-        shopping.addView(new WalmartStatusOverlay(activity, null, new TextView(activity)));
+        shopping.addView(new ReferralStatusOverlay(activity, null, new TextView(activity)));
         activity.setContentView(shopping);
         int exact = View.MeasureSpec.makeMeasureSpec(600, View.MeasureSpec.EXACTLY);
         shopping.measure(exact, exact);
@@ -132,5 +140,40 @@ public class WalmartStatusOverlayTest {
         }
         shadowOf(android.os.Looper.getMainLooper()).idle();
         assertEquals(1, pageClicks);
+    }
+
+    @Test public void amazonShoppingAndCartReviewRememberDragsInBothDirections() {
+        NativeReferralStatus.attach(activity);
+        TextView chip = activity.getWindow().getDecorView().findViewWithTag("ca.mlkem.amazon.native_referral_status");
+        ReferralStatusOverlay shopping = (ReferralStatusOverlay) chip.getParent();
+        layout(shopping, 600, 900);
+        int initialX = Math.round(chip.getX());
+        int initialY = Math.round(chip.getY());
+        assertTrue(initialX > 100);
+        touch(shopping, MotionEvent.ACTION_DOWN, initialX + 4, initialY + 4);
+        touch(shopping, MotionEvent.ACTION_MOVE, 14, 600);
+        touch(shopping, MotionEvent.ACTION_UP, 14, 600);
+        assertTrue(chip.getX() < initialX);
+        assertTrue(chip.getY() > initialY);
+        assertNull(org.robolectric.shadows.ShadowAlertDialog.getLatestAlertDialog());
+
+        ReviewActivity review = Robolectric.buildActivity(ReviewActivity.class).setup().get();
+        TextView banner = org.robolectric.util.ReflectionHelpers.getField(review, "banner");
+        ReferralStatusOverlay web = (ReferralStatusOverlay) banner.getParent();
+        layout(web, 600, 900);
+        assertTrue(banner.getY() > 300);
+        int x = Math.round(banner.getX()) + 4, y = Math.round(banner.getY()) + 4;
+        touch(web, MotionEvent.ACTION_DOWN, x, y);
+        touch(web, MotionEvent.ACTION_MOVE, 250, 24);
+        touch(web, MotionEvent.ACTION_UP, 250, 24);
+        shadowOf(android.os.Looper.getMainLooper()).idle();
+        assertTrue(chip.getY() < 100);
+        NativeReferralStatus.attach(activity);
+        assertSame(shopping, chip.getParent());
+        int chipX = Math.round(chip.getX()) + 3, chipY = Math.round(chip.getY()) + 3;
+        touch(shopping, MotionEvent.ACTION_DOWN, chipX, chipY);
+        touch(shopping, MotionEvent.ACTION_UP, chipX, chipY);
+        AlertDialog dialog = org.robolectric.shadows.ShadowAlertDialog.getLatestAlertDialog();
+        assertEquals("Aeroplan referral status", shadowOf(dialog).getTitle());
     }
 }

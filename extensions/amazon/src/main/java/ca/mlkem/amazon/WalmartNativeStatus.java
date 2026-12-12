@@ -48,15 +48,8 @@ final class WalmartNativeStatus {
                 .setTitle("Aeroplan referral status").setMessage(state.details)
                 .setNegativeButton("Close", null)
                 .setPositiveButton("Aeroplan review", (dialog, which) -> ReviewActivity.open(activity)).show());
-        WalmartStatusOverlay overlay = new WalmartStatusOverlay(activity, null, status);
+        ReferralStatusOverlay overlay = new ReferralStatusOverlay(activity, null, status);
         overlay.setTag(TAG);
-        overlay.setPadding(margin, margin, margin, margin);
-        overlay.setOnApplyWindowInsetsListener((view, insets) -> {
-            view.setPadding(margin + insets.getSystemWindowInsetLeft(), margin + insets.getSystemWindowInsetTop(),
-                    margin + insets.getSystemWindowInsetRight(), margin + insets.getSystemWindowInsetBottom());
-            return insets;
-        });
-        ((FrameLayout) decor).addView(overlay, new FrameLayout.LayoutParams(-1, -1));
-        overlay.requestApplyInsets();
+        overlay.attachToDecor((FrameLayout) decor, margin);
     }
 }

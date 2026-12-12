@@ -64,6 +64,7 @@ private val aeroplanManifest = resourcePatch {
 val aeroplanShoppingPatch = bytecodePatch(
     name = "Aeroplan shopping",
     description = "Opens the official Aeroplan referral in Amazon Shopping and shows when the link was sent. " +
+        "Drag the tracking bar in Amazon or web cart review. Tap it for referral details. " +
         "Optional web review checks cart timing, categories and local order summaries.",
     default = false,
 ) {

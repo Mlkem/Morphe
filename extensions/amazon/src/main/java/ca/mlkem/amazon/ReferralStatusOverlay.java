@@ -10,24 +10,44 @@ import android.widget.FrameLayout;
 import android.widget.TextView;
 
 /** The review and shopping screens share a position within their own available space. */
-final class WalmartStatusOverlay extends FrameLayout implements SharedPreferences.OnSharedPreferenceChangeListener {
+final class ReferralStatusOverlay extends FrameLayout implements SharedPreferences.OnSharedPreferenceChangeListener {
     private final TextView status;
     private final SharedPreferences position;
     private final int touchSlop;
+    private final boolean startAtEnd;
+    private final int initialTopOffset;
     private float fractionX, fractionY;
     private float downX, downY, startX, startY;
     private boolean dragging, tracking;
 
-    WalmartStatusOverlay(Context context, View page, TextView status) {
+    ReferralStatusOverlay(Context context, View page, TextView status) {
+        this(context, page, status, false, 0);
+    }
+
+    ReferralStatusOverlay(Context context, View page, TextView status, boolean startAtEnd, int initialTopOffset) {
         super(context);
         this.status = status;
+        this.startAtEnd = startAtEnd;
+        this.initialTopOffset = initialTopOffset;
         touchSlop = ViewConfiguration.get(context).getScaledTouchSlop();
-        position = context.getSharedPreferences("mlkem_walmart_referral_position", Context.MODE_PRIVATE);
-        fractionX = position.getFloat("x", 0f);
-        fractionY = position.getFloat("y", 0f);
+        String prefs = "ca.walmart.ecommerceapp".equals(context.getPackageName())
+                ? "mlkem_walmart_referral_position" : "mlkem_amazon_referral_position";
+        position = context.getSharedPreferences(prefs, Context.MODE_PRIVATE);
         if (page != null) addView(page, new LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT));
         addView(status, new LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT, Gravity.TOP | Gravity.LEFT));
         status.setOnTouchListener(this::touch);
+        restorePosition();
+    }
+
+    void attachToDecor(FrameLayout decor, int margin) {
+        setPadding(margin, margin, margin, margin);
+        setOnApplyWindowInsetsListener((view, insets) -> {
+            view.setPadding(margin + insets.getSystemWindowInsetLeft(), margin + insets.getSystemWindowInsetTop(),
+                    margin + insets.getSystemWindowInsetRight(), margin + insets.getSystemWindowInsetBottom());
+            return insets;
+        });
+        decor.addView(this, new LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT));
+        requestApplyInsets();
     }
 
     @Override protected void onMeasure(int widthSpec, int heightSpec) {
@@ -60,14 +80,15 @@ final class WalmartStatusOverlay extends FrameLayout implements SharedPreference
     }
 
     private void restorePosition() {
-        fractionX = position.getFloat("x", 0f);
-        fractionY = position.getFloat("y", 0f);
+        fractionX = position.getFloat("x", -1f);
+        fractionY = position.getFloat("y", -1f);
         place();
     }
 
     private void place() {
-        status.setTranslationX(travelX() * fractionX);
-        status.setTranslationY(travelY() * fractionY);
+        float defaultX = startAtEnd && getLayoutDirection() != View.LAYOUT_DIRECTION_RTL ? 1f : 0f;
+        status.setTranslationX(travelX() * (fractionX < 0 ? defaultX : fractionX));
+        status.setTranslationY(fractionY < 0 ? Math.min(initialTopOffset, travelY()) : travelY() * fractionY);
     }
 
     private boolean touch(View view, MotionEvent event) {

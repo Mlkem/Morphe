@@ -109,7 +109,6 @@ public final class ReviewActivity extends Activity {
         root.addView(nativeShopping);
         banner = new TextView(this); banner.setTextSize(14); banner.setTextColor(Color.WHITE);
         banner.setPadding(dp(12),dp(8),dp(12),dp(8)); banner.setOnClickListener(v -> review());
-        if (!walmart) root.addView(banner);
         retry = new Button(this);
         retry.setAllCaps(false); retry.setText("Retry referral in Walmart");
         retry.setOnClickListener(v -> {
@@ -126,7 +125,7 @@ public final class ReviewActivity extends Activity {
         });
         root.addView(browser);
         frame = new FrameLayout(this);
-        View shoppingPage = walmart ? new WalmartStatusOverlay(this, frame, banner) : frame;
+        View shoppingPage = new ReferralStatusOverlay(this, frame, banner);
         root.addView(shoppingPage, new LinearLayout.LayoutParams(-1, 0, 1));
         setContentView(root);
         startOffer();

@@ -92,7 +92,6 @@ final class NativeReferralStatus implements Application.ActivityLifecycleCallbac
             chip = new Chip(activity);
             chip.setTag(TAG);
             chip.setTextSize(13);
-            chip.setMaxWidth(Math.round(activity.getResources().getDisplayMetrics().widthPixels * .8f));
             chip.setMaxLines(2);
             chip.setTextColor(Color.WHITE);
             chip.setGravity(Gravity.CENTER);
@@ -110,28 +109,10 @@ final class NativeReferralStatus implements Application.ActivityLifecycleCallbac
                 .setNegativeButton("Close", null)
                 .setNeutralButton("Start referral", (d, w) -> AeroplanBridge.open(activity, true))
                 .setPositiveButton("Web cart review", (d, w) -> ReviewActivity.open(activity)).show());
-            FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(-2, -2, Gravity.TOP | Gravity.END);
-            final int margin = Math.round(8 * density);
-            final int top = Math.round(56 * density);
-            lp.setMarginEnd(margin);
-            lp.topMargin = top;
-            chip.setOnApplyWindowInsetsListener((v, insets) -> {
-                FrameLayout.LayoutParams p = (FrameLayout.LayoutParams) v.getLayoutParams();
-                int insetEnd = v.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL
-                    ? insets.getSystemWindowInsetLeft() : insets.getSystemWindowInsetRight();
-                int end = margin + insetEnd;
-                int offset = top + insets.getSystemWindowInsetTop();
-                if (p.topMargin != offset || p.getMarginEnd() != end) {
-                    p.topMargin = offset;
-                    p.setMarginEnd(end);
-                    v.setLayoutParams(p);
-                }
-                return insets;
-            });
-            frame.addView(chip, lp);
-            chip.requestApplyInsets();
+            ReferralStatusOverlay overlay = new ReferralStatusOverlay(activity, null, chip, true, Math.round(48 * density));
+            overlay.attachToDecor(frame, Math.round(8 * density));
         }
-        chip.bringToFront();
+        ((View) chip.getParent()).bringToFront();
         chip.run();
     }
 

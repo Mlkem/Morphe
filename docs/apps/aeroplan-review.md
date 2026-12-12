@@ -6,9 +6,10 @@ Activate before adding items. Sign in on the official eStore page, check the mer
 
 **Walmart native shopping is the default.** Sign in and tap **Shop & earn**. Once the official referral supplies a Walmart shopping link, the helper sends that exact destination to Walmart Canada and closes. Continue shopping and checking out in the native app. The handoff does not establish that points will post. For the web cart checker and automatic order capture, turn off **Shop in the Walmart app after activation** before the referral completes. If Android cannot open Walmart, retry the same link or switch to web review.
 
-Drag the Aeroplan status bar on either the Walmart review screen or the regular
-shopping screen. Both screens remember its position. Tap the bar to open the
-review or see the latest referral handoff. “Link sent to Walmart” records the
+In Amazon or Walmart, drag the Aeroplan status bar on the regular shopping screen
+or in web cart review. Each app remembers the position across its two screens
+and when you reopen it. Tap the bar to open the review or see the latest referral
+handoff. “Link sent to Walmart” records the
 handoff on this device. Aeroplan confirms points for eligible orders.
 
 If Walmart stalls, the banner shows the last stage (eStore offer, confirmation, redirect service, Rakuten or Walmart.ca), the time spent there and any error Android reports. The helper can follow the supplied redirect once automatically. **Continue** follows an available partner link. **Retry referral in Walmart** and **Browser** reuse the exact official link, including if Walmart itself starts loading and stalls. When no link is available, **Restart in browser** opens the official eStore for a fresh visit. A successful browser handoff closes the review window.
