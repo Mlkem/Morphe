@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.0.0-dev.60",
+  "version": "1.0.0-dev.61",
   "patches": [
     {
       "name": "100 Zoom Earth favourites",
@@ -1256,7 +1256,7 @@
     },
     {
       "name": "Remove LiteAPKS nag",
-      "description": "Legacy Zoom Earth 6.1 LiteAPKS/9MOD popup cleanup. Both original fingerprints must match; unverified on a phone.",
+      "description": "Removes the promotional popup from the matching Zoom Earth LiteAPKs repack. On 6.3.3 it shares the Remove Zoom Earth LiteAPKs promotions cleanup. On 6.1 it checks both dialog builders.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -1269,6 +1269,13 @@
           "signatures": null,
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "6.3.3",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 26,
+              "description": null
+            },
             {
               "version": "6.1",
               "versionCodes": null,
