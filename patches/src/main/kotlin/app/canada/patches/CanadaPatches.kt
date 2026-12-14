@@ -40,7 +40,7 @@ private const val S = "Lapp/canada/walmart/ShoppingMode;"
 private const val C = "Lapp/canada/walmart/ChecklistTools;"
 internal val canada = Compatibility(name="Walmart Canada", packageName="ca.walmart.ecommerceapp",
     apkFileType=ApkFileType.APKM, appIconColor=0x0071CE,
-    targets=listOf(AppTarget(version="26.41.2", isExperimental=true), AppTarget(version="26.31", isExperimental=true)))
+    targets=listOf(AppTarget(version="26.41.3", isExperimental=true), AppTarget(version="26.41.2", isExperimental=true), AppTarget(version="26.31", isExperimental=true)))
 
 internal val walmartReviewComponents = bytecodePatch {
     dependsOn(ca.mlkem.amazon.aeroplanReviewManifest)
@@ -82,7 +82,7 @@ val patchTools = bytecodePatch(name="Patch Tools — Canada",
 }
 
 val defaultLists = bytecodePatch(name="Default Lists Tab — Canada",
-    description="Open Lists when entering My Items. Walmart Canada 26.31 and 26.41.2.", default=true) {
+    description="Open Lists when entering My Items. Walmart Canada 26.31, 26.41.2 and 26.41.3.", default=true) {
     dependsOn(ca.mlkem.updates.startupUpdates)
     compatibleWith(canada); dependsOn(walmartCompatibility)
     execute {
@@ -94,11 +94,11 @@ val defaultLists = bytecodePatch(name="Default Lists Tab — Canada",
     }
 }
 val stock = bytecodePatch(name="Stock Availability — Canada",
-    description="Show list availability. On 26.41.2, read product-detail quantities into Patch tools → Stock checker with separate pickup, delivery and shipping labels. Missing numbers stay unknown; no watchlist or order-limit guesses.", default=true) {
+    description="Show list availability. On 26.41.2 and 26.41.3, read product-detail quantities into Patch tools → Stock checker with separate pickup, delivery and shipping labels. Missing numbers stay unknown; no watchlist or order-limit guesses.", default=true) {
     dependsOn(ca.mlkem.updates.startupUpdates)
     compatibleWith(canada); dependsOn(walmartCompatibility, patchTools)
     execute {
-        if (isWalmart26412()) installStockCapture()
+        if (isWalmart2641()) installStockCapture()
         val report=canadaFingerprint(definingClass="Lcom/walmart/glass/integration/root/RootActivity;",name="onCreate",parameters=listOf("Landroid/os/Bundle;"),returnType="V").method
         report.addInstructions(0,"invoke-static {}, Lapp/canada/walmart/PatchStatus;->stock()V")
         val method=canadaFingerprint(definingClass="Lcom/walmart/glass/lists/view/lists/h;",name="H",
@@ -205,7 +205,7 @@ val priceHistory = bytecodePatch(name="Personal Price History — Canada",
             val hook="invoke-static/range {p0 .. p1}, $L->bindBrowse(Landroid/view/View;Ljava/lang/Object;)V"
             // New static binders reuse parameter registers. Capture the view/model on entry;
             // bindBrowse posts visible UI work until native binding has completed.
-            if (isWalmart26412()) bind.addInstructions(0,hook)
+            if (isWalmart2641()) bind.addInstructions(0,hook)
             else bind.instructions.withIndex().filter{it.value.opcode==Opcode.RETURN_VOID}.map{it.index}.reversed().forEach {
                 bind.insertAtTarget(it,hook)
             }
@@ -239,7 +239,7 @@ val shoppingMode = bytecodePatch(name="Shopping Mode — Canada",
         for (adapter in listOf("Lcom/walmart/glass/lists/view/lists/a;", "Le40/e0;")) {
         val bind=canadaFingerprint(definingClass=adapter,name="onBindViewHolder",
             parameters=listOf("Landroidx/recyclerview/widget/RecyclerView\$A;","I"),returnType="V").method
-        if (isWalmart26412()) {
+        if (isWalmart2641()) {
             bind.addInstructions(0,"invoke-static/range {p1 .. p1}, $S->afterBindDeferred(Ljava/lang/Object;)V")
         } else bind.instructions.withIndex().filter{it.value.opcode==Opcode.RETURN_VOID}.map{it.index}.reversed().forEach {
             bind.insertAtTarget(it,"invoke-static/range {p1 .. p1}, $S->afterBind(Ljava/lang/Object;)V")
@@ -349,7 +349,7 @@ val hideAds = bytecodePatch(name="Hide Ads and Sponsored Content — Canada",
         constructor.instructions.withIndex().filter{it.value.opcode==Opcode.RETURN_VOID}.map{it.index}.reversed().forEach {
             constructor.insertAtTarget(it,"invoke-static/range {p0 .. p0}, Lapp/canada/walmart/AdCleaner;->dedicated(Landroid/view/View;)V")
         }
-        if (isWalmart26412()) {
+        if (isWalmart2641()) {
             // Sponsored binding moved to a delegate that no longer receives the whole card.
             // Capture its native model at the card binder entry and apply after binding.
             for (bind in browseBinders()) bind.addInstructions(0,

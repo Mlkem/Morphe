@@ -7,8 +7,8 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.extensions.InstructionExtensions.removeInstructions
 
-/** Reviewed mappings for the original 26.41.2 (26410201) ARM64 XAPK. */
-private val types26412 = mapOf(
+/** Reviewed mappings for the original 26.41.2 (26410201) and 26.41.3 (26410311) ARM64 XAPKs. */
+private val types2641 = mapOf(
     "LCH/b;" to "LwI/a;", "LYh0/l;" to "Lpl0/j;", "LbT/b;" to "LwU/d;",
     "Lv51/i;" to "LXa1/j;", "Lb40/p;" to "LV50/q;", "LS30/j;" to "LM50/k;",
     "Lcom/walmart/glass/lists/view/lists/h;" to "Lcom/walmart/glass/lists/view/lists/i;",
@@ -19,14 +19,27 @@ private val types26412 = mapOf(
 )
 
 context(context: BytecodePatchContext)
-internal fun isWalmart26412() = context.packageMetadata.versionName == "26.41.2"
+internal fun isWalmart2641() = with(context.packageMetadata) {
+    (versionName == "26.41.2" && versionCode == "26410201") ||
+        (versionName == "26.41.3" && versionCode == "26410311")
+}
 
 context(context: BytecodePatchContext)
-internal fun canadaType(type: String) = if (isWalmart26412()) types26412[type] ?: type else type
+internal fun canadaType(type: String): String {
+    if (!isWalmart2641()) return type
+    if (context.packageMetadata.versionName == "26.41.3") {
+        when (type) {
+            "LYh0/l;" -> return "Lpl0/i;"
+            "LbT/b;" -> return "LwU/c;"
+        }
+    }
+    return types2641[type] ?: type
+}
 
 context(context: BytecodePatchContext)
 internal fun canadaFingerprint(definingClass: String, name: String, parameters: List<String>, returnType: String): Fingerprint {
-    if (!isWalmart26412()) return Fingerprint(definingClass=definingClass, name=name, parameters=parameters, returnType=returnType)
+    if (!isWalmart2641()) return Fingerprint(definingClass=definingClass, name=name, parameters=parameters, returnType=returnType)
+    val is26413 = context.packageMetadata.versionName == "26.41.3"
     var targetName = name
     var targetParameters = parameters.map { canadaType(it) }
     when (definingClass) {
@@ -37,10 +50,10 @@ internal fun canadaFingerprint(definingClass: String, name: String, parameters: 
         "Lcom/walmart/glass/lists/view/lists/h;" -> if (name == "H") targetName = "U"
         "Lcom/walmart/glass/ui/product/tile/GridProductTileView;" -> if (name == "B1") {
             targetName = "S1"
-            targetParameters = listOf(definingClass) + targetParameters + listOf("Lw21/j0;", "I")
+            targetParameters = listOf(definingClass) + targetParameters + listOf(if (is26413) "Lw21/k0;" else "Lw21/j0;", "I")
         }
         "Lcom/walmart/glass/ui/product/tile/LargeListProductTileView;" -> if (name == "z1") {
-            targetName = "N1"
+            targetName = if (is26413) "O1" else "N1"
             targetParameters = targetParameters.map { if (it == "Ljava/util/Map;") "Ljava/util/LinkedHashMap;" else it }
         }
     }
@@ -55,12 +68,12 @@ internal val walmartCompatibility = bytecodePatch {
         // names are reused across APK variants, so fail closed on the code too.
         check(packageMetadata.packageName == "ca.walmart.ecommerceapp" &&
             ((packageMetadata.versionName == "26.31" && packageMetadata.versionCode == "26310017") ||
-             (isWalmart26412() && packageMetadata.versionCode == "26410201"))) {
-            "Requires original Walmart Canada 26.31 (26310017) or 26.41.2 (26410201). Do not force other builds."
+             isWalmart2641())) {
+            "Requires original Walmart Canada 26.31 (26310017), 26.41.2 (26410201) or 26.41.3 (26410311). Do not force other builds."
         }
-        if (isWalmart26412()) {
+        if (isWalmart2641()) {
             val accessors = mapOf(
-                "appVersion" to "26.41.2", "productGetter" to "p", "checklistItemGetter" to "f",
+                "appVersion" to packageMetadata.versionName, "productGetter" to "p", "checklistItemGetter" to "f",
                 "checkedGetter" to "g", "checklistAdapter" to "com.walmart.glass.lists.view.lists.b",
                 "collectedAdapter" to "Y50.q0", "browsePriceGetter" to "N", "actionEnum" to "V50.q",
                 "adapterItemGetter" to "w", "childAdaptersGetter" to "w"

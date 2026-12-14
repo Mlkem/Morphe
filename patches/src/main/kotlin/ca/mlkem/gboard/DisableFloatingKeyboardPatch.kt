@@ -20,6 +20,7 @@ private const val CURRENT = "18.6.7.1002251336-release-arm64-v8a"
 
 private const val BETA = "18.8.0.1022711984-beta-arm64-v8a"
 private const val BETA_1882 = "18.8.2.1022711984-beta-arm64-v8a"
+private const val RELEASE_1884 = "18.8.4.1022711984-release-arm64-v8a"
 private const val RELEASE_1883 = "18.8.3.1022711984-release-arm64-v8a"
 
 private data class PopupBindings(
@@ -60,6 +61,17 @@ private val betaBindings = KeyboardBindings(
 )
 
 private val bindings = mapOf(
+    RELEASE_1884 to KeyboardBindings(
+        manager = "Lpty;", resolver = "Lpuc;", support = "au", auto = "af", oneHanded = "aw",
+        shortcut = "gk", shortcutArg = "Lphr;", setter = "ai", modeGetter = "H", contextGetter = "I",
+        flagHolder = "Lpvq;", flagType = "Lomj;", settings = "Lpvu;", options = "Lazo;",
+        eligibility = "Lptp;->d(Landroid/content/Context;Lqzo;)Z",
+        popup = PopupBindings(
+            actionType = "Lqec;", listType = "Lwyz;", entry = "Lqfb;",
+            exactLookup = "a", fallbackLookup = "b", actionsField = "f",
+            typeField = "c", entriesField = "d", codeField = "c"
+        )
+    ),
     RELEASE_1883 to KeyboardBindings(
         manager = "Lptv;", resolver = "Lptz;", support = "au", auto = "af", oneHanded = "aw",
         shortcut = "gk", shortcutArg = "Lpho;", setter = "ai", modeGetter = "H", contextGetter = "I",
@@ -114,6 +126,8 @@ val disableGboardFloatingKeyboard = bytecodePatch(
             "the standard Gboard patches, including GboardWu package rename, in one run.",
         targets = bindings.keys.map {
             when (it) {
+                RELEASE_1884 -> AppTarget(version = it, versionCodes = mapOf(SupportedAbi.ARM64_V8A to 176125094),
+                    isExperimental = true, minSdk = 26, description = "Tested on the standalone ARM64 APK (Android 8+).")
                 RELEASE_1883 -> AppTarget(version = it, versionCodes = mapOf(SupportedAbi.ARM64_V8A to 176125038),
                     isExperimental = true, minSdk = 26, description = "ARM64 standalone APK (Android 8+) or complete XAPK (Android 12L+).")
                 BETA_1882 -> AppTarget(version = it, versionCodes = mapOf(SupportedAbi.ARM64_V8A to 176124990),

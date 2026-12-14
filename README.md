@@ -81,7 +81,7 @@ sorting existing apps, and restoring icons. See [Niagara details](docs/apps/niag
 | Gmail | `com.google.android.gm` 2026.10.26.1012468012.Release | Account visibility setting; separate GmsCore copy | Experimental; [setup and limits](docs/apps/gmail.md) |
 | Anker eufy | `com.oceanwing.battery.cam` 6.1.40, 6.1.32, 6.1.30, 6.1.20 | Camera-focused tabs and native promotion cleanup | All three options rebuilt on 6.1.40 for ARM64 and 32-bit ARM. [Inputs and phone checks](docs/apps/eufy.md) |
 | Music League | `com.musicleague.app` 1.4.11, 1.4.9 | Recovered patch sources | Combined bundle awaits phone testing |
-| Walmart Canada | `ca.walmart.ecommerceapp` 26.41.2 (26410201), 26.31 | 15 patches, including Aeroplan cart review and order history | Beta; exact-count response and phone testing pending |
+| Walmart Canada | `ca.walmart.ecommerceapp` 26.41.3 (26410311), 26.41.2 (26410201), 26.31 | 15 patches, including Aeroplan cart review and order history | Beta; exact-count response and phone testing pending |
 | Wongnai | `com.wongnai.android` 12.11.2, 12.11.1, 12.11.0 | Ad fix 1.0.0 | Phone testing pending |
 | Zoom Earth | `com.neave.zoomearth` 6.3.3 (52); legacy 6.1 | Local Pro, no ads, 100 favourites, quiet prompts; cleanup for the supplied working LiteAPKs APK | Attached failing dev.11 APK uses the original Play input; LiteAPKs-based phone retest still pending |
 | PushPress Members | `com.pushpress.memberportal` 3.47.0, 3.46.0, 3.45.0, 3.44.0, 3.42.0 | CrossFit-only selector | Experimental; phone testing pending |
@@ -89,7 +89,7 @@ sorting existing apps, and restoring icons. See [Niagara details](docs/apps/niag
 | GPS Emulator | `com.rosteam.gpsemulator` 3.36 (336) | Fresh Pro patch; 1,000 favourites | Opt-in beta; phone testing pending |
 | TAGTHAi | `com.thaidigitalplatform.tagthai` 4.26.2 and 4.26.1 (text selection), 4.25.1 | Accessibility, screenshots, text panel | Known white-screen launch failure in dev.7 and dev.8; diagnosis pending |
 | Songsterr | `com.songsterr` 7.1.6 (2012282388) | Highest local premium tier; player/UI/ad gates | Opt-in; server features and phone runtime unverified |
-| Gboard | `com.google.android.inputmethod.latin` 18.8.3, 18.6.10, 18.6.7 and 18.5.4 ARM64 releases, plus 18.8.2 and 18.8.0 ARM64 betas | Optional floating and one-handed mode block alongside standard Gboard patches | Opt-in beta. Phone testing pending. |
+| Gboard | `com.google.android.inputmethod.latin` 18.8.4, 18.8.3, 18.6.10, 18.6.7 and 18.5.4 ARM64 releases, plus 18.8.2 and 18.8.0 ARM64 betas | Optional floating and one-handed mode block alongside standard Gboard patches | Opt-in beta. Phone testing pending. |
 | Merge XAPK only | Universal | Merge-only 1.0.0 | Opt-in; uses Morphe's merge/sign flow |
 
 The Amazon Aeroplan patch, Music League Hermes patch, Walmart Remove Shop patch and universal merge utility
@@ -102,14 +102,14 @@ See [TAGTHAi setup and limits](docs/apps/tagthai.md). See
 validation](docs/apps/openwith.md). Walmart price history records prices you actually encounter;
 it does not provide past prices from a remote database. See [Walmart details](docs/apps/walmart-canada.md).
 
-For Gboard 18.8.3, select the **original ARM64 release XAPK or standalone APK**, then add
+For Gboard 18.8.4, select the **original ARM64 standalone APK**. For 18.8.3, use the original ARM64 release XAPK or standalone APK. Add
 **Disable Gboard floating and one-handed modes** alongside your usual patches in the same run.
 See [Gboard installation and compatibility](docs/apps/gboard.md).
 
 ### Finding the original APK
 
 [Download the tested Walmart Canada 26.31 (26310017) APKM](https://www.apkmirror.com/apk/walmart/walmart-shopping-made-easy/walmart-grocery-shopping-26-31-release/walmart-grocery-shopping-26-31-android-apk-download/).
-The 26.41.2 update was verified against the original ARM64 APKPure XAPK (26410201); select that original local file for this version. The direct APKMirror link above remains the legacy 26.31 input.
+For Walmart Canada, select the full original ARM64 XAPK for 26.41.3 (26410311) or 26.41.2 (26410201). The direct APKMirror link above remains the legacy 26.31 input.
 For the promotional popup in the supplied Zoom Earth LiteAPKs 6.3.3 APK, select
 either **Remove LiteAPKS nag** or **Remove Zoom Earth LiteAPKs promotions**.
 Both names apply the same cleanup. The older name also supports the matching

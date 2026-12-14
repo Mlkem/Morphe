@@ -6,11 +6,11 @@ import com.android.tools.smali.dexlib2.iface.reference.*;
 import java.util.*;
 import java.util.zip.*;
 import java.io.*;
-/** Exact native contracts and hook coverage for Walmart Canada 26.41.2. */
+/** Exact native contracts and hook coverage for Walmart Canada 26.41.2 and 26.41.3. */
 public class Verify26412 {
  static final String TILE="Lcom/walmart/glass/lists/view/lists/ListDetailTileView;";
  static Map<String,ClassDef> classes=new HashMap<>();
- static Set<String> wanted=new HashSet<>(Arrays.asList(TILE,"Lpl0/j;","LwU/d;","Lcom/walmart/glass/integration/root/RootActivity;","Lcom/walmart/glass/lists/domain/ListItem$ListDetailItem;","Lcom/walmart/glass/lists/domain/ListItemProduct;","LV50/q;","LXa1/j;","Landroidx/constraintlayout/widget/ConstraintLayout$LayoutParams;"));
+ static Set<String> wanted=new HashSet<>(Arrays.asList(TILE,"Lcom/walmart/glass/integration/root/RootActivity;","Lcom/walmart/glass/lists/domain/ListItem$ListDetailItem;","Lcom/walmart/glass/lists/domain/ListItemProduct;","LV50/q;","LXa1/j;","Landroidx/constraintlayout/widget/ConstraintLayout$LayoutParams;"));
  static void require(boolean b,String message){if(!b)throw new AssertionError(message);}
  static void field(String owner,String name,String type){
    for(Field f:classes.get(owner).getFields()) if(f.getName().equals(name) && f.getType().equals(type))return;
@@ -31,6 +31,10 @@ public class Verify26412 {
    throw new AssertionError("Getter does not read expected field: "+owner+"->"+name+" / "+target);
  }
  public static void main(String[]args)throws Exception{
+   String version=args.length>1?args[1]:"26.41.2";
+   require(version.equals("26.41.2")||version.equals("26.41.3"),"Unsupported Walmart version");
+   wanted.add(version.equals("26.41.3")?"Lpl0/i;":"Lpl0/j;");
+   wanted.add(version.equals("26.41.3")?"LwU/c;":"LwU/d;");
    String stockBase="Lcom/walmart/glass/featureitem/orchestration/graphql/generated/fragment/";
    for(String type:Arrays.asList("FullProductFragment","FullProductFragment$FulfillmentOption","FullProductFragmentImpl_ResponseAdapter$FullProductFragment","FulfillmentOptionV2Fragment","PickupOptionLocationAddressFragment","FulfillmentOptionV2Fragment$LocationAddress","FulfillmentOptionV2Fragment$OnPickupOptionV2","FulfillmentOptionV2Fragment$OnDeliveryOptionV2","FulfillmentOptionV2Fragment$OnShippingOptionV2","FulfillmentOptionV2Fragment$OnInStorePurchaseOptionV2","FulfillmentOptionV2Fragment$OnHOTDeliveryOptionV2"))wanted.add(stockBase+type+";");
    wanted.add("Lcom/walmart/glass/lists/domain/PriceInfo;");
@@ -144,7 +148,7 @@ public class Verify26412 {
    require(!sites.containsKey(TILE+"->setBuyMoreAndSaveView"),"Legacy promotion-only model hook remains");
    require(calls.get("browse")==2,"Both product-card layouts must suppress sponsored cards");
    require(sites.get("Lcom/walmart/glass/ui/product/tile/GridProductTileView;->S1").contains("Lapp/canada/walmart/ListEnhancements;->bindBrowse"),"Missing grid history");
-   require(sites.get("Lcom/walmart/glass/ui/product/tile/LargeListProductTileView;->N1").contains("Lapp/canada/walmart/ListEnhancements;->bindBrowse"),"Missing list-card history");
+   require(sites.getOrDefault("Lcom/walmart/glass/ui/product/tile/LargeListProductTileView;->"+(version.equals("26.41.3")?"O1":"N1"),Collections.emptySet()).contains("Lapp/canada/walmart/ListEnhancements;->bindBrowse"),"Missing list-card history");
    ClassDef sparky=classes.get("LwI/a;");require(sparky.getInterfaces().contains("LXa1/c;"),"Sparky tab no longer implements the native action-tab contract");
    boolean label=false,icon=false;
    for(Method m:sparky.getMethods())if(m.getImplementation()!=null)for(Instruction i:m.getImplementation().getInstructions()){
@@ -156,14 +160,14 @@ public class Verify26412 {
    require(!sites.containsKey("Lcom/walmart/glass/integration/root/RootActivity;->onCreateOptionsMenu"),"Obsolete toolbar hook remains");
    require(calls.getOrDefault("suppress",0)==2&&calls.getOrDefault("fab",0)==1,"Missing Sparky nudges/FAB hooks");
    Map<String,String> accessors=new LinkedHashMap<>();
-   String[][] expected={{"appVersion","26.41.2"},{"productGetter","p"},{"checklistItemGetter","f"},{"checkedGetter","g"},{"checklistAdapter","com.walmart.glass.lists.view.lists.b"},{"collectedAdapter","Y50.q0"},{"browsePriceGetter","N"},{"actionEnum","V50.q"},{"adapterItemGetter","w"},{"childAdaptersGetter","w"}};
+   String[][] expected={{"appVersion",version},{"productGetter","p"},{"checklistItemGetter","f"},{"checkedGetter","g"},{"checklistAdapter","com.walmart.glass.lists.view.lists.b"},{"collectedAdapter","Y50.q0"},{"browsePriceGetter","N"},{"actionEnum","V50.q"},{"adapterItemGetter","w"},{"childAdaptersGetter","w"}};
    ClassDef compat=classes.get("Lapp/canada/walmart/RuntimeCompatibility;");require(compat!=null,"Missing compatibility dependency");
    for(Method m:compat.getMethods())if(m.getImplementation()!=null)for(Instruction i:m.getImplementation().getInstructions())if(i instanceof ReferenceInstruction && ((ReferenceInstruction)i).getReference() instanceof StringReference)accessors.put(m.getName(),((StringReference)((ReferenceInstruction)i).getReference()).getString());
    for(String[] pair:expected)require(pair[1].equals(accessors.get(pair[0])),"Wrong runtime accessor "+pair[0]);
    System.out.println("Sparky tab label, tools icon and exclusive tools click verified; old toolbar hook removed.");
    System.out.println("Common list-row binding, browse history, ad containers/cards and patch status hooks verified.");
    System.out.println("Runtime field/method targets present; no duplicate target classes.");
-   System.out.println("26.41.2 getter field semantics and both checklist adapter contracts verified.");
+   System.out.println(version+" getter field semantics and both checklist adapter contracts verified.");
    System.out.println("Injected calls: "+calls);
  }
 }

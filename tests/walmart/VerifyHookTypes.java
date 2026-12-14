@@ -65,7 +65,7 @@ public final class VerifyHookTypes {
   return false;
  }
  public static void main(String[]args)throws Exception {
-  modern=args.length>2&&args[2].equals("26.41.2");
+  modern=args.length>2&&(args[2].equals("26.41.2") || args[2].equals("26.41.3"));
   framework=new ZipFile(args[1]);List<Method> modified=new ArrayList<>();
   try(ZipFile z=new ZipFile(args[0])){for(Enumeration<? extends ZipEntry> entries=z.entries();entries.hasMoreElements();){
    ZipEntry e=entries.nextElement();if(!e.getName().matches("classes[0-9]*\\.dex"))continue;

@@ -141,6 +141,9 @@ public class VerifyGboard {
     static KeyboardLayout layout(String target) {
         String metadata = "Lcom/google/android/libraries/inputmethod/metadata/";
         return switch (target) {
+            case "--release-18.8.4" -> new KeyboardLayout("Lpty;->", "Lpuc;->a()I", "au()Z", "af()Z",
+                "ai(IZZ)Z", "aw(Z)Z", "gk(Lphr;", new PopupLayout("Lqec;", metadata+"SoftKeyDef;->f:Lwyz;",
+                metadata+"ActionDef;->c:Lqec;", metadata+"ActionDef;->d:Lwyz;", "Lqfb;->c:I", "a", "b"));
             case "--release-18.8.3" -> new KeyboardLayout("Lptv;->", "Lptz;->a()I", "au()Z", "af()Z",
                 "ai(IZZ)Z", "aw(Z)Z", "gk(Lpho;", new PopupLayout("Lqdz;", metadata+"SoftKeyDef;->f:Lwyx;",
                 metadata+"ActionDef;->c:Lqdz;", metadata+"ActionDef;->d:Lwyx;", "Lqey;->c:I", "a", "b"));

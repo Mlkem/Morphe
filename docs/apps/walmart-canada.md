@@ -2,7 +2,7 @@
 
 [Use Aeroplan cart review and local order history](aeroplan-review.md).
 
-Supports **26.41.2 (26410201)** and **26.31 (26310017)**, package `ca.walmart.ecommerceapp`. The shared compatibility gate now requires both the exact version name and the inspected version code for each build; a different APK build with a reused version name is rejected before any feature patch runs. Both remain experimental. Enable **Experimental app versions** in Morphe, update the **mlkemac patches** beta source, select the original app bundle, and choose the desired patches. Retain the existing Morphe APK signing key for an in-place update that keeps local price history.
+Supports **26.41.3 (26410311)**, **26.41.2 (26410201)** and **26.31 (26310017)**, package `ca.walmart.ecommerceapp`. The shared compatibility gate now requires both the exact version name and the inspected version code for each build; a different APK build with a reused version name is rejected before any feature patch runs. All three remain experimental. Enable **Experimental app versions** in Morphe, update the **mlkemac patches** beta source, select the original app bundle, and choose the desired patches. Retain the existing Morphe APK signing key for an in-place update that keeps local price history.
 
 **Patch Tools → Aeroplan shopping** starts the eStore referral even with your previous Walmart patch selection. After **Shop & earn**, the helper opens the Walmart app as soon as it receives the retailer shopping link. Turn off **Shop in the Walmart app after activation** to keep the web cart checker instead. Select the separate Aeroplan patch if you also want the prompt at app startup.
 
@@ -15,7 +15,7 @@ returns to Walmart. The menu supports light/dark themes, larger text and labelle
 touch targets. There is no watchlist shortcut or stock-alert feature. Existing
 price-history favourites and targets remain available inside Price history.
 
-On **26.41.2**, select **Stock Availability — Canada** (which includes Patch Tools).
+On **26.41.3** and **26.41.2**, select **Stock Availability — Canada** (which includes Patch Tools).
 Open Stock checker, search or scan an item, open its Walmart product details,
 then return to the checker. It displays `availableQuantity` from the native
 product-detail response, separately for pickup, delivery and shipping. Store
@@ -37,13 +37,19 @@ The timestamp says when the response was read, not when Walmart last counted
 inventory; cached server responses remain possible. Reopen the product to ask
 Walmart to load its details again. Exact quantities on Canadian servers still
 need phone verification and may not be supplied. The existing 26.31 availability
-labels remain supported; numeric capture is enabled only on reviewed 26.41.2.
+labels remain supported; numeric capture is enabled on the reviewed builds of 26.41.2 and 26.41.3.
 
 Automated validation for this update: all 14 patches and Stock Availability alone
 rebuilt successfully. The 82-test Android UI suite passed, including 14 stock/menu
 checks; 54 injected calls and 58 arguments passed real-DEX type checks. Light and
 dark layouts were rendered and reviewed with synthetic product data. See the
 [validation record](walmart-validation/26.41.2/stock-menu/validation.json).
+
+## 26.41.3 update
+
+Use the full original ARM64 XAPK, version code `26410311` (SHA-256 `402d37ab6192f45f1b5325fa719b09c9a56aa1cd60dc2708921d8e1225b69274`). All four APKs passed signature checks. This build changes the My Items screen, bottom navigation and both product-card layouts. The 26.41.2 and 26.31 mappings remain available.
+
+All 15 features rebuilt together. Checks covered the stock response, list adapters, product cards, tools menu, 55 injected calls and 59 branch and return paths. Ad removal and price history were also rebuilt as a separate selection. Live inventory, checkout and phone behavior still need device testing.
 
 ## 26.41.2 update
 
@@ -112,7 +118,7 @@ Ad cleanup previously affected only the shopping-list deals banner. A separate *
 |---|---|---|
 | Default Lists Tab — Canada | On | Opens Lists from My Items when the pager is at its default first tab and has more than one page. |
 | Find Item for Linked Items — Canada | On | Restores the native Find item action for linked products, using Canada's action enum and resource IDs. |
-| Stock Availability — Canada | On | Adds supplied availability to shopping-list titles. On 26.41.2, Stock checker reads labelled fulfilment quantities from product details. Missing counts stay unknown; order limits are not inventory. No physical shelf-count guarantee. Includes Patch Tools. |
+| Stock Availability — Canada | On | Adds supplied availability to shopping-list titles. On 26.41.2 and 26.41.3, Stock checker reads labelled fulfilment quantities from product details. Missing counts stay unknown; order limits are not inventory. No physical shelf-count guarantee. Includes Patch Tools. |
 | Remove Shop — Canada | Off | Removes Shop from the navigation map when My Items exists and redirects the default Shop tab to My Items. Other tab selections remain intact. Enable this for the closest match to the original bundle. |
 | Personal Price History — Canada | On | Records exact prices from list cards and shared search/browse product cards. List cards get a History button with the saved price/count; all saved items are accessible through Patch tools. Records start after installation. |
 | Shopping Mode — Canada | On | Adds checklist switches for screen-awake mode and showing collected items. Enlarges checkboxes while enabled. Collected rows collapse by default, and can be restored with the switch. |

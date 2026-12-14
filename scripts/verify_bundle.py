@@ -22,7 +22,7 @@ assert amazon['options'] == [], 'Aeroplan account values belong only in device s
 walmart_aeroplan=next(p for p in patches if p['name']=='Aeroplan shopping for Walmart Canada')
 assert not walmart_aeroplan['default'] and len(walmart_aeroplan['compatiblePackages']) == 1
 wa=walmart_aeroplan['compatiblePackages'][0]
-assert wa['packageName']=='ca.walmart.ecommerceapp' and [t['version'] for t in wa['targets']]==['26.41.2','26.31']
+assert wa['packageName']=='ca.walmart.ecommerceapp' and [t['version'] for t in wa['targets']]==['26.41.3','26.41.2','26.31']
 niagara=next(p for p in patches if p['name']=='Automatic app folders')
 assert not niagara['default']
 assert niagara['compatiblePackages'][0]['packageName']=='bitpit.launcher'
@@ -74,8 +74,9 @@ assert not gboard['default'] and len(gboard['compatiblePackages'])==1
 assert gboard['description'].find('original Gboard APK') >= 0
 gboard_target=gboard['compatiblePackages'][0]
 assert gboard_target['packageName']=='com.google.android.inputmethod.latin'
-assert [t['version'] for t in gboard_target['targets']]==['18.8.3.1022711984-release-arm64-v8a', '18.6.10.1002251336-release-arm64-v8a', '18.6.7.1002251336-release-arm64-v8a', '18.8.2.1022711984-beta-arm64-v8a', '18.8.0.1022711984-beta-arm64-v8a', '18.5.4.993608717-release-arm64-v8a']
-gboard_release = gboard_target['targets'][0]
+assert [t['version'] for t in gboard_target['targets']]==['18.8.4.1022711984-release-arm64-v8a', '18.8.3.1022711984-release-arm64-v8a', '18.6.10.1002251336-release-arm64-v8a', '18.6.7.1002251336-release-arm64-v8a', '18.8.2.1022711984-beta-arm64-v8a', '18.8.0.1022711984-beta-arm64-v8a', '18.5.4.993608717-release-arm64-v8a']
+gboard_new, gboard_release = gboard_target['targets'][:2]
+assert gboard_new['versionCodes'] == {'ARM64_V8A': 176125094} and gboard_new['minSdk'] == 26
 assert gboard_release['versionCodes'] == {'ARM64_V8A': 176125038} and gboard_release['minSdk'] == 26
 assert all(t['isExperimental'] for t in gboard_target['targets'])
 wongnai=next(p for p in patches if p['name']=='Disable Wongnai Google ads')
