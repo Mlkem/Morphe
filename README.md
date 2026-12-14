@@ -132,7 +132,7 @@ provide privacy.
 ## Patch catalog
 
 <!-- PATCHES_START -->
-> **[v1.0.0-dev.64](https://github.com/Mlkem/Morphe/releases/tag/v1.0.0-dev.64)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;49 patches total
+> **[v1.0.0-dev.65](https://github.com/Mlkem/Morphe/releases/tag/v1.0.0-dev.65)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;49 patches total
 <details>
 <summary>📦 Zoom Earth&nbsp;&nbsp;•&nbsp;&nbsp;7 patches</summary>
 <br>
@@ -181,15 +181,15 @@ provide privacy.
 
 **🎯 Supported versions:**
 
-| 🧪&nbsp;26.41.2 | 🧪&nbsp;26.31 |
-| :---: | :---: |
+| 🧪&nbsp;26.41.3 | 🧪&nbsp;26.41.2 | 🧪&nbsp;26.31 |
+| :---: | :---: | :---: |
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
 | [Aeroplan shopping for Walmart Canada](#aeroplan-shopping-for-walmart-canada) | Offer Aeroplan shopping when Walmart starts. Drag the referral status bar on the shopping or Aeroplan review screen. Open cart review from Patch Tools. |  |
 | [Aisle-Sorted Checklist — Canada](#aisle-sorted-checklist-canada) | Group remaining checklist items by supplied aisle, in natural order (A2 before A10). Unknown locations last. No floor-plan routing. |  |
 | [Clearer Unit Prices — Canada](#clearer-unit-prices-canada) | Show Walmart's supplied price-per-unit in larger bold text on list items, including the shopping checklist. No guessed conversions. |  |
-| [Default Lists Tab — Canada](#default-lists-tab-canada) | Open Lists when entering My Items. Walmart Canada 26.31 and 26.41.2. |  |
+| [Default Lists Tab — Canada](#default-lists-tab-canada) | Open Lists when entering My Items. Walmart Canada 26.31, 26.41.2 and 26.41.3. |  |
 | [Find Item for Linked Items — Canada](#find-item-for-linked-items-canada) | Restore Find item on linked shopping-list products so they can be linked to a different product. |  |
 | [Hide Ads and Sponsored Content — Canada](#hide-ads-and-sponsored-content-canada) | Collapse native ad containers and entire sponsored grid/list product cards, restoring organic cards when recycled. Includes display ads and sponsored carousels. Does not block network requests; some layouts may retain empty slots. |  |
 | [Patch Tools — Canada](#patch-tools-canada) | Replace Sparky with a card-based tools menu: stock checker, barcode scanner, price history, shopping calculators, settings and backups. Includes Back navigation and dark-mode support. |  |
@@ -200,7 +200,7 @@ provide privacy.
 | [Running List Total — Canada](#running-list-total-canada) | Checklist subtotal, remaining and collected amounts from all loaded items, including offscreen rows. Estimated CAD before tax/fees; missing prices are counted and excluded. |  |
 | [Sale-Ending Reminders — Canada](#sale-ending-reminders-canada) | Make Walmart's supplied promotion expiry text prominent on list items. In-list reminders only; no invented deadlines or background notifications. |  |
 | [Shopping Mode — Canada](#shopping-mode-canada) | Checklist switches for keeping the screen awake, larger checkboxes and hiding collected rows. Show collected restores them without changing your list. |  |
-| [Stock Availability — Canada](#stock-availability-canada) | Show list availability. On 26.41.2, read product-detail quantities into Patch tools → Stock checker with separate pickup, delivery and shipping labels. Missing numbers stay unknown; no watchlist or order-limit guesses. |  |
+| [Stock Availability — Canada](#stock-availability-canada) | Show list availability. On 26.41.2 and 26.41.3, read product-detail quantities into Patch tools → Stock checker with separate pickup, delivery and shipping labels. Missing numbers stay unknown; no watchlist or order-limit guesses. |  |
 
 </details>
 
@@ -293,9 +293,9 @@ provide privacy.
 
 **🎯 Supported versions:**
 
-| 🧪&nbsp;18.8.3.1022711984-release-arm64-v8a | 🧪&nbsp;18.6.10.1002251336-release-arm64-v8a | 🧪&nbsp;18.6.7.1002251336-release-arm64-v8a | 🧪&nbsp;18.8.2.1022711984-beta-arm64-v8a | 🧪&nbsp;18.8.0.1022711984-beta-arm64-v8a | 🧪&nbsp;18.5.4.993608717-release-arm64-v8a |
-| :---: | :---: | :---: | :---: | :---: | :---: |
-| ARM64 standalone APK (Android 8+) or complete XAPK (Android 12L+). |  |  | Tested with the complete ARM64 APKM for Android 12L+. |  |  |
+| 🧪&nbsp;18.8.4.1022711984-release-arm64-v8a | 🧪&nbsp;18.8.3.1022711984-release-arm64-v8a | 🧪&nbsp;18.6.10.1002251336-release-arm64-v8a | 🧪&nbsp;18.6.7.1002251336-release-arm64-v8a | 🧪&nbsp;18.8.2.1022711984-beta-arm64-v8a | 🧪&nbsp;18.8.0.1022711984-beta-arm64-v8a | 🧪&nbsp;18.5.4.993608717-release-arm64-v8a |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Tested on the standalone ARM64 APK (Android 8+). | ARM64 standalone APK (Android 8+) or complete XAPK (Android 12L+). |  |  | Tested with the complete ARM64 APKM for Android 12L+. |  |  |
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|

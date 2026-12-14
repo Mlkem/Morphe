@@ -28,8 +28,9 @@
     },
     "ca.walmart.ecommerceapp": {
       "name": "Walmart Canada",
-      "revision": "b33b2c0141155caf3a7f920c53b4e348a27553f4f5a0d8503d25e2d2f3f11417",
+      "revision": "4f96c42e6e4552fa25f15f0b33bca09d3a861e56700fb41f0cd3ce8ff84f4278",
       "supportedVersions": [
+        "26.41.3",
         "26.41.2",
         "26.31"
       ],
@@ -76,8 +77,9 @@
     },
     "com.google.android.inputmethod.latin": {
       "name": "Gboard",
-      "revision": "5527c2ecfa850335f4bff125a6c68e6b7ce5c67aa7079da433811f348f130968",
+      "revision": "d45de38b1f4d0be33ad4dcb5ba21721793c8b6cee6f7414a17947707c06c47af",
       "supportedVersions": [
+        "18.8.4.1022711984-release-arm64-v8a",
         "18.8.3.1022711984-release-arm64-v8a",
         "18.6.10.1002251336-release-arm64-v8a",
         "18.6.7.1002251336-release-arm64-v8a",
@@ -241,9 +243,8 @@
       }
     }
   },
-  "generatedAt": "2026-12-12T18:42:09.760769+00:00",
-  "releaseUrl": "https://github.com/Mlkem/Morphe/releases/tag/v1.0.0-dev.64",
-  "releaseVersion": "1.0.0-dev.64",
-  "schema": 1,
-  "upstreamCheckedAt": "2026-12-14T14:31:00.715690+00:00"
+  "generatedAt": "2026-12-14T20:58:36.070825+00:00",
+  "releaseUrl": "https://github.com/Mlkem/Morphe/releases/tag/v1.0.0-dev.65",
+  "releaseVersion": "1.0.0-dev.65",
+  "schema": 1
 }
