@@ -277,6 +277,58 @@ private val names41Build1648 = mapOf(
     "zb6WeGAkeFk01GxkRZTwjyHAD" to "CpF9Y7jVSqnrHM7otDeAMeIAH7pH6",
 )
 
+private val names42 = mapOf(
+    "BLDdEWAqgmSgtBKrBHAE" to "mXc6oolrKnBRQ4MO1W",
+    "C07CQRD69zoXzbLCDIVboCy" to "JFtEWnAKkwVEAaAtxUyf1j9oonJM",
+    "CGIzpDMt4IosrEXJSXs" to "B45skAjrro17HkZV7CDn",
+    "DXrRefnGncAQzaLktSL" to "nOjcFmE44GmQ3Mlm",
+    "DwJZVMROBU3p2KDNJ9D" to "vu3lyjIbiYlyCT7ea7Sv",
+    "F0o2ptD8ZHQLbx1bWQj" to "dhy4UG0x4t6OVOl7mWaFfva6z0",
+    "F0zsLmDyNP46xTEokim0" to "Y15kXHvZZc5R6U5yn8eVX8b",
+    "H6XY97VfBd" to "doVHEeDG7DEskEPNUy05",
+    "I60ZWJ2JJQswp5ncJqdmpckTw" to "fCv011D5GyxUnjFqtI",
+    "JEUXUvcuL2jZkaA3lVI" to "sRXNgpLKix8TFbtCVl8NaMmf72l",
+    "JgVnxRSDpXD" to "cn2CsQeZazjW",
+    "L9Z5UBTfh8XASMAYBb" to "uxhJ6TNa6c4KQ9xhUCe17RKz1",
+    "Oi8EEimW6PCnY9wobOiEmnRL" to "T5DN9Zm5y1",
+    "QkO0iYBXnHfGs" to "xqsc6kXFsNFyKs",
+    "R22npmuNnAlm" to "Ie1DenQ09xJIHfCFXgchk",
+    "RIsor1V85WbjA" to "ycf9IbjbARlnEFj44",
+    "S3wX241M0r7dtme" to "GkHDGs7OGhUnx",
+    "SVteKkH3agn3HfStY" to "g8lkne1j634OQrl6",
+    "T6TlZjUmR83SSjbLrA" to "v43fjOrfUkD6H",
+    "UmorjzOdXluhk2" to "yXYTzJn5L64hWphCGKibYjA9dy",
+    "X8JK6Afqhu3Jnzb1WcuD" to "dbnsLnmaT4zhbubYMe2",
+    "XsWJYGAdKRv0cKLyNiHqk" to "YTDuG2JqRouIM",
+    "XxI9Vaz7yJV4E1n" to "JUIp1npaP3qD3k44Mc",
+    "bU2em0LRuS4u53QWXuuK" to "hi56Rc8ne0V1pwmO",
+    "cZSAj6Yk6k2hoQSAAr0pYx9S" to "YTGjNiVqAXc4yH3Zfw2825g",
+    "dumwb6g03n1L1jCMzP9" to "f8V8W0YX0thtyYGMV7XHs9AaqIzr",
+    "e7kYwfpmdAKwqffy3DHfqSmX" to "XfdInx8xnrWk",
+    "fkQ3p3udaQCrDLpFpQUM2PoTI" to "KnU0NiQQHloE",
+    "fu2rtCCigf7Xb3nmMK7yTDWm" to "B45skAjrro17HkZV7CDn",
+    "i31xkztVRqgXM6VmkhJG3j1ad1OM" to "W49mwOQysxW",
+    "jKmfyue9uxluWGPwaMZ" to "CqU3qSvD0aX3cQY0qdMrr",
+    "kHCf7TXmMVX5vxaPS" to "ySvDch8nPf1BqRrfIj",
+    "mRNWiSrsK565ZtCunmotpr" to "ztnGKztRBPpOgb",
+    "n4PP3LbBEB9lzb" to "y04oWkyroK4S",
+    "naks8ZxpaWirE" to "FIFphyoIoEslhXFA",
+    "oQcyEm0ip6kPEdWWSQwBH1uEgiSl" to "UtwKz6mDmRaSZHrQdjMk",
+    "qBlsmBnzmgtZe0gU3u2b" to "kClul7nAoo",
+    "qsNmvj5VLDnsPcq4Ge" to "Tvp5kuputGEfUk9Pqs",
+    "rNimljjbL3" to "ycf9IbjbARlnEFj44",
+    "rkhpNkl4D1" to "jUf72n9kcvzpDWmqq39SnYwa8",
+    "rlRt8GlCrM" to "x2tZg9gkx3cm8cXrV",
+    "rvL0E3ZQVo9XE" to "lJS673K9v37a2IxiITTBnfM3Wi",
+    "u6kWpMmoNHeAi5BeY9jj" to "bWgK2sJ5xQUCCYxsowV4WITfP6Zv",
+    "uP3MjWikAhbpaogvi8rIfV8OZg4pk" to "rkShblipTaioWKUhICCxwHd",
+    "uXEn98dBZyHFNcs4SNt" to "Vm9Dv45vO2V",
+    "vWXwYhWM2HZN" to "LSdcEe7Y7PxQK9z2zjsDz",
+    "wU9F7hXH2h8KnHbCWy3Orm8APDQD" to "kMzLGW059mVnSRu4wSSMUBb5",
+    "wf4rpUdaEtZBdN8GZLUNU8T" to "vGSy80uYzt",
+    "zb6WeGAkeFk01GxkRZTwjyHAD" to "ywgWreboke538Ks7pPQD",
+)
+
 private val identifier = Regex("[A-Za-z0-9_]+")
 
 internal class FolderBindings(
@@ -298,6 +350,9 @@ internal val folderBindingsByCode = mapOf(
     "1648" to FolderBindings(names41Build1648, databaseReader = "br2sUzklSK98cnsMNGcZbV9Wof7B",
         folderContents = "drT4lgVhsvEHKUoA0RyEmnYA", appListReader = "SDJY2p4xcOxpOtax5v7",
         feedChanged = "CpF9Y7jVSqnrHM7otDeAMeIAH7pH6"),
+    "1649" to FolderBindings(names42, databaseReader = "nOjcFmE44GmQ3Mlm",
+        folderContents = "B45skAjrro17HkZV7CDn", appListReader = "UPR1N9673py9rlELea6wMS",
+        feedChanged = "ywgWreboke538Ks7pPQD"),
 )
 
 // Bind only our injected folder extension to the new host. Its continuation directly

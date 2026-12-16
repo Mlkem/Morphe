@@ -11,6 +11,7 @@ mpp=root/f'patches/build/libs/patches-{version}.mpp'
 classes=out/'harness';classes.mkdir(exist_ok=True)
 subprocess.run(['javac','-cp',str(desktop),'-d',str(classes),str(root/'tests/niagara/VerifyNiagaraMpp.java')],check=True)
 releases = {
+    '1.16.42': ('f4b46ee20ba060bd1563b5de5541770303a6d963e2727339352d28adfc4ede68', ('auto', 'restore', 'folders-restore')),
     '1.16.37': ('974d3e82aaa82bc4de4ef76834aade5e2888464929b6b208730a5d88bd6a4b76', ('auto', 'pro', 'both')),
     '1.16.41': ('46b4244778e6062e4f8e7bc77d8430facb14ddab8eccc22ddcd9c31ceee6ce07', ('auto', 'restore', 'folders-restore')),
     '1.16.40': ('c10be8a630bd00537a050510b525dbc105abfb9710da519580f4cd1414ae00cb', ('auto', 'restore', 'folders-restore')),

@@ -17,13 +17,13 @@ val autoFolders = bytecodePatch(
     name = "Automatic app folders",
     description = "Automatically sorts newly installed apps into native Niagara folders in Favorites, then hides their separate app-list icons after saving. " +
         "Ten local categories with live switches in Settings > Productivity > Auto folders. Includes sort-existing and restore controls. " +
-        "Unknown apps go to Other Apps. Preserves pinned favorites, manually hidden apps and other profiles. Niagara 1.16.37 through 1.16.41; phone testing pending.",
+        "Unknown apps go to Other Apps. Preserves pinned favorites, manually hidden apps and other profiles. Niagara 1.16.37 through 1.16.42; phone testing pending.",
     default = false
 ) {
     dependsOn(ca.mlkem.updates.startupUpdates)
     compatibleWith(Compatibility(
         name = "Niagara Launcher", packageName = "bitpit.launcher", apkFileType = ApkFileType.APK,
-        description = "Use the original Niagara Launcher APK for 1.16.37 through 1.16.41. Both 1.16.41 builds (1647 and 1648) are supported.",
+        description = "Use the original Niagara Launcher APK for 1.16.37 through 1.16.42. Both 1.16.41 builds (1647 and 1648) are supported.",
         targets = niagaraBuilds.keys.map { AppTarget(version = it, minSdk = 26, isExperimental = true) }
     ))
     extendWith("extensions/niagara-auto-folders.mpe")

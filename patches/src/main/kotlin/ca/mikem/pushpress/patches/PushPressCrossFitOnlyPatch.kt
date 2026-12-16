@@ -18,11 +18,15 @@ val pushPressCrossFitOnlyPatch = bytecodePatch(
     default = true
 ) {
     dependsOn(ca.mlkem.updates.startupUpdates)
-    compatibleWith(PUSH_PRESS_MEMBERS)
+    compatibleWith(PUSH_PRESS_MEMBERS, Constants.PSP3)
     extendWith("extensions/pushpress-crossfit-only.mpe")
 
     execute {
-        MainActivityConstructorFingerprint.let { fingerprint ->
+        val psp3 = packageMetadata.packageName == "com.pushpress.psp3"
+        if (psp3) check(packageMetadata.versionName == "3.48.0" && packageMetadata.versionCode == "1850606950") {
+            "Expected PSP3 3.48.0 build 1850606950"
+        } else check(packageMetadata.packageName == "com.pushpress.memberportal")
+        MainActivityConstructorFingerprint(psp3).let { fingerprint ->
             val returnIndex = fingerprint.instructionMatches[0].index
             fingerprint.method.addInstructions(
                 returnIndex,

@@ -12,6 +12,7 @@ PATHS={
  'com.neave.zoomearth':['patches/src/main/kotlin/me/mikem/zoomearth'],
  'com.oceanwing.battery.cam':['patches/src/main/kotlin/ca/mlkem/eufy','extensions/eufy'],
  'com.openwith.app':['patches/src/main/java/ca/mlkem/openwith'],
+ 'com.pushpress.psp3':['patches/src/main/kotlin/ca/mikem/pushpress','extensions/pushpress'],
  'com.pushpress.memberportal':['patches/src/main/kotlin/ca/mikem/pushpress','extensions/pushpress'],
  'com.rosteam.gpsemulator':['patches/src/main/java/ca/mlkem/gps'],
  'com.songsterr':['patches/src/main/kotlin/me/mikem/songsterr'],

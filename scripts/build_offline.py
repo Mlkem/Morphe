@@ -30,7 +30,7 @@ def dex(source,name,minapi):
     return out/'classes.dex'
 patchdex=dex(b/'patches.jar','patch-dex','26')
 extensions={}
-for name,resource in [('amazon','amazon-aeroplan.mpe'),('niagara','niagara-auto-folders.mpe'),('updates','startup-updates.mpe'),('gmail','gmail-accounts.mpe'),('canada','canada.mpe'),('pushpress','pushpress-crossfit-only.mpe'),('eufy','eufy-camera-only.mpe'),('tagthai','tagthai-text.mpe'),('all/change-version-code','all/versioncode/change-version-code.mpe')]:
+for name,resource in [('amazon','amazon-aeroplan.mpe'),('niagararestore','niagara-restore.mpe'),('niagara','niagara-auto-folders.mpe'),('updates','startup-updates.mpe'),('gmail','gmail-accounts.mpe'),('canada','canada.mpe'),('pushpress','pushpress-crossfit-only.mpe'),('eufy','eufy-camera-only.mpe'),('tagthai','tagthai-text.mpe'),('all/change-version-code','all/versioncode/change-version-code.mpe')]:
     safe_name=name.replace('/','-')
     out=b/(safe_name+'-classes');out.mkdir()
     extension_cp=os.pathsep.join(map(str,[t/'android.jar',t/'annotation.jar',t/'morphe.jar']))

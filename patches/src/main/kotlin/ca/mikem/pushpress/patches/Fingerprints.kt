@@ -9,8 +9,8 @@ import com.android.tools.smali.dexlib2.Opcode
  * stable app-owned entry point. The extension defers installation until the Activity window
  * and FlutterView are attached.
  */
-internal object MainActivityConstructorFingerprint : Fingerprint(
-    definingClass = "Lcom/pushpress/memberportal/MainActivity;",
+internal class MainActivityConstructorFingerprint(psp3: Boolean) : Fingerprint(
+    definingClass = if (psp3) "Lcom/pushpress/psp3/MainActivity;" else "Lcom/pushpress/memberportal/MainActivity;",
     name = "<init>",
     returnType = "V",
     parameters = emptyList(),

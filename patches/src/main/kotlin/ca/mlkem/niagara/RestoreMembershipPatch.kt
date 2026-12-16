@@ -43,7 +43,7 @@ private val restoreManifest = resourcePatch {
 
 val restoreNiagaraMembership = bytecodePatch(
     name = "Restore Niagara Pro membership",
-    description = "Adds Restore Niagara Pro to Android’s Share menu for membership email links. Niagara verifies the original purchase. Supports Niagara 1.16.41 (1647 and 1648), 1.16.40 (1646), 1.16.39 (1645) or 1.16.38 (1644).",
+    description = "Adds Restore Niagara Pro to Android’s Share menu for membership email links. Niagara verifies the original purchase. Supports Niagara 1.16.42 (1649), 1.16.41 (1647 and 1648), 1.16.40 (1646), 1.16.39 (1645) or 1.16.38 (1644).",
     default = false
 ) {
     compatibleWith(Compatibility(name = "Niagara Launcher", packageName = "bitpit.launcher", apkFileType = ApkFileType.APK,

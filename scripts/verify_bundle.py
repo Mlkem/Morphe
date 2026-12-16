@@ -7,7 +7,7 @@ names=[p['name'] for p in patches]
 assert len(patches)>=47, f'Expected at least 47 patches, found {len(patches)}'
 assert len(names)==len(set(names)), 'Duplicate patch names'
 packages={c['packageName'] for p in patches for c in (p.get('compatiblePackages') or [])}
-expected={'bitpit.launcher','com.google.android.gm','com.oceanwing.battery.cam','com.google.android.inputmethod.latin','com.songsterr','com.musicleague.app','ca.walmart.ecommerceapp','com.wongnai.android','com.neave.zoomearth','com.pushpress.memberportal','com.openwith.app','com.rosteam.gpsemulator','com.thaidigitalplatform.tagthai'}
+expected={'bitpit.launcher','com.google.android.gm','com.oceanwing.battery.cam','com.google.android.inputmethod.latin','com.songsterr','com.musicleague.app','ca.walmart.ecommerceapp','com.wongnai.android','com.neave.zoomearth','com.pushpress.memberportal','com.pushpress.psp3','com.openwith.app','com.rosteam.gpsemulator','com.thaidigitalplatform.tagthai'}
 assert 'app.morphe.manager' not in packages, 'Manager must not be a patch target'
 assert expected.issubset(packages), f'Missing expected apps: {expected - packages}'
 amazon=next(p for p in patches if p['name']=='Aeroplan shopping')
@@ -26,7 +26,7 @@ assert wa['packageName']=='ca.walmart.ecommerceapp' and [t['version'] for t in w
 niagara=next(p for p in patches if p['name']=='Automatic app folders')
 assert not niagara['default']
 assert niagara['compatiblePackages'][0]['packageName']=='bitpit.launcher'
-assert [t['version'] for t in niagara['compatiblePackages'][0]['targets']]==['1.16.41', '1.16.40', '1.16.39', '1.16.38', '1.16.37']
+assert [t['version'] for t in niagara['compatiblePackages'][0]['targets']]==['1.16.42', '1.16.41', '1.16.40', '1.16.39', '1.16.38', '1.16.37']
 assert niagara['compatiblePackages'][0]['targets'][0]['isExperimental']
 niagara_pro=next(p for p in patches if p['name']=='Enable Niagara Pro')
 assert niagara_pro['default'] is False and niagara_pro['options']==[]
@@ -39,7 +39,7 @@ restore = next(p for p in patches if p['name'] == 'Restore Niagara Pro membershi
 assert not restore['default'] and len(restore['compatiblePackages']) == 1
 restore_target = restore['compatiblePackages'][0]
 assert restore_target['packageName'] == 'bitpit.launcher'
-assert [(t['version'], t['isExperimental']) for t in restore_target['targets']] == [('1.16.41', True), ('1.16.40', True), ('1.16.39', True), ('1.16.38', True)]
+assert [(t['version'], t['isExperimental']) for t in restore_target['targets']] == [('1.16.42', True), ('1.16.41', True), ('1.16.40', True), ('1.16.39', True), ('1.16.38', True)]
 legacy_zoom=next(p for p in patches if p['name']=='Remove LiteAPKS nag')
 assert legacy_zoom['default'] is False, 'LiteAPKs popup patch must be opt-in'
 assert len(legacy_zoom['compatiblePackages']) == 1
@@ -88,11 +88,15 @@ assert [t['version'] for t in wongnai_target['targets']] == ['12.11.2', '12.11.1
 assert all(t['isExperimental'] for t in wongnai_target['targets'])
 pushpress=next(p for p in patches if p['name']=='Workouts: force CrossFit class')
 assert pushpress['default'] is True
-assert len(pushpress['compatiblePackages']) == 1
-pushpress_target=pushpress['compatiblePackages'][0]
+assert len(pushpress['compatiblePackages']) == 2
+by_id = {c['packageName']: c for c in pushpress['compatiblePackages']}
+psp3 = by_id['com.pushpress.psp3']
+assert psp3['apkFileType'] == 'XAPK'
+assert [(t['version'], t['isExperimental']) for t in psp3['targets']] == [('3.48.0', True)]
+pushpress_target=by_id['com.pushpress.memberportal']
 assert pushpress_target['packageName'] == 'com.pushpress.memberportal'
 assert pushpress_target['apkFileType'] == 'XAPK'
-assert [t['version'] for t in pushpress_target['targets']] == ['3.47.0', '3.46.0', '3.45.0', '3.44.0', '3.42.0']
+assert [t['version'] for t in pushpress_target['targets']] == ['3.48.0', '3.47.0', '3.46.0', '3.45.0', '3.44.0', '3.42.0']
 assert all(t['isExperimental'] for t in pushpress_target['targets'])
 songsterr=next(p for p in patches if p['name']=='Enable Songsterr premium features')
 assert not songsterr['default'] and len(songsterr['compatiblePackages'])==1
@@ -136,7 +140,7 @@ assert merge['default'] is False and merge['compatiblePackages'] is None
 for p in patches:
     if 'Hermes hide' in p['name']: assert p['default'] is False
     for c in p.get('compatiblePackages') or []:
-        if c['packageName'] in {'ca.walmart.ecommerceapp','com.pushpress.memberportal','com.openwith.app','com.rosteam.gpsemulator','com.thaidigitalplatform.tagthai'}:
+        if c['packageName'] in {'ca.walmart.ecommerceapp','com.pushpress.memberportal','com.pushpress.psp3','com.openwith.app','com.rosteam.gpsemulator','com.thaidigitalplatform.tagthai'}:
             assert all(t['isExperimental'] for t in c['targets']), 'Unverified target must stay experimental'
 bundles=[p for p in (root/'patches/build/libs').glob('*.mpp')
          if not any(kind in p.name for kind in ('-sources', '-javadoc'))]
