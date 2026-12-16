@@ -1,3 +1,9 @@
+## [1.0.0-dev.66](https://github.com/Mlkem/Morphe/compare/v1.0.0-dev.65...v1.0.0-dev.66) (2026-12-16)
+
+### ✨ New Features
+
+* support PSP3 and experimental PushPress Members 3.48.0 plus Niagara 1.16.42 folders and membership restoration ([ef1e2d7](https://github.com/Mlkem/Morphe/commit/ef1e2d7e6bd0639303d2b7fc9115a1e2c3f82473))
+
 ## [1.0.0-dev.65](https://github.com/Mlkem/Morphe/compare/v1.0.0-dev.64...v1.0.0-dev.65) (2026-12-14)
 
 ### 🐛 Bug Fixes

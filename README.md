@@ -132,7 +132,7 @@ provide privacy.
 ## Patch catalog
 
 <!-- PATCHES_START -->
-> **[v1.0.0-dev.65](https://github.com/Mlkem/Morphe/releases/tag/v1.0.0-dev.65)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;49 patches total
+> **[v1.0.0-dev.66](https://github.com/Mlkem/Morphe/releases/tag/v1.0.0-dev.66)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;50 patches total
 <details>
 <summary>📦 Zoom Earth&nbsp;&nbsp;•&nbsp;&nbsp;7 patches</summary>
 <br>
@@ -250,14 +250,14 @@ provide privacy.
 
 **🎯 Supported versions:**
 
-| 🧪&nbsp;1.16.41 | 🧪&nbsp;1.16.40 | 🧪&nbsp;1.16.39 | 🧪&nbsp;1.16.38 | 🧪&nbsp;1.16.37 |
-| :---: | :---: | :---: | :---: | :---: |
+| 🧪&nbsp;1.16.42 | 🧪&nbsp;1.16.41 | 🧪&nbsp;1.16.40 | 🧪&nbsp;1.16.39 | 🧪&nbsp;1.16.38 | 🧪&nbsp;1.16.37 |
+| :---: | :---: | :---: | :---: | :---: | :---: |
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
-| [Automatic app folders](#automatic-app-folders) | Automatically sorts newly installed apps into native Niagara folders in Favorites, then hides their separate app-list icons after saving. Ten local categories with live switches in Settings > Productivity > Auto folders. Includes sort-existing and restore controls. Unknown apps go to Other Apps. Preserves pinned favorites, manually hidden apps and other profiles. Niagara 1.16.37 through 1.16.41; phone testing pending. |  |
+| [Automatic app folders](#automatic-app-folders) | Automatically sorts newly installed apps into native Niagara folders in Favorites, then hides their separate app-list icons after saving. Ten local categories with live switches in Settings > Productivity > Auto folders. Includes sort-existing and restore controls. Unknown apps go to Other Apps. Preserves pinned favorites, manually hidden apps and other profiles. Niagara 1.16.37 through 1.16.42; phone testing pending. |  |
 | [Enable Niagara Pro](#enable-niagara-pro) | Enables local Pro features in Niagara Launcher 1.16.37. Works independently of Automatic app folders. Online services still require their normal account authorization. Phone testing pending. |  |
-| [Restore Niagara Pro membership](#restore-niagara-pro-membership) | Adds Restore Niagara Pro to Android’s Share menu for membership email links. Niagara verifies the original purchase. Supports Niagara 1.16.41 (1647 and 1648), 1.16.40 (1646), 1.16.39 (1645) or 1.16.38 (1644). |  |
+| [Restore Niagara Pro membership](#restore-niagara-pro-membership) | Adds Restore Niagara Pro to Android’s Share menu for membership email links. Niagara verifies the original purchase. Supports Niagara 1.16.42 (1649), 1.16.41 (1647 and 1648), 1.16.40 (1646), 1.16.39 (1645) or 1.16.38 (1644). |  |
 
 </details>
 
@@ -398,9 +398,27 @@ provide privacy.
 
 **🎯 Supported versions:**
 
-| 🧪&nbsp;3.47.0 | 🧪&nbsp;3.46.0 | 🧪&nbsp;3.45.0 | 🧪&nbsp;3.44.0 | 🧪&nbsp;3.42.0 |
-| :---: | :---: | :---: | :---: | :---: |
-| Build 1850442830 was verified on ARM64 and 32-bit ARM. Select the original XAPK for your device. Class selection on a signed-in phone still needs testing. | Google Play release. Patching the original 3.46.0 XAPK and selecting CrossFit on a phone still need verification. |  |  |  |
+| 🧪&nbsp;3.48.0 | 🧪&nbsp;3.47.0 | 🧪&nbsp;3.46.0 | 🧪&nbsp;3.45.0 | 🧪&nbsp;3.44.0 | 🧪&nbsp;3.42.0 |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| Members only. Build and signed-in testing pending. | Build 1850442830 was verified on ARM64 and 32-bit ARM. Select the original XAPK for your device. Class selection on a signed-in phone still needs testing. | Google Play release. Patching the original 3.46.0 XAPK and selecting CrossFit on a phone still need verification. |  |  |  |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Workouts: force CrossFit class](#workouts-force-crossfit-class) | On Workouts, defaults the visible category dropdown to CrossFit Class on each visit. |  |
+
+</details>
+
+<details>
+<summary>📦 PSP3&nbsp;&nbsp;•&nbsp;&nbsp;1 patch</summary>
+<br>
+
+**Package name:** `com.pushpress.psp3`
+
+**🎯 Supported versions:**
+
+| 🧪&nbsp;3.48.0 |
+| :---: |
+| PSP3 build 1850606950. Signed-in Workouts testing pending. |
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
