@@ -1,0 +1,37 @@
+{
+  "app": "com.oceanwing.battery.cam",
+  "inputVersion": "6.1.50_33652",
+  "inputVersionCode": 33652,
+  "inputSha256": "e2293af92cb8ae355a2082434410b47bf08b4a89ef318d5c731ade4094f894f8",
+  "mppSha256": "375b8d8677348993dd0ad7570a5b2d0a8f833e90a0c9d733f7e29e857f5939de",
+  "patchResult": {
+    "success": true,
+    "packageName": "com.oceanwing.battery.cam",
+    "packageVersion": "6.1.50_33652",
+    "isMount": false,
+    "appliedPatches": [
+      "Auto-confirm Eufy mobile-data streaming",
+      "Hide Eufy Discover, Smart and Shop",
+      "Hide Eufy promotions"
+    ],
+    "failedPatches": [],
+    "stepResults": [
+      {
+        "step": "PATCHING",
+        "success": true
+      },
+      {
+        "step": "REBUILDING",
+        "success": true
+      }
+    ]
+  },
+  "expectedHooksPerPath": 3,
+  "verifiedConstructionPaths": 2,
+  "assetsAndArm64LibrariesCompared": 3161,
+  "omittedArtProfiles": [
+    "assets/dexopt/baseline.prof",
+    "assets/dexopt/baseline.profm"
+  ],
+  "phoneTested": false
+}

@@ -4,6 +4,12 @@
 and binary-checked 6.1.30_32823 (32823) APKMirror bundles use the same package,
 `com.oceanwing.battery.cam`, on Android 10 or newer.
 
+## 6.1.50_33652 beta
+
+In Morphe, select **Sources → + → Remote** and paste the [eufy beta manifest](https://raw.githubusercontent.com/Mlkem/Morphe/dev/beta/eufy/patches-bundle.json). Enable experimental app versions for this source. For manual import use the [eufy beta MPP](https://raw.githubusercontent.com/Mlkem/Morphe/dev/beta/eufy/eufy-6.1.50-v1.0.0-beta.1.mpp).
+
+Select the [original 6.1.50_33652 APKM](https://www.apkmirror.com/apk/anker/anker-eufy/anker-eufy-6-1-50_33652-release/anker-eufy-6-1-50_33652-android-apk-download/) and keep ARM64. Morphe Desktop 2.7.0 applied all three options together. The six calls cover both Activity creation paths. The twelve UI resource IDs were matched by name to the preceding release, and 3,161 assets and retained libraries matched the original content. Morphe omitted two generated Android runtime optimization profiles during DEX rebuilding. Camera streaming, alerts, and the cellular-data prompt still need a physical-device check.
+
 ## Available inputs
 
 | Input | Desktop patch result | Device architecture |
