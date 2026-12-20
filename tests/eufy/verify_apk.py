@@ -9,7 +9,7 @@ from loguru import logger
 logger.remove()
 from androguard.core.dex import DEX
 
-suffixes = {'31181': '', '32823': '32823', '32827': '32823', '33274': '33274'}
+suffixes = {'31181': '', '32823': '32823', '32827': '32823', '33274': '33274', '33652': '33652'}
 assert len(sys.argv) == 4 and sys.argv[3] in suffixes, 'Usage: verify_apk.py original_bundle patched.apk version_code'
 expected_hooks = {name + suffixes[sys.argv[3]] for name in ('enableNavigation', 'enablePromotions', 'enableMobileStreaming')}
 bundle = zipfile.ZipFile(sys.argv[1])
@@ -45,6 +45,16 @@ for split in bundle.namelist():
                     # permit absent bytes: verify every such entry by digest.
                     unmatched.append((name, hashlib.sha256(content).digest()))
                 assets.add(name)
+
+# Recent Morphe Desktop discards compiled ART profiles for rewritten DEX.
+# Check every asset outside those two platform-generated optimization files.
+if sys.argv[3] == '33652':
+    art_profiles = {'assets/dexopt/baseline.prof', 'assets/dexopt/baseline.profm'}
+    omitted_profiles = {name for name, _ in unmatched if name in art_profiles}
+    assert omitted_profiles.isdisjoint(output_names)
+    unmatched = [(name, digest) for name, digest in unmatched if name not in art_profiles]
+    assets -= omitted_profiles
+    print('ART optimization profiles omitted by Morphe:', sorted(omitted_profiles))
 
 if unmatched:
     output_digests = {}

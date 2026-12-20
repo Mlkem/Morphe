@@ -12,6 +12,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 private const val PACKAGE = "com.oceanwing.battery.cam"
 // The first two 328xx builds share the same 12 resource IDs.
 private val hookSuffixes = mapOf(
+    "6.1.50_33652" to "33652",
     "6.1.40_33274" to "33274",
     "6.1.32_32827" to "32823",
     "6.1.30_32823" to "32823",
@@ -20,7 +21,7 @@ private val hookSuffixes = mapOf(
 private const val HOOK = "Lca/mlkem/eufy/CameraOnly;"
 private val eufy = Compatibility(
     name = "Anker eufy", packageName = PACKAGE, apkFileType = ApkFileType.APKM,
-    description = "Use the full original bundle with its asset pack. On 6.1.40, the APKMirror bundle was verified for ARM64 and the APKPure XAPK for 32-bit ARM. Camera and notification tests are pending.",
+    description = "Use the full original bundle with its asset pack. The 6.1.50 and 6.1.40 APKMirror bundles were verified for ARM64. Camera and notification tests are pending.",
     targets = hookSuffixes.keys.map { AppTarget(version = it, isExperimental = true, minSdk = 29) }
 )
 

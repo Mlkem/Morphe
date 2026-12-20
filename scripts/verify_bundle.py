@@ -61,7 +61,7 @@ assert {p['name'] for p in eufy} == {'Hide Eufy Discover, Smart and Shop', 'Hide
 for p in eufy:
     assert not p['default']
     assert p['compatiblePackages'][0]['apkFileType']=='APKM'
-    assert [t['version'] for t in p['compatiblePackages'][0]['targets']]==['6.1.40_33274', '6.1.32_32827', '6.1.30_32823', '6.1.20_31181']
+    assert [t['version'] for t in p['compatiblePackages'][0]['targets']]==['6.1.50_33652', '6.1.40_33274', '6.1.32_32827', '6.1.30_32823', '6.1.20_31181']
     assert all(t['isExperimental'] and t['minSdk']==29 for t in p['compatiblePackages'][0]['targets'])
 gmail=next(p for p in patches if p['name']=='Gmail account visibility')
 assert not gmail['default'] and len(gmail['compatiblePackages']) == 1

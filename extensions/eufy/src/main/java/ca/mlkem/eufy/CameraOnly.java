@@ -48,7 +48,19 @@ public final class CameraOnly implements Application.ActivityLifecycleCallbacks 
     private static final int SMART_33274 = 0x7f143a64;
     private static final int SHOP_33274 = 0x7f143839;
     private static final int HOME_33274 = 0x7f143a63;
-    private static final int BUILD_31181 = 31181, BUILD_32823 = 32823, BUILD_33274 = 33274;
+    private static final int MAIN_TABS_33652 = 0x7f0a174f;
+    private static final int HOME_BANNER_33652 = 0x7f0a0c15;
+    private static final int AI_BANNER_33652 = 0x7f0a0c14;
+    private static final int SHOP_IMAGE_33652 = 0x7f0a1a42;
+    private static final int SHOP_CLOSE_33652 = 0x7f0a1a40;
+    private static final int SOLAR_IMAGE_33652 = 0x7f0a12a9;
+    private static final int SOLAR_CLOSE_33652 = 0x7f0a12aa;
+    private static final int SOLAR_MORE_33652 = 0x7f0a1e78;
+    private static final int DISCOVER_33652 = 0x7f140883;
+    private static final int SMART_33652 = 0x7f143a82;
+    private static final int SHOP_33652 = 0x7f143857;
+    private static final int HOME_33652 = 0x7f143a81;
+    private static final int BUILD_31181 = 31181, BUILD_32823 = 32823, BUILD_33274 = 33274, BUILD_33652 = 33652;
     private static final String PACKAGE = "com.oceanwing.battery.cam";
     private static final String BUSINESS_CARD = "com.oceanwing.battery.cam.account.ui.ItemBusinessBannerView";
     private static CameraOnly instance;
@@ -73,11 +85,16 @@ public final class CameraOnly implements Application.ActivityLifecycleCallbacks 
     public static void enablePromotions33274(Activity activity) { enable(activity, PROMOTIONS, BUILD_33274); }
     public static void enableMobileStreaming33274(Activity activity) { enable(activity, MOBILE_STREAMING, BUILD_33274); }
 
-    private int resourceId(int legacy, int build32823, int build33274) {
+    public static void enableNavigation33652(Activity activity) { enable(activity, NAV, BUILD_33652); }
+    public static void enablePromotions33652(Activity activity) { enable(activity, PROMOTIONS, BUILD_33652); }
+    public static void enableMobileStreaming33652(Activity activity) { enable(activity, MOBILE_STREAMING, BUILD_33652); }
+
+    private int resourceId(int legacy, int build32823, int build33274, int build33652) {
         switch (targetBuild) {
             case BUILD_31181: return legacy;
             case BUILD_32823: return build32823;
             case BUILD_33274: return build33274;
+            case BUILD_33652: return build33652;
             default: throw new IllegalStateException("Unknown Eufy resource table");
         }
     }
@@ -127,15 +144,15 @@ public final class CameraOnly implements Application.ActivityLifecycleCallbacks 
         // A new build reuses the old IDs for unrelated views. Never search the
         // old IDs when running 32823, even if the correct targets are absent.
         if ((flags & NAV) != 0) {
-            View bar = root.findViewById(resourceId(MAIN_TABS, MAIN_TABS_32823, MAIN_TABS_33274));
+            View bar = root.findViewById(resourceId(MAIN_TABS, MAIN_TABS_32823, MAIN_TABS_33274, MAIN_TABS_33652));
             if (bar instanceof ViewGroup) {
                 Resources res = root.getResources();
                 hideTabs((ViewGroup) bar,
                     new String[]{
-                        text(res, resourceId(DISCOVER, DISCOVER_32823, DISCOVER_33274), "Discover"),
-                        text(res, resourceId(SMART, SMART_32823, SMART_33274), "Smart"),
-                        text(res, resourceId(SHOP, SHOP_32823, SHOP_33274), "Shop")
-                    }, text(res, resourceId(HOME, HOME_32823, HOME_33274), "Home"));
+                        text(res, resourceId(DISCOVER, DISCOVER_32823, DISCOVER_33274, DISCOVER_33652), "Discover"),
+                        text(res, resourceId(SMART, SMART_32823, SMART_33274, SMART_33652), "Smart"),
+                        text(res, resourceId(SHOP, SHOP_32823, SHOP_33274, SHOP_33652), "Shop")
+                    }, text(res, resourceId(HOME, HOME_32823, HOME_33274, HOME_33652), "Home"));
             }
         }
         if ((flags & PROMOTIONS) == 0) return;
@@ -145,8 +162,8 @@ public final class CameraOnly implements Application.ActivityLifecycleCallbacks 
         while (!queue.isEmpty() && visited++ < 4096) {
             View view = queue.removeFirst();
             int id = view.getId();
-            if (id == resourceId(HOME_BANNER, HOME_BANNER_32823, HOME_BANNER_33274) ||
-                id == resourceId(AI_BANNER, AI_BANNER_32823, AI_BANNER_33274) ||
+            if (id == resourceId(HOME_BANNER, HOME_BANNER_32823, HOME_BANNER_33274, HOME_BANNER_33652) ||
+                id == resourceId(AI_BANNER, AI_BANNER_32823, AI_BANNER_33274, AI_BANNER_33652) ||
                 BUSINESS_CARD.equals(view.getClass().getName())) {
                 collapse(view);
                 continue;
@@ -158,10 +175,10 @@ public final class CameraOnly implements Application.ActivityLifecycleCallbacks 
         }
         // Exact multi-view signatures. Only the native close control is invoked;
         // no generic dialog dismissal, Back action or purchase button is used.
-        closeOffer(root, resourceId(SHOP_IMAGE, SHOP_IMAGE_32823, SHOP_IMAGE_33274),
-            resourceId(SHOP_CLOSE, SHOP_CLOSE_32823, SHOP_CLOSE_33274), 0);
-        closeOffer(root, resourceId(SOLAR_IMAGE, SOLAR_IMAGE_32823, SOLAR_IMAGE_33274),
-            resourceId(SOLAR_CLOSE, SOLAR_CLOSE_32823, SOLAR_CLOSE_33274), resourceId(SOLAR_MORE, SOLAR_MORE_32823, SOLAR_MORE_33274));
+        closeOffer(root, resourceId(SHOP_IMAGE, SHOP_IMAGE_32823, SHOP_IMAGE_33274, SHOP_IMAGE_33652),
+            resourceId(SHOP_CLOSE, SHOP_CLOSE_32823, SHOP_CLOSE_33274, SHOP_CLOSE_33652), 0);
+        closeOffer(root, resourceId(SOLAR_IMAGE, SOLAR_IMAGE_32823, SOLAR_IMAGE_33274, SOLAR_IMAGE_33652),
+            resourceId(SOLAR_CLOSE, SOLAR_CLOSE_32823, SOLAR_CLOSE_33274, SOLAR_CLOSE_33652), resourceId(SOLAR_MORE, SOLAR_MORE_32823, SOLAR_MORE_33274, SOLAR_MORE_33652));
     }
 
 
@@ -381,7 +398,8 @@ public final class CameraOnly implements Application.ActivityLifecycleCallbacks 
     CameraOnly() {}
     void setTestFlags(int flags) { this.flags = flags; }
     void setTestBuild(int versionCode) {
-        if (versionCode != BUILD_31181 && versionCode != BUILD_32823) throw new IllegalArgumentException("Unsupported test build");
+        if (versionCode != BUILD_31181 && versionCode != BUILD_32823
+                && versionCode != BUILD_33274 && versionCode != BUILD_33652) throw new IllegalArgumentException("Unsupported test build");
         this.targetBuild = versionCode;
     }
 }
