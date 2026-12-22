@@ -12,9 +12,9 @@
         "1.16.37"
       ],
       "upstream": {
-        "checkedAt": "2026-12-22T14:20:59.820295+00:00",
+        "checkedAt": "2026-12-22T23:18:34.366262+00:00",
         "playStore": {
-          "checkedAt": "2026-12-22T14:20:59.595812+00:00",
+          "checkedAt": "2026-12-22T23:18:34.126052+00:00",
           "listedUpdatedOn": "Dec 15, 2026",
           "source": "Google Play",
           "status": "ok",
@@ -36,7 +36,7 @@
         "26.31"
       ],
       "upstream": {
-        "checkedAt": "2026-12-22T14:21:00.891613+00:00",
+        "checkedAt": "2026-12-22T23:18:35.324706+00:00",
         "listedUpdatedOn": "Dec 17, 2026",
         "source": "Google Play",
         "status": "ok",
@@ -54,7 +54,7 @@
         "32.19.0.100"
       ],
       "upstream": {
-        "checkedAt": "2026-12-22T14:21:01.833292+00:00",
+        "checkedAt": "2026-12-22T23:18:36.168980+00:00",
         "listedUpdatedOn": "Dec 5, 2026",
         "source": "Google Play",
         "status": "ok",
@@ -69,7 +69,7 @@
         "2026.10.26.1012468012.Release"
       ],
       "upstream": {
-        "checkedAt": "2026-12-22T14:21:02.722746+00:00",
+        "checkedAt": "2026-12-22T23:18:37.000472+00:00",
         "listedUpdatedOn": "Dec 14, 2026",
         "source": "Google Play",
         "status": "version_unavailable",
@@ -89,7 +89,7 @@
         "18.5.4.993608717-release-arm64-v8a"
       ],
       "upstream": {
-        "checkedAt": "2026-12-22T14:21:03.614647+00:00",
+        "checkedAt": "2026-12-22T23:18:37.846243+00:00",
         "listedUpdatedOn": "Dec 13, 2026",
         "source": "Google Play",
         "status": "version_unavailable",
@@ -104,12 +104,12 @@
         "1.4.11"
       ],
       "upstream": {
-        "checkedAt": "2026-12-22T14:21:04.648641+00:00",
+        "checkedAt": "2026-12-22T23:18:38.725894+00:00",
         "listedUpdatedOn": "Dec 15, 2026",
         "source": "Google Play",
         "status": "ok",
         "url": "https://play.google.com/store/apps/details?id=com.musicleague.app&hl=en&gl=CA",
-        "version": "1.4.11"
+        "version": "2.0.0"
       }
     },
     "com.neave.zoomearth": {
@@ -120,7 +120,7 @@
         "6.1"
       ],
       "upstream": {
-        "checkedAt": "2026-12-22T14:21:05.548714+00:00",
+        "checkedAt": "2026-12-22T23:18:39.547074+00:00",
         "listedUpdatedOn": "Oct 21, 2026",
         "source": "Google Play",
         "status": "ok",
@@ -138,7 +138,7 @@
         "6.1.20_31181"
       ],
       "upstream": {
-        "checkedAt": "2026-12-22T14:21:06.472212+00:00",
+        "checkedAt": "2026-12-22T23:18:40.410821+00:00",
         "listedUpdatedOn": "Dec 18, 2026",
         "source": "Google Play",
         "status": "ok",
@@ -154,7 +154,7 @@
         "1.4"
       ],
       "upstream": {
-        "checkedAt": "2026-12-22T14:21:07.433067+00:00",
+        "checkedAt": "2026-12-22T23:18:41.301491+00:00",
         "source": "Google Play",
         "status": "version_unavailable",
         "url": "https://play.google.com/store/apps/details?id=com.openwith.app&hl=en&gl=CA"
@@ -172,7 +172,7 @@
         "3.42.0"
       ],
       "upstream": {
-        "checkedAt": "2026-12-22T14:21:08.346139+00:00",
+        "checkedAt": "2026-12-22T23:18:42.338191+00:00",
         "listedUpdatedOn": "Dec 18, 2026",
         "source": "Google Play",
         "status": "ok",
@@ -187,7 +187,7 @@
         "3.48.0"
       ],
       "upstream": {
-        "checkedAt": "2026-12-22T14:21:09.243109+00:00",
+        "checkedAt": "2026-12-22T23:18:43.177530+00:00",
         "source": "Google Play",
         "status": "version_unavailable",
         "url": "https://play.google.com/store/apps/details?id=com.pushpress.psp3&hl=en&gl=CA"
@@ -200,7 +200,7 @@
         "3.36"
       ],
       "upstream": {
-        "checkedAt": "2026-12-22T14:21:10.240132+00:00",
+        "checkedAt": "2026-12-22T23:18:44.019534+00:00",
         "listedUpdatedOn": "Dec 11, 2026",
         "source": "Google Play",
         "status": "ok",
@@ -215,7 +215,7 @@
         "7.1.6"
       ],
       "upstream": {
-        "checkedAt": "2026-12-22T14:21:11.144298+00:00",
+        "checkedAt": "2026-12-22T23:18:44.993888+00:00",
         "listedUpdatedOn": "Dec 10, 2026",
         "source": "Google Play",
         "status": "ok",
@@ -232,7 +232,7 @@
         "4.26.1"
       ],
       "upstream": {
-        "checkedAt": "2026-12-22T14:21:12.048566+00:00",
+        "checkedAt": "2026-12-22T23:18:45.839198+00:00",
         "listedUpdatedOn": "Dec 14, 2026",
         "source": "Google Play",
         "status": "ok",
@@ -249,7 +249,7 @@
         "12.11.0"
       ],
       "upstream": {
-        "checkedAt": "2026-12-22T14:21:12.962790+00:00",
+        "checkedAt": "2026-12-22T23:18:46.728975+00:00",
         "listedUpdatedOn": "Dec 3, 2026",
         "source": "Google Play",
         "status": "ok",
@@ -262,5 +262,5 @@
   "releaseUrl": "https://github.com/Mlkem/Morphe/releases/tag/v1.0.0-dev.66",
   "releaseVersion": "1.0.0-dev.66",
   "schema": 1,
-  "upstreamCheckedAt": "2026-12-22T14:21:13.862026+00:00"
+  "upstreamCheckedAt": "2026-12-22T23:18:47.672606+00:00"
 }
