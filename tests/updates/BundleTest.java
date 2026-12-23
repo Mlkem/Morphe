@@ -15,7 +15,19 @@ public class BundleTest {
         for(Patch<?> p:patches){
             Set<Patch<?>> closure=new HashSet<>();walk(p,closure);
             long providers=closure.stream().filter(d->d == StartupUpdatesKt.getStartupUpdates()).count();
-            require(providers==((p.getName().equals("Merge XAPK only") || p.getName().equals("Disable Play Store updates"))?0:1),"Startup dependency: "+p.getName()+" count="+providers);count++;
+            // A version-scoped alias of the universal setting must remain a pure
+            // delegate. It must not add a network permission or startup work.
+            boolean testedSetting = p.getName().equals("Disable Play Store updates for tested app versions");
+            if (testedSetting) {
+                require(p.getDependencies().size() == 1, "Expected exactly one utility dependency");
+                Patch<?> delegate = p.getDependencies().iterator().next();
+                require("Disable Play Store updates".equals(delegate.getName()) && patches.contains(delegate),
+                        "Version-specific setting must delegate to the bundled universal patch");
+            }
+            boolean utility = testedSetting || p.getName().equals("Merge XAPK only")
+                    || p.getName().equals("Disable Play Store updates");
+            require(providers == (utility ? 0 : 1), "Startup dependency: "+p.getName()+" count="+providers);
+            count++;
         }
         DocumentBuilderFactory factory=DocumentBuilderFactory.newInstance();factory.setNamespaceAware(true);
         for(String pkg:new String[]{"ca.walmart.ecommerceapp","com.google.android.gm","app.morphe.android.gm"}){
