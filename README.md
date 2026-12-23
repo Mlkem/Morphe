@@ -12,6 +12,8 @@ PushPress and the XAPK merge-only utility.
 
 ## Install and update
 
+The [App Updates beta](beta/app-updates/README.md) includes Walmart Canada 26.41.4, Music League 2.0.0, PushPress Members 3.49.0, eufy camera patches, GPS Emulator 3.44 and Open With 1.5. Add the [beta manifest](https://raw.githubusercontent.com/Mlkem/Morphe/dev/beta/app-updates/patches-bundle.json) under **Sources → + → Remote**. The source card should show **mlkemac app updates · 1.0.0-beta.2**. Enable **Experimental app versions** on that card. If a build was patched from the combined source, select its newer original APK and the beta patches once to move that app over.
+
 The combined collection starts in **beta**. No combined stable release has passed
 phone testing yet. In Morphe, open **Sources → + → Remote** and paste:
 
