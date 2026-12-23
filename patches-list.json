@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.0.0-dev.66",
+  "version": "1.0.0-dev.67",
   "patches": [
     {
       "name": "100 Zoom Earth favourites",
@@ -93,6 +93,15 @@
           "formFactor": "MOBILE",
           "targets": [
             {
+              "version": "26.41.4",
+              "versionCodes": {
+                "ARM64_V8A": 26410415
+              },
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            },
+            {
               "version": "26.41.3",
               "versionCodes": null,
               "isExperimental": true,
@@ -133,6 +142,15 @@
           "signatures": null,
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "26.41.4",
+              "versionCodes": {
+                "ARM64_V8A": 26410415
+              },
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            },
             {
               "version": "26.41.3",
               "versionCodes": null,
@@ -249,12 +267,19 @@
         {
           "packageName": "com.oceanwing.battery.cam",
           "name": "Anker eufy",
-          "description": "Use the full original bundle with its asset pack. On 6.1.40, the APKMirror bundle was verified for ARM64 and the APKPure XAPK for 32-bit ARM. Camera and notification tests are pending.",
+          "description": "Use the full original bundle with its asset pack. The 6.1.50 and 6.1.40 APKMirror bundles were verified for ARM64. Camera and notification tests are pending.",
           "apkFileType": "APKM",
           "appIconColor": null,
           "signatures": null,
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "6.1.50_33652",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 29,
+              "description": null
+            },
             {
               "version": "6.1.40_33274",
               "versionCodes": null,
@@ -366,6 +391,15 @@
           "formFactor": "MOBILE",
           "targets": [
             {
+              "version": "26.41.4",
+              "versionCodes": {
+                "ARM64_V8A": 26410415
+              },
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            },
+            {
               "version": "26.41.3",
               "versionCodes": null,
               "isExperimental": true,
@@ -393,7 +427,7 @@
     },
     {
       "name": "Default Lists Tab — Canada",
-      "description": "Open Lists when entering My Items. Walmart Canada 26.31, 26.41.2 and 26.41.3.",
+      "description": "Open Lists when entering My Items. Walmart Canada 26.31 and supported 26.41 builds.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -406,6 +440,15 @@
           "signatures": null,
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "26.41.4",
+              "versionCodes": {
+                "ARM64_V8A": 26410415
+              },
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            },
             {
               "version": "26.41.3",
               "versionCodes": null,
@@ -550,6 +593,55 @@
       "options": []
     },
     {
+      "name": "Disable Play Store updates for tested app versions",
+      "description": "Applies the optional Disable Play Store updates patch to the listed ARM64 builds.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.rosteam.gpsemulator",
+          "name": "GPS Emulator",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "3.44",
+              "versionCodes": {
+                "ARM64_V8A": 344
+              },
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.openwith.app",
+          "name": "Open With",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "1.5",
+              "versionCodes": {
+                "ARM64_V8A": 23
+              },
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Disable Wongnai Google ads",
       "description": "Stops the identified Google banner, native and interstitial ad loaders in Wongnai, and uses its existing photo-ad fallback. Phone testing pending.",
       "default": false,
@@ -606,9 +698,11 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "1.4.9",
-              "versionCodes": null,
-              "isExperimental": false,
+              "version": "2.0.0",
+              "versionCodes": {
+                "ARM64_V8A": 515
+              },
+              "isExperimental": true,
               "minSdk": null,
               "description": null
             },
@@ -616,6 +710,13 @@
               "version": "1.4.11",
               "versionCodes": null,
               "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "1.4.9",
+              "versionCodes": null,
+              "isExperimental": false,
               "minSdk": null,
               "description": null
             }
@@ -850,6 +951,15 @@
           "formFactor": "MOBILE",
           "targets": [
             {
+              "version": "26.41.4",
+              "versionCodes": {
+                "ARM64_V8A": 26410415
+              },
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            },
+            {
               "version": "26.41.3",
               "versionCodes": null,
               "isExperimental": true,
@@ -918,6 +1028,15 @@
           "formFactor": "MOBILE",
           "targets": [
             {
+              "version": "26.41.4",
+              "versionCodes": {
+                "ARM64_V8A": 26410415
+              },
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            },
+            {
               "version": "26.41.3",
               "versionCodes": null,
               "isExperimental": true,
@@ -952,12 +1071,19 @@
         {
           "packageName": "com.oceanwing.battery.cam",
           "name": "Anker eufy",
-          "description": "Use the full original bundle with its asset pack. On 6.1.40, the APKMirror bundle was verified for ARM64 and the APKPure XAPK for 32-bit ARM. Camera and notification tests are pending.",
+          "description": "Use the full original bundle with its asset pack. The 6.1.50 and 6.1.40 APKMirror bundles were verified for ARM64. Camera and notification tests are pending.",
           "apkFileType": "APKM",
           "appIconColor": null,
           "signatures": null,
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "6.1.50_33652",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 29,
+              "description": null
+            },
             {
               "version": "6.1.40_33274",
               "versionCodes": null,
@@ -1000,12 +1126,19 @@
         {
           "packageName": "com.oceanwing.battery.cam",
           "name": "Anker eufy",
-          "description": "Use the full original bundle with its asset pack. On 6.1.40, the APKMirror bundle was verified for ARM64 and the APKPure XAPK for 32-bit ARM. Camera and notification tests are pending.",
+          "description": "Use the full original bundle with its asset pack. The 6.1.50 and 6.1.40 APKMirror bundles were verified for ARM64. Camera and notification tests are pending.",
           "apkFileType": "APKM",
           "appIconColor": null,
           "signatures": null,
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "6.1.50_33652",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 29,
+              "description": null
+            },
             {
               "version": "6.1.40_33274",
               "versionCodes": null,
@@ -1032,6 +1165,35 @@
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide tab bar ad banner and reserved space",
+      "description": "Hide the native tab bar banner and collapse the page space reserved for it.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.musicleague.app",
+          "name": "Music League",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": "#9E00C4",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.0.0",
+              "versionCodes": {
+                "ARM64_V8A": 515
+              },
+              "isExperimental": true,
+              "minSdk": null,
               "description": null
             }
           ]
@@ -1131,6 +1293,15 @@
           "formFactor": "MOBILE",
           "targets": [
             {
+              "version": "26.41.4",
+              "versionCodes": {
+                "ARM64_V8A": 26410415
+              },
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            },
+            {
               "version": "26.41.3",
               "versionCodes": null,
               "isExperimental": true,
@@ -1171,6 +1342,15 @@
           "signatures": null,
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "26.41.4",
+              "versionCodes": {
+                "ARM64_V8A": 26410415
+              },
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            },
             {
               "version": "26.41.3",
               "versionCodes": null,
@@ -1247,6 +1427,15 @@
           "formFactor": "MOBILE",
           "targets": [
             {
+              "version": "26.41.4",
+              "versionCodes": {
+                "ARM64_V8A": 26410415
+              },
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            },
+            {
               "version": "26.41.3",
               "versionCodes": null,
               "isExperimental": true,
@@ -1287,6 +1476,15 @@
           "signatures": null,
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "26.41.4",
+              "versionCodes": {
+                "ARM64_V8A": 26410415
+              },
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            },
             {
               "version": "26.41.3",
               "versionCodes": null,
@@ -1423,6 +1621,15 @@
           "signatures": null,
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "26.41.4",
+              "versionCodes": {
+                "ARM64_V8A": 26410415
+              },
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            },
             {
               "version": "26.41.3",
               "versionCodes": null,
@@ -1574,6 +1781,15 @@
           "formFactor": "MOBILE",
           "targets": [
             {
+              "version": "26.41.4",
+              "versionCodes": {
+                "ARM64_V8A": 26410415
+              },
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            },
+            {
               "version": "26.41.3",
               "versionCodes": null,
               "isExperimental": true,
@@ -1614,6 +1830,15 @@
           "signatures": null,
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "26.41.4",
+              "versionCodes": {
+                "ARM64_V8A": 26410415
+              },
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            },
             {
               "version": "26.41.3",
               "versionCodes": null,
@@ -1697,6 +1922,15 @@
           "formFactor": "MOBILE",
           "targets": [
             {
+              "version": "26.41.4",
+              "versionCodes": {
+                "ARM64_V8A": 26410415
+              },
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            },
+            {
               "version": "26.41.3",
               "versionCodes": null,
               "isExperimental": true,
@@ -1724,7 +1958,7 @@
     },
     {
       "name": "Stock Availability — Canada",
-      "description": "Show list availability. On 26.41.2 and 26.41.3, read product-detail quantities into Patch tools → Stock checker with separate pickup, delivery and shipping labels. Missing numbers stay unknown; no watchlist or order-limit guesses.",
+      "description": "Show list availability. On supported 26.41 builds, read product-detail quantities into Patch tools → Stock checker with separate pickup, delivery and shipping labels. Missing numbers stay unknown; no watchlist or order-limit guesses.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -1737,6 +1971,15 @@
           "signatures": null,
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "26.41.4",
+              "versionCodes": {
+                "ARM64_V8A": 26410415
+              },
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            },
             {
               "version": "26.41.3",
               "versionCodes": null,
@@ -1778,6 +2021,15 @@
           "signatures": null,
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "3.49.0",
+              "versionCodes": {
+                "ARM64_V8A": 1850681661
+              },
+              "isExperimental": true,
+              "minSdk": null,
+              "description": "ARM64 rebuild verified. Signed-in Workouts test pending."
+            },
             {
               "version": "3.48.0",
               "versionCodes": null,

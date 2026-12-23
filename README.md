@@ -146,7 +146,7 @@ provide privacy.
 ## Patch catalog
 
 <!-- PATCHES_START -->
-> **[v1.0.0-dev.66](https://github.com/Mlkem/Morphe/releases/tag/v1.0.0-dev.66)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;50 patches total
+> **[v1.0.0-dev.67](https://github.com/Mlkem/Morphe/releases/tag/v1.0.0-dev.67)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;53 patches total
 <details>
 <summary>📦 Zoom Earth&nbsp;&nbsp;•&nbsp;&nbsp;7 patches</summary>
 <br>
@@ -195,15 +195,15 @@ provide privacy.
 
 **🎯 Supported versions:**
 
-| 🧪&nbsp;26.41.3 | 🧪&nbsp;26.41.2 | 🧪&nbsp;26.31 |
-| :---: | :---: | :---: |
+| 🧪&nbsp;26.41.4 | 🧪&nbsp;26.41.3 | 🧪&nbsp;26.41.2 | 🧪&nbsp;26.31 |
+| :---: | :---: | :---: | :---: |
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
 | [Aeroplan shopping for Walmart Canada](#aeroplan-shopping-for-walmart-canada) | Offer Aeroplan shopping when Walmart starts. Drag the referral status bar on the shopping or Aeroplan review screen. Open cart review from Patch Tools. |  |
 | [Aisle-Sorted Checklist — Canada](#aisle-sorted-checklist-canada) | Group remaining checklist items by supplied aisle, in natural order (A2 before A10). Unknown locations last. No floor-plan routing. |  |
 | [Clearer Unit Prices — Canada](#clearer-unit-prices-canada) | Show Walmart's supplied price-per-unit in larger bold text on list items, including the shopping checklist. No guessed conversions. |  |
-| [Default Lists Tab — Canada](#default-lists-tab-canada) | Open Lists when entering My Items. Walmart Canada 26.31, 26.41.2 and 26.41.3. |  |
+| [Default Lists Tab — Canada](#default-lists-tab-canada) | Open Lists when entering My Items. Walmart Canada 26.31 and supported 26.41 builds. |  |
 | [Find Item for Linked Items — Canada](#find-item-for-linked-items-canada) | Restore Find item on linked shopping-list products so they can be linked to a different product. |  |
 | [Hide Ads and Sponsored Content — Canada](#hide-ads-and-sponsored-content-canada) | Collapse native ad containers and entire sponsored grid/list product cards, restoring organic cards when recycled. Includes display ads and sponsored carousels. Does not block network requests; some layouts may retain empty slots. |  |
 | [Patch Tools — Canada](#patch-tools-canada) | Replace Sparky with a card-based tools menu: stock checker, barcode scanner, price history, shopping calculators, settings and backups. Includes Back navigation and dark-mode support. |  |
@@ -214,7 +214,7 @@ provide privacy.
 | [Running List Total — Canada](#running-list-total-canada) | Checklist subtotal, remaining and collected amounts from all loaded items, including offscreen rows. Estimated CAD before tax/fees; missing prices are counted and excluded. |  |
 | [Sale-Ending Reminders — Canada](#sale-ending-reminders-canada) | Make Walmart's supplied promotion expiry text prominent on list items. In-list reminders only; no invented deadlines or background notifications. |  |
 | [Shopping Mode — Canada](#shopping-mode-canada) | Checklist switches for keeping the screen awake, larger checkboxes and hiding collected rows. Show collected restores them without changing your list. |  |
-| [Stock Availability — Canada](#stock-availability-canada) | Show list availability. On 26.41.2 and 26.41.3, read product-detail quantities into Patch tools → Stock checker with separate pickup, delivery and shipping labels. Missing numbers stay unknown; no watchlist or order-limit guesses. |  |
+| [Stock Availability — Canada](#stock-availability-canada) | Show list availability. On supported 26.41 builds, read product-detail quantities into Patch tools → Stock checker with separate pickup, delivery and shipping labels. Missing numbers stay unknown; no watchlist or order-limit guesses. |  |
 
 </details>
 
@@ -245,8 +245,8 @@ provide privacy.
 
 **🎯 Supported versions:**
 
-| 🧪&nbsp;6.1.40_33274 | 🧪&nbsp;6.1.32_32827 | 🧪&nbsp;6.1.30_32823 | 🧪&nbsp;6.1.20_31181 |
-| :---: | :---: | :---: | :---: |
+| 🧪&nbsp;6.1.50_33652 | 🧪&nbsp;6.1.40_33274 | 🧪&nbsp;6.1.32_32827 | 🧪&nbsp;6.1.30_32823 | 🧪&nbsp;6.1.20_31181 |
+| :---: | :---: | :---: | :---: | :---: |
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
@@ -276,7 +276,7 @@ provide privacy.
 </details>
 
 <details>
-<summary>📦 Music League&nbsp;&nbsp;•&nbsp;&nbsp;8 patches</summary>
+<summary>📦 Music League&nbsp;&nbsp;•&nbsp;&nbsp;9 patches</summary>
 <br>
 
 **Package name:** `com.musicleague.app`
@@ -292,6 +292,7 @@ provide privacy.
 | [Disable ad SDK manifest components](#disable-ad-sdk-manifest-components) | Disables bundled ad mediation components and removes ad identifier/ad services permissions. |  |
 | [Disable ad and promo remote config](#disable-ad-and-promo-remote-config) | Blackholes ad/paywall/reward feature-flag keys and remote promo payload keys so the app cannot enable ad or upsell surfaces from remote config. |  |
 | [Extract native libraries for merged XAPK](#extract-native-libraries-for-merged-xapk) | Fixes the 1.4.11 missing-components startup path by requiring Android to extract bundled native libraries to disk. Does not bypass integrity or premium checks. |  |
+| [Hide tab bar ad banner and reserved space](#hide-tab-bar-ad-banner-and-reserved-space) | Hide the native tab bar banner and collapse the page space reserved for it. |  |
 | [Neutralize bundled ad unit IDs and premium banners](#neutralize-bundled-ad-unit-ids-and-premium-banners) | Replaces bundled ad unit IDs and premium/reward banner copy in the Hermes bundle with same-length non-serving/blank values while leaving the AdMob app ID intact. |  |
 | [Neutralize premium and reward-ad prompts](#neutralize-premium-and-reward-ad-prompts) | Force-removes the remaining premium/reward banner strings from the bundled Hermes asset. |  |
 | [Pin local Expo config](#pin-local-expo-config) | Neutralizes Expo OTA update configuration in the bundled Expo config so the APK prefers local bundled assets. |  |
@@ -318,6 +319,42 @@ provide privacy.
 </details>
 
 <details>
+<summary>📦 GPS Emulator&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
+<br>
+
+**Package name:** `com.rosteam.gpsemulator`
+
+**🎯 Supported versions:**
+
+| 🧪&nbsp;3.44 |
+| :---: |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Disable Play Store updates for tested app versions](#disable-play-store-updates-for-tested-app-versions) | Applies the optional Disable Play Store updates patch to the listed ARM64 builds. |  |
+| [Enable GPS Emulator Pro](#enable-gps-emulator-pro) | GPS Emulator 3.36 (336): enables the app's shared Pro setting and 1,000 favourites at startup, and prevents billing callbacks from resetting Pro settings. Built against the original APKMirror APKM. Phone testing pending. |  |
+
+</details>
+
+<details>
+<summary>📦 Open With&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
+<br>
+
+**Package name:** `com.openwith.app`
+
+**🎯 Supported versions:**
+
+| 🧪&nbsp;1.5 |
+| :---: |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Disable Play Store updates for tested app versions](#disable-play-store-updates-for-tested-app-versions) | Applies the optional Disable Play Store updates patch to the listed ARM64 builds. |  |
+| [Enable Pro file-type handling](#enable-pro-file-type-handling) | Open with 1.2.1 (11) and 1.4 (20) local test: enables the shared Pro flag used by file-type settings and routing, and removes the two Play installation licence startup calls for a re-signed build. Phone testing pending. |  |
+
+</details>
+
+<details>
 <summary>📦 Wongnai&nbsp;&nbsp;•&nbsp;&nbsp;1 patch</summary>
 <br>
 
@@ -331,42 +368,6 @@ provide privacy.
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
 | [Disable Wongnai Google ads](#disable-wongnai-google-ads) | Stops the identified Google banner, native and interstitial ad loaders in Wongnai, and uses its existing photo-ad fallback. Phone testing pending. |  |
-
-</details>
-
-<details>
-<summary>📦 GPS Emulator&nbsp;&nbsp;•&nbsp;&nbsp;1 patch</summary>
-<br>
-
-**Package name:** `com.rosteam.gpsemulator`
-
-**🎯 Supported versions:**
-
-| 🧪&nbsp;3.36 |
-| :---: |
-| Version code 336; phone testing pending |
-
-| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
-|----------|----------------|-----------|
-| [Enable GPS Emulator Pro](#enable-gps-emulator-pro) | GPS Emulator 3.36 (336): enables the app's shared Pro setting and 1,000 favourites at startup, and prevents billing callbacks from resetting Pro settings. Built against the original APKMirror APKM. Phone testing pending. |  |
-
-</details>
-
-<details>
-<summary>📦 Open with&nbsp;&nbsp;•&nbsp;&nbsp;1 patch</summary>
-<br>
-
-**Package name:** `com.openwith.app`
-
-**🎯 Supported versions:**
-
-| 🧪&nbsp;1.2.1 | 🧪&nbsp;1.4 |
-| :---: | :---: |
-| Version code 11; phone testing pending | Version code 20; phone testing pending |
-
-| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
-|----------|----------------|-----------|
-| [Enable Pro file-type handling](#enable-pro-file-type-handling) | Open with 1.2.1 (11) and 1.4 (20) local test: enables the shared Pro flag used by file-type settings and routing, and removes the two Play installation licence startup calls for a re-signed build. Phone testing pending. |  |
 
 </details>
 
@@ -412,9 +413,9 @@ provide privacy.
 
 **🎯 Supported versions:**
 
-| 🧪&nbsp;3.48.0 | 🧪&nbsp;3.47.0 | 🧪&nbsp;3.46.0 | 🧪&nbsp;3.45.0 | 🧪&nbsp;3.44.0 | 🧪&nbsp;3.42.0 |
-| :---: | :---: | :---: | :---: | :---: | :---: |
-| Members only. Build and signed-in testing pending. | Build 1850442830 was verified on ARM64 and 32-bit ARM. Select the original XAPK for your device. Class selection on a signed-in phone still needs testing. | Google Play release. Patching the original 3.46.0 XAPK and selecting CrossFit on a phone still need verification. |  |  |  |
+| 🧪&nbsp;3.49.0 | 🧪&nbsp;3.48.0 | 🧪&nbsp;3.47.0 | 🧪&nbsp;3.46.0 | 🧪&nbsp;3.45.0 | 🧪&nbsp;3.44.0 | 🧪&nbsp;3.42.0 |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| ARM64 rebuild verified. Signed-in Workouts test pending. | Members only. Build and signed-in testing pending. | Build 1850442830 was verified on ARM64 and 32-bit ARM. Select the original XAPK for your device. Class selection on a signed-in phone still needs testing. | Google Play release. Patching the original 3.46.0 XAPK and selecting CrossFit on a phone still need verification. |  |  |  |
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|

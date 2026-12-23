@@ -29,8 +29,9 @@
     },
     "ca.walmart.ecommerceapp": {
       "name": "Walmart Canada",
-      "revision": "6dede5f4de906c71b96691be8e83896f070c61d4e617b448e26a933fb0601a8f",
+      "revision": "6f7845d9d724a767c5115105e46ca12e4d5716f60d8c57c37f0175d4342d8052",
       "supportedVersions": [
+        "26.41.4",
         "26.41.3",
         "26.41.2",
         "26.31"
@@ -98,10 +99,11 @@
     },
     "com.musicleague.app": {
       "name": "Music League",
-      "revision": "10a1567cf4a042460e9884b07fc0ed992e7bc1a00b0e9825bb5557da94bf6892",
+      "revision": "529d68f0ec2cfed77b4a4b2841d0865abfc49d2feab06991f3af45cfcded8431",
       "supportedVersions": [
         "1.4.9",
-        "1.4.11"
+        "1.4.11",
+        "2.0.0"
       ],
       "upstream": {
         "checkedAt": "2026-12-23T06:15:53.267089+00:00",
@@ -130,8 +132,9 @@
     },
     "com.oceanwing.battery.cam": {
       "name": "Anker eufy",
-      "revision": "3ddda64bfe9f09a33ce85cfa830722fe444b65c4108de7376ab8e0f383d63e0e",
+      "revision": "cc90e7d765e84c2265e6e352514d4f4468cdf8d030581d4d7ae0bfca91e6561b",
       "supportedVersions": [
+        "6.1.50_33652",
         "6.1.40_33274",
         "6.1.32_32827",
         "6.1.30_32823",
@@ -147,9 +150,10 @@
       }
     },
     "com.openwith.app": {
-      "name": "Open with",
+      "name": "Open With",
       "revision": "f1f7823e2058a657ffc51ca014fb79fee125bf7fe20eaff936fff17cc907e8b9",
       "supportedVersions": [
+        "1.5",
         "1.2.1",
         "1.4"
       ],
@@ -162,8 +166,9 @@
     },
     "com.pushpress.memberportal": {
       "name": "PushPress Members",
-      "revision": "18ff5549e6b566be61c097dd8861dc46480b039eb9cb2d2175bd1be48c72eb53",
+      "revision": "015d95f2dd77643a04836d7758020b49dec4432b89aee9b58a3b8f9079a4dfc5",
       "supportedVersions": [
+        "3.49.0",
         "3.48.0",
         "3.47.0",
         "3.46.0",
@@ -182,7 +187,7 @@
     },
     "com.pushpress.psp3": {
       "name": "PSP3",
-      "revision": "18ff5549e6b566be61c097dd8861dc46480b039eb9cb2d2175bd1be48c72eb53",
+      "revision": "015d95f2dd77643a04836d7758020b49dec4432b89aee9b58a3b8f9079a4dfc5",
       "supportedVersions": [
         "3.48.0"
       ],
@@ -197,6 +202,7 @@
       "name": "GPS Emulator",
       "revision": "b8fd3d70f77fbe55579b33cd78122bf0eee2dfd97527ec2cd9f1d563f5c7c4fc",
       "supportedVersions": [
+        "3.44",
         "3.36"
       ],
       "upstream": {
@@ -258,9 +264,8 @@
       }
     }
   },
-  "generatedAt": "2026-12-16T16:24:30.859583+00:00",
-  "releaseUrl": "https://github.com/Mlkem/Morphe/releases/tag/v1.0.0-dev.66",
-  "releaseVersion": "1.0.0-dev.66",
-  "schema": 1,
-  "upstreamCheckedAt": "2026-12-23T06:16:01.800639+00:00"
+  "generatedAt": "2026-12-23T13:00:07.124127+00:00",
+  "releaseUrl": "https://github.com/Mlkem/Morphe/releases/tag/v1.0.0-dev.67",
+  "releaseVersion": "1.0.0-dev.67",
+  "schema": 1
 }
