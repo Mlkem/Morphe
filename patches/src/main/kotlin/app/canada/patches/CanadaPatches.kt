@@ -40,7 +40,7 @@ private const val S = "Lapp/canada/walmart/ShoppingMode;"
 private const val C = "Lapp/canada/walmart/ChecklistTools;"
 internal val canada = Compatibility(name="Walmart Canada", packageName="ca.walmart.ecommerceapp",
     apkFileType=ApkFileType.APKM, appIconColor=0x0071CE,
-    targets=listOf(AppTarget(version="26.41.3", isExperimental=true), AppTarget(version="26.41.2", isExperimental=true), AppTarget(version="26.31", isExperimental=true)))
+    targets=listOf(AppTarget(version="26.41.4", versionCodes=mapOf(SupportedAbi.ARM64_V8A to 26410415), isExperimental=true), AppTarget(version="26.41.3", isExperimental=true), AppTarget(version="26.41.2", isExperimental=true), AppTarget(version="26.31", isExperimental=true)))
 
 internal val walmartReviewComponents = bytecodePatch {
     dependsOn(ca.mlkem.amazon.aeroplanReviewManifest)
@@ -82,7 +82,7 @@ val patchTools = bytecodePatch(name="Patch Tools — Canada",
 }
 
 val defaultLists = bytecodePatch(name="Default Lists Tab — Canada",
-    description="Open Lists when entering My Items. Walmart Canada 26.31, 26.41.2 and 26.41.3.", default=true) {
+    description="Open Lists when entering My Items. Walmart Canada 26.31 and supported 26.41 builds.", default=true) {
     dependsOn(ca.mlkem.updates.startupUpdates)
     compatibleWith(canada); dependsOn(walmartCompatibility)
     execute {
@@ -94,7 +94,7 @@ val defaultLists = bytecodePatch(name="Default Lists Tab — Canada",
     }
 }
 val stock = bytecodePatch(name="Stock Availability — Canada",
-    description="Show list availability. On 26.41.2 and 26.41.3, read product-detail quantities into Patch tools → Stock checker with separate pickup, delivery and shipping labels. Missing numbers stay unknown; no watchlist or order-limit guesses.", default=true) {
+    description="Show list availability. On supported 26.41 builds, read product-detail quantities into Patch tools → Stock checker with separate pickup, delivery and shipping labels. Missing numbers stay unknown; no watchlist or order-limit guesses.", default=true) {
     dependsOn(ca.mlkem.updates.startupUpdates)
     compatibleWith(canada); dependsOn(walmartCompatibility, patchTools)
     execute {

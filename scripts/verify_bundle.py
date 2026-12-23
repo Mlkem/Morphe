@@ -22,7 +22,8 @@ assert amazon['options'] == [], 'Aeroplan account values belong only in device s
 walmart_aeroplan=next(p for p in patches if p['name']=='Aeroplan shopping for Walmart Canada')
 assert not walmart_aeroplan['default'] and len(walmart_aeroplan['compatiblePackages']) == 1
 wa=walmart_aeroplan['compatiblePackages'][0]
-assert wa['packageName']=='ca.walmart.ecommerceapp' and [t['version'] for t in wa['targets']]==['26.41.3','26.41.2','26.31']
+assert wa['packageName']=='ca.walmart.ecommerceapp' and [t['version'] for t in wa['targets']]==['26.41.4','26.41.3','26.41.2','26.31']
+assert wa['targets'][0]['versionCodes'] == {'ARM64_V8A': 26410415}
 niagara=next(p for p in patches if p['name']=='Automatic app folders')
 assert not niagara['default']
 assert niagara['compatiblePackages'][0]['packageName']=='bitpit.launcher'
@@ -96,7 +97,7 @@ assert [(t['version'], t['isExperimental']) for t in psp3['targets']] == [('3.48
 pushpress_target=by_id['com.pushpress.memberportal']
 assert pushpress_target['packageName'] == 'com.pushpress.memberportal'
 assert pushpress_target['apkFileType'] == 'XAPK'
-assert [t['version'] for t in pushpress_target['targets']] == ['3.48.0', '3.47.0', '3.46.0', '3.45.0', '3.44.0', '3.42.0']
+assert [t['version'] for t in pushpress_target['targets']] == ['3.49.0', '3.48.0', '3.47.0', '3.46.0', '3.45.0', '3.44.0', '3.42.0']
 assert all(t['isExperimental'] for t in pushpress_target['targets'])
 songsterr=next(p for p in patches if p['name']=='Enable Songsterr premium features')
 assert not songsterr['default'] and len(songsterr['compatiblePackages'])==1
@@ -128,6 +129,9 @@ playstore=next(p for p in patches if p['name']=='Disable Play Store updates')
 assert playstore['default'] is False, 'Play Store update blocker must be opt-in'
 assert playstore['compatiblePackages'] is None, 'Play Store update blocker must remain universal'
 assert playstore['options'] == [], 'Play Store update blocker should not show extra UI options'
+native_banner=next(p for p in patches if p['name']=='Hide tab bar ad banner and reserved space')
+assert not native_banner['default']
+assert [(t['version'], t['versionCodes']) for t in native_banner['compatiblePackages'][0]['targets']] == [('2.0.0', {'ARM64_V8A': 515})]
 music_libs=next(p for p in patches if p['name']=='Extract native libraries for merged XAPK')
 assert music_libs['default'] is True, 'Music League split-install repair must be enabled by default'
 assert len(music_libs['compatiblePackages']) == 1

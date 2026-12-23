@@ -11,7 +11,7 @@ import java.util.*;
 final class StockPanel {
  static void show(Context c){
   LinearLayout box=ToolUi.column(c);
-  if(!StockCapture.supported()){ToolUi.text(box,"Stock quantities need Stock Availability on Walmart 26.41.2 or 26.41.3.",17);ToolUi.dialog(c,"Stock checker",box);return;}
+  if(!StockCapture.supported()){ToolUi.text(box,"Stock quantities need Stock Availability on a supported Walmart 26.41 build.",17);ToolUi.dialog(c,"Stock checker",box);return;}
   content(c,box);
  }
  static void content(Context c,LinearLayout box){

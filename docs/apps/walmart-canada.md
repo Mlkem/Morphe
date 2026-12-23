@@ -2,7 +2,7 @@
 
 [Use Aeroplan cart review and local order history](aeroplan-review.md).
 
-Supports **26.41.3 (26410311)**, **26.41.2 (26410201)** and **26.31 (26310017)**, package `ca.walmart.ecommerceapp`. The shared compatibility gate now requires both the exact version name and the inspected version code for each build; a different APK build with a reused version name is rejected before any feature patch runs. All three remain experimental. Enable **Experimental app versions** in Morphe, update the **mlkemac patches** beta source, select the original app bundle, and choose the desired patches. Retain the existing Morphe APK signing key for an in-place update that keeps local price history.
+Supports **26.41.4 (26410415)**, **26.41.3 (26410311)**, **26.41.2 (26410201)** and **26.31 (26310017)**, package `ca.walmart.ecommerceapp`. The shared compatibility gate now requires both the exact version name and the inspected version code for each build; a different APK build with a reused version name is rejected before any feature patch runs. These builds are experimental. Use the [app-updates beta](https://raw.githubusercontent.com/Mlkem/Morphe/dev/beta/app-updates/patches-bundle.json) for 26.41.4. Enable **Experimental app versions** in Morphe, select the original app bundle, and choose the desired patches. Retain the existing Morphe APK signing key for an in-place update that keeps local price history.
 
 **Patch Tools → Aeroplan shopping** starts the eStore referral even with your previous Walmart patch selection. After **Shop & earn**, the helper opens the Walmart app as soon as it receives the retailer shopping link. Turn off **Shop in the Walmart app after activation** to keep the web cart checker instead. Select the separate Aeroplan patch if you also want the prompt at app startup.
 
@@ -15,7 +15,7 @@ returns to Walmart. The menu supports light/dark themes, larger text and labelle
 touch targets. There is no watchlist shortcut or stock-alert feature. Existing
 price-history favourites and targets remain available inside Price history.
 
-On **26.41.3** and **26.41.2**, select **Stock Availability — Canada** (which includes Patch Tools).
+On **26.41.4**, **26.41.3** and **26.41.2**, select **Stock Availability — Canada** (which includes Patch Tools).
 Open Stock checker, search or scan an item, open its Walmart product details,
 then return to the checker. It displays `availableQuantity` from the native
 product-detail response, separately for pickup, delivery and shipping. Store
@@ -37,7 +37,7 @@ The timestamp says when the response was read, not when Walmart last counted
 inventory; cached server responses remain possible. Reopen the product to ask
 Walmart to load its details again. Exact quantities on Canadian servers still
 need phone verification and may not be supplied. The existing 26.31 availability
-labels remain supported; numeric capture is enabled on the reviewed builds of 26.41.2 and 26.41.3.
+labels remain supported; numeric capture is enabled on the reviewed builds of 26.41.2 through 26.41.4.
 
 Automated validation for this update: all 14 patches and Stock Availability alone
 rebuilt successfully. The 82-test Android UI suite passed, including 14 stock/menu

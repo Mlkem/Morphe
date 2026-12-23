@@ -35,7 +35,7 @@ val disableAdSdkManifestPatch = resourcePatch(
     default = false,
 ) {
     dependsOn(ca.mlkem.updates.startupUpdates)
-    compatibleWith(MUSIC_LEAGUE)
+    compatibleWith(MUSIC_LEAGUE_ALL)
 
     execute {
         val adClassPrefixes = listOf(

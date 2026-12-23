@@ -3,6 +3,7 @@ package ca.mikem.pushpress.patches
 import app.morphe.patcher.patch.ApkFileType
 import app.morphe.patcher.patch.AppTarget
 import app.morphe.patcher.patch.Compatibility
+import app.morphe.patcher.patch.SupportedAbi
 
 internal object Constants {
     val PSP3 = Compatibility(
@@ -17,6 +18,8 @@ internal object Constants {
         apkFileType = ApkFileType.XAPK,
         appIconColor = 0x111111,
         targets = listOf(
+            AppTarget(version = "3.49.0", versionCodes = mapOf(SupportedAbi.ARM64_V8A to 1850681661),
+                isExperimental = true, description = "ARM64 rebuild verified. Signed-in Workouts test pending."),
             AppTarget(version = "3.48.0", isExperimental = true,
                 description = "Members only. Build and signed-in testing pending."),
             AppTarget(
