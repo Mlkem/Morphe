@@ -129,6 +129,19 @@ playstore=next(p for p in patches if p['name']=='Disable Play Store updates')
 assert playstore['default'] is False, 'Play Store update blocker must be opt-in'
 assert playstore['compatiblePackages'] is None, 'Play Store update blocker must remain universal'
 assert playstore['options'] == [], 'Play Store update blocker should not show extra UI options'
+# Keep each verified ARM64 selection visible in the combined source. A universal
+# patch on its own cannot supply the package/version metadata Manager needs.
+tested_updates = next(p for p in patches if p['name'] == 'Disable Play Store updates for tested app versions')
+assert tested_updates['default'] is False
+assert len(tested_updates['compatiblePackages']) == 2
+for package, version, code, file_type in [
+        ('com.rosteam.gpsemulator', '3.44', 344, 'APKM'),
+        ('com.openwith.app', '1.5', 23, 'XAPK')]:
+    compat = next(c for c in tested_updates['compatiblePackages'] if c['packageName'] == package)
+    assert compat['apkFileType'] == file_type
+    assert any(t['version'] == version and t['versionCodes'] == {'ARM64_V8A': code}
+               and t['isExperimental'] for t in compat['targets']), (package, version)
+assert pushpress_target['targets'][0]['versionCodes'] == {'ARM64_V8A': 1850681661}
 native_banner=next(p for p in patches if p['name']=='Hide tab bar ad banner and reserved space')
 assert not native_banner['default']
 assert [(t['version'], t['versionCodes']) for t in native_banner['compatiblePackages'][0]['targets']] == [('2.0.0', {'ARM64_V8A': 515})]

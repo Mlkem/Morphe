@@ -13,7 +13,19 @@ merge-only utility.
 
 ## Install and update
 
-The [App Updates beta](https://raw.githubusercontent.com/Mlkem/Morphe/dev/beta/app-updates/patches-bundle.json) is a separate remote source for Walmart Canada 26.41.4, PushPress Members 3.49.0, Music League 2.0.0, eufy camera patches, GPS Emulator 3.44 and Open With 1.5. In Morphe, add its manifest under **Sources → + → Remote**. Enable **Pre-release patches** and **Experimental app versions** on that source. If your installed app was patched from the combined collection, select the original APK and the beta patches once to move it over. [Tested builds and patch selections](beta/app-updates/README.md).
+Use **mlkemac patches** for all six app updates. Keep your existing remote source and
+tap **Update** on its card. Turn on **Pre-release patches** and **Experimental app
+versions**, then check **Apps** to include the apps you use. For a new setup, use
+the repository URL below.
+
+The combined source covers Walmart Canada 26.41.4, Music League 2.0.0,
+PushPress Members 3.49.0 and Anker eufy 6.1.50_33652. GPS Emulator 3.44 and
+Open With 1.5 support only the optional Play Store update setting on those builds.
+Use the [patch list](#patch-catalog) to check which options apply to each version.
+
+The separate [App Updates beta](beta/app-updates/README.md) has its own version
+history. If you already used it, choose **mlkemac patches** when repatching
+with your original APK to receive future updates from the combined source.
 
 The combined collection starts in **beta**. No combined stable release has passed
 phone testing yet. In Morphe, open **Sources → + → Remote** and paste:
@@ -81,14 +93,14 @@ sorting existing apps, and restoring icons. See [Niagara details](docs/apps/niag
 | Niagara Launcher | `bitpit.launcher` 1.16.41, 1.16.40, 1.16.39, 1.16.38, 1.16.37 | Automatic folders on all five versions, purchase restoration on 1.16.41, 1.16.40, 1.16.39 and 1.16.38, local Pro on 1.16.37 | Opt-in experimental; [Pro](docs/apps/niagara-pro.md) / [folders](docs/apps/niagara.md) |
 | Amazon Shopping | `com.amazon.mShop.android.shopping` 32.21.0.100 (1243270506), 32.20.2.100 (1243262206), 32.20.0.100 (1243260206), 32.19.0.100 (1243250306) | Aeroplan cart review, local order history and optional native referral | Opt-in experimental; [setup and limits](docs/apps/amazon-aeroplan.md) |
 | Gmail | `com.google.android.gm` 2026.10.26.1012468012.Release | Account visibility setting; separate GmsCore copy | Experimental; [setup and limits](docs/apps/gmail.md) |
-| Anker eufy | `com.oceanwing.battery.cam` 6.1.40, 6.1.32, 6.1.30, 6.1.20 | Camera-focused tabs and native promotion cleanup | All three options rebuilt on 6.1.40 for ARM64 and 32-bit ARM. [Inputs and phone checks](docs/apps/eufy.md) |
-| Music League | `com.musicleague.app` 1.4.11, 1.4.9 | Recovered patch sources | Combined bundle awaits phone testing |
-| Walmart Canada | `ca.walmart.ecommerceapp` 26.41.3 (26410311), 26.41.2 (26410201), 26.31 | 15 patches, including Aeroplan cart review and order history | Beta; exact-count response and phone testing pending |
+| Anker eufy | `com.oceanwing.battery.cam` 6.1.50, 6.1.40, 6.1.32, 6.1.30, 6.1.20 | Camera-focused tabs and native promotion cleanup | All three options rebuilt on 6.1.40 for ARM64 and 32-bit ARM. [Inputs and phone checks](docs/apps/eufy.md) |
+| Music League | `com.musicleague.app` 2.0.0, 1.4.11, 1.4.9 | Native banner and ad SDK patches on 2.0.0 | Combined bundle awaits phone testing |
+| Walmart Canada | `ca.walmart.ecommerceapp` 26.41.4 (26410415), 26.41.3 (26410311), 26.41.2 (26410201), 26.31 | 15 patches, including Aeroplan cart review and order history | Beta; exact-count response and phone testing pending |
 | Wongnai | `com.wongnai.android` 12.11.2, 12.11.1, 12.11.0 | Ad fix 1.0.0 | Phone testing pending |
 | Zoom Earth | `com.neave.zoomearth` 6.3.3 (52); legacy 6.1 | Local Pro, no ads, 100 favourites, quiet prompts; cleanup for the supplied working LiteAPKs APK | Attached failing dev.11 APK uses the original Play input; LiteAPKs-based phone retest still pending |
-| PushPress Members | `com.pushpress.memberportal` 3.47.0, 3.46.0, 3.45.0, 3.44.0, 3.42.0 | CrossFit-only selector | Experimental; phone testing pending |
-| Open with | `com.openwith.app` 1.2.1 (11), 1.4 (20) | Pro file-type handling | Opt-in beta; phone testing pending |
-| GPS Emulator | `com.rosteam.gpsemulator` 3.36 (336) | Fresh Pro patch; 1,000 favourites | Opt-in beta; phone testing pending |
+| PushPress Members | `com.pushpress.memberportal` 3.49.0, 3.48.0, 3.47.0, 3.46.0, 3.45.0, 3.44.0, 3.42.0 | CrossFit-only selector | Experimental; phone testing pending |
+| Open with | `com.openwith.app` 1.5 (23), 1.4 (20), 1.2.1 (11) | Optional Play Store update setting only on 1.5 | Opt-in beta; phone testing pending |
+| GPS Emulator | `com.rosteam.gpsemulator` 3.44 (344), 3.36 (336) | Optional Play Store update setting only on 3.44 | Opt-in beta; phone testing pending |
 | TAGTHAi | `com.thaidigitalplatform.tagthai` 4.26.2 and 4.26.1 (text selection), 4.25.1 | Accessibility, screenshots, text panel | Known white-screen launch failure in dev.7 and dev.8; diagnosis pending |
 | Songsterr | `com.songsterr` 7.1.6 (2012282388) | Highest local premium tier; player/UI/ad gates | Opt-in; server features and phone runtime unverified |
 | Gboard | `com.google.android.inputmethod.latin` 18.8.4, 18.8.3, 18.6.10, 18.6.7 and 18.5.4 ARM64 releases, plus 18.8.2 and 18.8.0 ARM64 betas | Optional floating and one-handed mode block alongside standard Gboard patches | Opt-in beta. Phone testing pending. |

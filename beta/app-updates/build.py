@@ -46,7 +46,7 @@ def build(args, work):
     classes = work / "classes"
     classes.mkdir()
     sources = sorted({p for pattern in SELECTION for p in KOTLIN.glob(pattern)})
-    sources.append(Path(__file__).with_name("TestedPlayStoreUpdates.kt"))
+    sources.append(KOTLIN / "ca/mlkem/appupdates/TestedPlayStoreUpdates.kt")
     subprocess.run(java + ["-cp", str(args.kotlin_lib / "*"), "org.jetbrains.kotlin.cli.jvm.K2JVMCompiler",
         "-no-stdlib", "-no-reflect", "-language-version", "2.2", "-api-version", "2.2",
         "-Xcontext-parameters", "-jvm-target", "11", "-classpath", str(args.desktop),
