@@ -8,7 +8,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 ROOT = Path(__file__).resolve().parents[2]
 KOTLIN = ROOT / "patches/src/main/kotlin"
-VERSION = "1.0.0-beta.1"
+VERSION = "1.0.0-beta.2"
 INPUTS = {
     "desktop": "679f579b3ad743ac0ca697ef71e57430d00be59411b04494afd1845c43fb79f0",
     "baseline": "16d6f8832b7cb43b5aa02708bb5c83bff73dbf790cb6bcf92b78967580a148a1",
@@ -46,6 +46,7 @@ def build(args, work):
     classes = work / "classes"
     classes.mkdir()
     sources = sorted({p for pattern in SELECTION for p in KOTLIN.glob(pattern)})
+    sources.append(Path(__file__).with_name("TestedPlayStoreUpdates.kt"))
     subprocess.run(java + ["-cp", str(args.kotlin_lib / "*"), "org.jetbrains.kotlin.cli.jvm.K2JVMCompiler",
         "-no-stdlib", "-no-reflect", "-language-version", "2.2", "-api-version", "2.2",
         "-Xcontext-parameters", "-jvm-target", "11", "-classpath", str(args.desktop),

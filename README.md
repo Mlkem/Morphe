@@ -13,7 +13,7 @@ merge-only utility.
 
 ## Install and update
 
-For Walmart Canada 26.41.4, PushPress Members 3.49.0, Music League 2.0.0 and the Eufy camera patches, add the [app-updates beta manifest](https://raw.githubusercontent.com/Mlkem/Morphe/dev/beta/app-updates/patches-bundle.json) under **Sources → + → Remote**. Enable **Experimental app versions**. [Tested builds and patch selections](beta/app-updates/README.md).
+The [App Updates beta](https://raw.githubusercontent.com/Mlkem/Morphe/dev/beta/app-updates/patches-bundle.json) is a separate remote source for Walmart Canada 26.41.4, PushPress Members 3.49.0, Music League 2.0.0, eufy camera patches, GPS Emulator 3.44 and Open With 1.5. In Morphe, add its manifest under **Sources → + → Remote**. Enable **Pre-release patches** and **Experimental app versions** on that source. If your installed app was patched from the combined collection, select the original APK and the beta patches once to move it over. [Tested builds and patch selections](beta/app-updates/README.md).
 
 The combined collection starts in **beta**. No combined stable release has passed
 phone testing yet. In Morphe, open **Sources → + → Remote** and paste:
