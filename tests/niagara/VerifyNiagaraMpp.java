@@ -101,11 +101,18 @@ public final class VerifyNiagaraMpp {
         boolean build40 = before.containsKey("Lb/EzVhw1ShBcPosDl6ukTNb;->eSJGrvKPBPitfKIQMS3pC(Ljava/util/Set;Ljava/util/Set;Ljava/util/Set;)V");
         boolean build41 = before.containsKey("Lb/ao8On8Krom6SAacULZ;->DAfntlELqVGt(Ljava/util/Set;Ljava/util/Set;Ljava/util/Set;)V");
         boolean build1648 = before.containsKey("Lb/uMg5lXQAuxXzaPpsjuTRCvPcaSQ;->nWDXYEOfAkZRUyj1yR(Ljava/util/Set;Ljava/util/Set;Ljava/util/Set;)V");
+        boolean build1650 = before.containsKey("Lb/UF9uzQrkjDnJ8R3Nd;->wCi9gEhq8Y6y8Nyax18zbGyq(Ljava/util/Set;Ljava/util/Set;Ljava/util/Set;)V");
         boolean build1649 = before.containsKey("Lb/Vm9Dv45vO2V;->xqsc6kXFsNFyKs(Ljava/util/Set;Ljava/util/Set;Ljava/util/Set;)V");
         record Host(String controller, String changed, String feedChanged, String settings, String readyField,
                     String query, String callback, String read, String context) {}
         Host host;
-        if (build1649) {
+        if (build1650) {
+            host = new Host("Lb/UF9uzQrkjDnJ8R3Nd;", "wCi9gEhq8Y6y8Nyax18zbGyq", "eUdBaWQtYrj2YrTa",
+                "Lb/r7mLLpTtymIknTUOWC8enpJHvU;", "TRZVpmdQyb3U9j2ua3cYGmsT:Lb/nYK437XtPljES;", "Lb/B6wbkRvNqBZ;",
+                "wNfkDaar1NLJ1Knq0(Ljava/lang/Object;)Ljava/lang/Object;",
+                "Lb/Qst7afzNGVY0oSyN65djBr7;->BxLfjilQqRo367I1GooeViARbDsyP(Lb/ryaAgrWDzL0q9Cb2h;ZZLb/JlVXYXsQgLHFjmvNY6gHni7d;)Ljava/lang/Object;",
+                "Lb/r9YOHpdfzs13Ei;->F9yy0dfgL1()Lb/TLILszQdil422Vw844lFhi;");
+        } else if (build1649) {
             host = new Host("Lb/Vm9Dv45vO2V;", "xqsc6kXFsNFyKs", "ywgWreboke538Ks7pPQD",
                 "Lb/jUf72n9kcvzpDWmqq39SnYwa8;", "rkShblipTaioWKUhICCxwHd:Lb/FIFphyoIoEslhXFA;", "Lb/kClul7nAoo;",
                 "uxhJ6TNa6c4KQ9xhUCe17RKz1(Ljava/lang/Object;)Ljava/lang/Object;",
@@ -207,6 +214,7 @@ public final class VerifyNiagaraMpp {
             check(after.containsKey(EXTENSION+"NativeContinuation;->"+host.callback()), "Host continuation override");
             if (build41) check(before.containsKey("Lb/GUrC0J8GWE1TXkumdj6HWwPBqG;->"+host.callback()), "1.16.41 continuation base method");
             if (build1648) check(before.containsKey("Lb/izYZXCBuPr8Y;->"+host.callback()), "Build 1648 continuation base method");
+            if (build1650) check(before.containsKey("Lb/pvTVp8quQXDpeTpevkG2n;->"+host.callback()), "Build 1650 continuation base method");
             if (build1649) check(before.containsKey("Lb/p7TTK96QClXPC1wWIl9CYpr105X;->"+host.callback()), "Build 1649 continuation base method");
             String read = host.read(), context = host.context();
             check(before.containsKey(read) && before.containsKey(context), "Native database and coroutine contracts");

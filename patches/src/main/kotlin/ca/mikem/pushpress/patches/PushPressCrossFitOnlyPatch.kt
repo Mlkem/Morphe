@@ -23,8 +23,11 @@ val pushPressCrossFitOnlyPatch = bytecodePatch(
 
     execute {
         val psp3 = packageMetadata.packageName == "com.pushpress.psp3"
-        if (psp3) check(packageMetadata.versionName == "3.48.0" && packageMetadata.versionCode == "1850606950") {
-            "Expected PSP3 3.48.0 build 1850606950"
+        if (psp3) {
+            val expectedCode = Constants.psp3Builds[packageMetadata.versionName]
+            check(expectedCode != null && expectedCode == packageMetadata.versionCode) {
+                "Expected a supported PSP3 build: ${Constants.psp3Builds}"
+            }
         } else check(packageMetadata.packageName == "com.pushpress.memberportal")
         MainActivityConstructorFingerprint(psp3).let { fingerprint ->
             val returnIndex = fingerprint.instructionMatches[0].index

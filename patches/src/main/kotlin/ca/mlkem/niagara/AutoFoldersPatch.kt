@@ -13,25 +13,27 @@ private const val HOOK = "Lca/mlkem/niagara/AutoFolders;"
 private const val CONTROLLER = "Lb/uXEn98dBZyHFNcs4SNt;"
 private const val BUILDER = "Lb/rlRt8GlCrM;"
 
+private val folderBuilds = niagaraBuilds + ("1.16.43" to setOf("1650"))
+
 val autoFolders = bytecodePatch(
     name = "Automatic app folders",
     description = "Automatically sorts newly installed apps into native Niagara folders in Favorites, then hides their separate app-list icons after saving. " +
         "Ten local categories with live switches in Settings > Productivity > Auto folders. Includes sort-existing and restore controls. " +
-        "Unknown apps go to Other Apps. Preserves pinned favorites, manually hidden apps and other profiles. Niagara 1.16.37 through 1.16.42; phone testing pending.",
+        "Unknown apps go to Other Apps. Preserves pinned favorites, manually hidden apps and other profiles. Niagara 1.16.37 through 1.16.43; phone testing pending.",
     default = false
 ) {
     dependsOn(ca.mlkem.updates.startupUpdates)
     compatibleWith(Compatibility(
         name = "Niagara Launcher", packageName = "bitpit.launcher", apkFileType = ApkFileType.APK,
-        description = "Use the original Niagara Launcher APK for 1.16.37 through 1.16.42. Both 1.16.41 builds (1647 and 1648) are supported.",
-        targets = niagaraBuilds.keys.map { AppTarget(version = it, minSdk = 26, isExperimental = true) }
+        description = "Use the original Niagara Launcher APK for 1.16.37 through 1.16.43. Both 1.16.41 builds (1647 and 1648) are supported.",
+        targets = folderBuilds.keys.map { AppTarget(version = it, minSdk = 26, isExperimental = true) }
     ))
     extendWith("extensions/niagara-auto-folders.mpe")
     execute {
         val version = packageMetadata.versionName
         val code = packageMetadata.versionCode
         val input = "${packageMetadata.packageName} $version (build $code)"
-        check(packageMetadata.packageName == "bitpit.launcher" && code in niagaraBuilds[version].orEmpty()) {
+        check(packageMetadata.packageName == "bitpit.launcher" && code in folderBuilds[version].orEmpty()) {
             "Automatic app folders received $input. Select an original supported Niagara APK. For 1.16.41 use build 1647 or 1648."
         }
         val bindings = folderBindingsByCode[code]

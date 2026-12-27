@@ -6,11 +6,14 @@ import app.morphe.patcher.patch.Compatibility
 import app.morphe.patcher.patch.SupportedAbi
 
 internal object Constants {
+    val psp3Builds = mapOf("3.49.0" to "1850708354", "3.48.0" to "1850606950")
     val PSP3 = Compatibility(
         name = "PSP3", packageName = "com.pushpress.psp3",
         apkFileType = ApkFileType.XAPK,
-        targets = listOf(AppTarget(version = "3.48.0", isExperimental = true,
-            description = "PSP3 build 1850606950. Signed-in Workouts testing pending."))
+        targets = psp3Builds.map { (version, code) ->
+            AppTarget(version = version, isExperimental = true,
+                description = "PSP3 build $code. Signed-in Workouts testing pending.")
+        }
     )
     val PUSH_PRESS_MEMBERS = Compatibility(
         name = "PushPress Members",

@@ -8,7 +8,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 ROOT = Path(__file__).resolve().parents[2]
 KOTLIN = ROOT / "patches/src/main/kotlin"
-VERSION = "1.0.0-beta.2"
+VERSION = "1.0.0-beta.3"
 INPUTS = {
     "desktop": "679f579b3ad743ac0ca697ef71e57430d00be59411b04494afd1845c43fb79f0",
     "baseline": "16d6f8832b7cb43b5aa02708bb5c83bff73dbf790cb6bcf92b78967580a148a1",
@@ -18,9 +18,12 @@ SELECTION = [
     "ca/mlkem/eufy/*.kt", "ca/mlkem/updates/*.kt", "app/morphe/patches/all/misc/updates/*.kt",
     "me/mikem/musicleague/Constants.kt", "me/mikem/musicleague/DisableAdSdkManifestPatch.kt",
     "me/mikem/musicleague/HideNativeBannerPatch.kt",
+    "ca/mlkem/niagara/AutoFoldersPatch.kt", "ca/mlkem/niagara/NiagaraBuilds.kt",
+    "ca/mlkem/niagara/FolderBindings38.kt", "ca/mlkem/tagthai/TextSelectionPatch.kt",
+    "ca/mlkem/tagthai/OriginalInput.kt",
 ]
 UNCHANGED = ["amazon-aeroplan.mpe", "pushpress-crossfit-only.mpe", "startup-updates.mpe",
-             "all/versioncode/change-version-code.mpe"]
+             "all/versioncode/change-version-code.mpe", "niagara-auto-folders.mpe", "tagthai-text.mpe"]
 
 
 def jar_classes(directory, output):
@@ -71,7 +74,8 @@ def build(args, work):
     from catalog import revisions
     revisions_text = [f"builtAt={args.timestamp}"] + [f"{k}={v}" for k, v in revisions().items()
         if k in {"ca.walmart.ecommerceapp", "com.pushpress.memberportal", "com.pushpress.psp3",
-                 "com.oceanwing.battery.cam", "com.musicleague.app"}]
+                 "com.oceanwing.battery.cam", "com.musicleague.app", "bitpit.launcher",
+                 "com.thaidigitalplatform.tagthai"}]
     manifest = ["Manifest-Version: 1.0", "Name: mlkemac app updates", "Version: " + VERSION,
         "Timestamp: " + str(args.timestamp), "Author: mlkemac", "License: GPLv3", "Patcher-Version: 2.1.0"]
     with ZipFile(args.output, "w", ZIP_DEFLATED) as dst, ZipFile(args.baseline) as baseline:
