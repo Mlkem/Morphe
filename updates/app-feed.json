@@ -12,9 +12,9 @@
         "1.16.37"
       ],
       "upstream": {
-        "checkedAt": "2026-12-28T22:42:28.509541+00:00",
+        "checkedAt": "2026-12-29T07:24:06.281167+00:00",
         "playStore": {
-          "checkedAt": "2026-12-28T22:42:28.174797+00:00",
+          "checkedAt": "2026-12-29T07:24:06.112954+00:00",
           "listedUpdatedOn": "Dec 26, 2026",
           "source": "Google Play",
           "status": "ok",
@@ -37,7 +37,7 @@
         "26.31"
       ],
       "upstream": {
-        "checkedAt": "2026-12-28T22:42:29.416264+00:00",
+        "checkedAt": "2026-12-29T07:24:07.311067+00:00",
         "listedUpdatedOn": "Dec 17, 2026",
         "source": "Google Play",
         "status": "ok",
@@ -55,7 +55,7 @@
         "32.19.0.100"
       ],
       "upstream": {
-        "checkedAt": "2026-12-28T22:42:30.395205+00:00",
+        "checkedAt": "2026-12-29T07:24:08.147007+00:00",
         "listedUpdatedOn": "Dec 5, 2026",
         "source": "Google Play",
         "status": "ok",
@@ -70,7 +70,7 @@
         "2026.10.26.1012468012.Release"
       ],
       "upstream": {
-        "checkedAt": "2026-12-28T22:42:31.379958+00:00",
+        "checkedAt": "2026-12-29T07:24:09.005874+00:00",
         "listedUpdatedOn": "Dec 14, 2026",
         "source": "Google Play",
         "status": "version_unavailable",
@@ -90,7 +90,7 @@
         "18.5.4.993608717-release-arm64-v8a"
       ],
       "upstream": {
-        "checkedAt": "2026-12-28T22:42:32.364461+00:00",
+        "checkedAt": "2026-12-29T07:24:09.843165+00:00",
         "listedUpdatedOn": "Dec 13, 2026",
         "source": "Google Play",
         "status": "version_unavailable",
@@ -106,7 +106,7 @@
         "2.0.0"
       ],
       "upstream": {
-        "checkedAt": "2026-12-28T22:42:33.355073+00:00",
+        "checkedAt": "2026-12-29T07:24:10.714339+00:00",
         "listedUpdatedOn": "Dec 27, 2026",
         "source": "Google Play",
         "status": "ok",
@@ -122,7 +122,7 @@
         "6.1"
       ],
       "upstream": {
-        "checkedAt": "2026-12-28T22:42:34.338684+00:00",
+        "checkedAt": "2026-12-29T07:24:11.550420+00:00",
         "listedUpdatedOn": "Oct 21, 2026",
         "source": "Google Play",
         "status": "ok",
@@ -141,7 +141,7 @@
         "6.1.20_31181"
       ],
       "upstream": {
-        "checkedAt": "2026-12-28T22:42:35.415691+00:00",
+        "checkedAt": "2026-12-29T07:24:12.403486+00:00",
         "listedUpdatedOn": "Dec 18, 2026",
         "source": "Google Play",
         "status": "ok",
@@ -158,7 +158,7 @@
         "1.4"
       ],
       "upstream": {
-        "checkedAt": "2026-12-28T22:42:36.386974+00:00",
+        "checkedAt": "2026-12-29T07:24:13.227201+00:00",
         "source": "Google Play",
         "status": "version_unavailable",
         "url": "https://play.google.com/store/apps/details?id=com.openwith.app&hl=en&gl=CA"
@@ -177,7 +177,7 @@
         "3.42.0"
       ],
       "upstream": {
-        "checkedAt": "2026-12-28T22:42:37.354617+00:00",
+        "checkedAt": "2026-12-29T07:24:14.066167+00:00",
         "listedUpdatedOn": "Dec 18, 2026",
         "source": "Google Play",
         "status": "ok",
@@ -192,7 +192,7 @@
         "3.48.0"
       ],
       "upstream": {
-        "checkedAt": "2026-12-28T22:42:38.340445+00:00",
+        "checkedAt": "2026-12-29T07:24:14.911151+00:00",
         "source": "Google Play",
         "status": "version_unavailable",
         "url": "https://play.google.com/store/apps/details?id=com.pushpress.psp3&hl=en&gl=CA"
@@ -206,7 +206,7 @@
         "3.36"
       ],
       "upstream": {
-        "checkedAt": "2026-12-28T22:42:39.340741+00:00",
+        "checkedAt": "2026-12-29T07:24:15.759664+00:00",
         "listedUpdatedOn": "Dec 11, 2026",
         "source": "Google Play",
         "status": "ok",
@@ -221,7 +221,7 @@
         "7.1.6"
       ],
       "upstream": {
-        "checkedAt": "2026-12-28T22:42:40.332356+00:00",
+        "checkedAt": "2026-12-29T07:24:16.682598+00:00",
         "listedUpdatedOn": "Dec 10, 2026",
         "source": "Google Play",
         "status": "ok",
@@ -238,7 +238,7 @@
         "4.26.1"
       ],
       "upstream": {
-        "checkedAt": "2026-12-28T22:42:41.343499+00:00",
+        "checkedAt": "2026-12-29T07:24:19.826443+00:00",
         "listedUpdatedOn": "Dec 14, 2026",
         "source": "Google Play",
         "status": "ok",
@@ -255,7 +255,7 @@
         "12.11.0"
       ],
       "upstream": {
-        "checkedAt": "2026-12-28T22:42:42.316189+00:00",
+        "checkedAt": "2026-12-29T07:24:20.697538+00:00",
         "listedUpdatedOn": "Dec 3, 2026",
         "source": "Google Play",
         "status": "ok",
@@ -268,5 +268,5 @@
   "releaseUrl": "https://github.com/Mlkem/Morphe/releases/tag/v1.0.0-dev.67",
   "releaseVersion": "1.0.0-dev.67",
   "schema": 1,
-  "upstreamCheckedAt": "2026-12-28T22:42:43.407597+00:00"
+  "upstreamCheckedAt": "2026-12-29T07:24:21.557777+00:00"
 }
