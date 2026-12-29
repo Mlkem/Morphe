@@ -40,7 +40,7 @@ restore = next(p for p in patches if p['name'] == 'Restore Niagara Pro membershi
 assert not restore['default'] and len(restore['compatiblePackages']) == 1
 restore_target = restore['compatiblePackages'][0]
 assert restore_target['packageName'] == 'bitpit.launcher'
-assert [(t['version'], t['isExperimental']) for t in restore_target['targets']] == [('1.16.42', True), ('1.16.41', True), ('1.16.40', True), ('1.16.39', True), ('1.16.38', True)]
+assert [(t['version'], t['isExperimental']) for t in restore_target['targets']] == [('1.16.43', True), ('1.16.42', True), ('1.16.41', True), ('1.16.40', True), ('1.16.39', True), ('1.16.38', True)]
 legacy_zoom=next(p for p in patches if p['name']=='Remove LiteAPKS nag')
 assert legacy_zoom['default'] is False, 'LiteAPKs popup patch must be opt-in'
 assert len(legacy_zoom['compatiblePackages']) == 1
