@@ -25,7 +25,7 @@ val autoFolders = bytecodePatch(
     dependsOn(ca.mlkem.updates.startupUpdates)
     compatibleWith(Compatibility(
         name = "Niagara Launcher", packageName = "bitpit.launcher", apkFileType = ApkFileType.APK,
-        description = "Use the original Niagara Launcher APK for 1.16.37 through 1.16.43. Both 1.16.41 builds (1647 and 1648) are supported.",
+        description = "Use the original Niagara Launcher APK for 1.16.37 through 1.16.43. Builds 1647/1648, 1649, and 1650 are supported.",
         targets = folderBuilds.keys.map { AppTarget(version = it, minSdk = 26, isExperimental = true) }
     ))
     extendWith("extensions/niagara-auto-folders.mpe")
