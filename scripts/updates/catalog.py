@@ -16,7 +16,6 @@ PATHS={
  'com.pushpress.memberportal':['patches/src/main/kotlin/ca/mikem/pushpress','extensions/pushpress'],
  'com.rosteam.gpsemulator':['patches/src/main/java/ca/mlkem/gps'],
  'com.songsterr':['patches/src/main/kotlin/me/mikem/songsterr'],
- 'com.thaidigitalplatform.tagthai':['patches/src/main/kotlin/ca/mlkem/tagthai','extensions/tagthai'],
  'com.wongnai.android':['patches/src/main/java/local/wongnai'],
 }
 SHARED=['patches/src/main/kotlin/ca/mlkem/updates','extensions/updates','scripts/updates/catalog.py',
