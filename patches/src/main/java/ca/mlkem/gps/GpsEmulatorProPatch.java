@@ -43,6 +43,7 @@ public final class GpsEmulatorProPatch {
                     !("3.44".equals(version) && "344".equals(code)))
                     throw new IllegalArgumentException("Requires original GPS Emulator 3.36 (336) or 3.44 (344).");
 
+                boolean latest = "3.44".equals(version) && "344".equals(code);
                 MutableMethod startup = method(context, APP, "onCreate");
                 MutableMethod mainReset = latest
                     ? methodByPreferenceKeys(context, MAIN)
