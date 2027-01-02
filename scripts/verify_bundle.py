@@ -93,7 +93,7 @@ assert len(pushpress['compatiblePackages']) == 2
 by_id = {c['packageName']: c for c in pushpress['compatiblePackages']}
 psp3 = by_id['com.pushpress.psp3']
 assert psp3['apkFileType'] == 'XAPK'
-assert [(t['version'], t['isExperimental']) for t in psp3['targets']] == [('3.48.0', True)]
+assert [(t['version'], t['isExperimental']) for t in psp3['targets']] == [('3.49.0', True), ('3.48.0', True)]
 pushpress_target=by_id['com.pushpress.memberportal']
 assert pushpress_target['packageName'] == 'com.pushpress.memberportal'
 assert pushpress_target['apkFileType'] == 'XAPK'
