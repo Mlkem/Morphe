@@ -17,8 +17,9 @@ public final class OpenWithProPatch {
         "Lcom/pairip/licensecheck/LicenseClient;->checkLicense(Landroid/content/Context;)V";
 
     public static final BytecodePatch ENABLE_PRO = PatchKt.bytecodePatch(
-        "Enable Pro file-type handling",
-        "Open with 1.2.1 (11) and 1.4 (20) local test: enables the shared Pro flag used by " +
+        // Manager restores selections by name, even across incompatible app versions.
+        "Enable Pro file-type handling (1.2.1, 1.4 and 1.5)",
+        "Open with 1.2.1 (11), 1.4 (20) and 1.5 (24): enables the shared Pro flag used by " +
         "file-type settings and routing, and removes the two Play installation " +
         "licence startup calls for a re-signed build. Phone testing pending.",
         false,
@@ -30,16 +31,21 @@ public final class OpenWithProPatch {
                 Arrays.asList(new AppTarget("1.2.1", Collections.emptyMap(),
                     true, 32, "Version code 11; phone testing pending"),
                     new AppTarget("1.4", Collections.emptyMap(),
-                    true, 32, "Version code 20; phone testing pending")), FormFactor.MOBILE));
+                    true, 32, "Version code 20; phone testing pending"),
+                    new AppTarget("1.5", Collections.emptyMap(),
+                    true, 29, "Version code 24; APKS split bundle; phone testing pending")), FormFactor.MOBILE));
             builder.execute(context -> {
                 String version = context.getPackageMetadata().getVersionName();
                 String versionCode = context.getPackageMetadata().getVersionCode();
                 boolean legacy = "1.2.1".equals(version) && "11".equals(versionCode);
                 boolean current = "1.4".equals(version) && "20".equals(versionCode);
+                boolean latest = "1.5".equals(version) && "24".equals(versionCode);
                 if (!"com.openwith.app".equals(context.getPackageMetadata().getPackageName()) ||
-                    !(legacy || current)) {
+                    !(legacy || current || latest)) {
                     throw new IllegalArgumentException(
-                        "Requires Open with 1.2.1 (11) or 1.4 (20).");
+                        "Open with " + version + " (" + versionCode + ") is incompatible with this patch. " +
+                        "Deselect the file-type patch in mlkemac patches and start a new run. " +
+                        "Only 1.2.1 (11), 1.4 (20) and 1.5 (24) are supported.");
                 }
 
                 // Obfuscated owner changed in 1.4; retain exact version/code guards
@@ -127,3 +133,4 @@ public final class OpenWithProPatch {
         impl.addInstruction(index + 2, new BuilderInstruction10x(Opcode.NOP));
     }
 }
+
