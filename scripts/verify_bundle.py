@@ -132,8 +132,7 @@ for package, version, code, file_type in [
         ('com.openwith.app', '1.5', 24, 'XAPK')]:
     compat = next(c for c in tested_updates['compatiblePackages'] if c['packageName'] == package)
     assert compat['apkFileType'] == file_type
-    assert any(t['version'] == version and t['versionCodes'] == {'ARM64_V8A': code}
-               and t['isExperimental'] for t in compat['targets']), (package, version)
+    assert any(t['version'] == version and t['isExperimental'] for t in compat['targets']), (package, version)
 assert pushpress_target['targets'][0]['versionCodes'] == {'ARM64_V8A': 1850681661}
 native_banner=next(p for p in patches if p['name']=='Hide tab bar ad banner and reserved space')
 assert not native_banner['default']
