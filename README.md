@@ -18,7 +18,7 @@ Privacy-friendly tweaks for Niagara, Amazon, Walmart Canada, Gmail, eufy, Music 
 # mlkemac patches
 
 A single Morphe source for Niagara Launcher, Amazon Shopping, Gmail, Anker eufy, Music League, Walmart Canada, Wongnai, Zoom Earth,
-PushPress, Open with, GPS Emulator, TAGTHAi, Songsterr, Gboard, and the XAPK
+PushPress, Open with, GPS Emulator, Songsterr, Gboard, and the XAPK
 merge-only utility.
 
 **[Set up the beta source](#install-and-update)** �
@@ -51,7 +51,7 @@ An explicit `dev` source enables prerelease updates from the start. The default
 source may also mirror a published beta; it does not represent a phone-tested
 stable release. Enable **Pre-release patches** on
 **mlkemac patches itself**; Morphe Manager's own pre-release setting is separate. Enable
-**Experimental app versions** for Niagara Launcher, Amazon Shopping, Walmart Canada, Zoom Earth 6.3.3, PushPress, Open with, GPS Emulator, TAGTHAi, Songsterr, Gboard, Anker eufy, and Gmail. Choose
+**Experimental app versions** for Niagara Launcher, Amazon Shopping, Walmart Canada, Zoom Earth 6.3.3, PushPress, Open with, GPS Emulator, Songsterr, Gboard, Anker eufy, and Gmail. Choose
 the original app APK/APKM/XAPK, select patches, then patch and install. Keep your existing Morphe
 APK signing key so future patched apps can update in place.
 
@@ -93,7 +93,6 @@ available from Releases. Disable duplicate local sources for these apps.
 | Walmart Canada | `ca.walmart.ecommerceapp` | 26.41.4 | Original APKM |
 | Songsterr | `com.songsterr` | 7.1.6 | Original APKM |
 | Gboard | `com.google.android.inputmethod.latin` | 18.8.4 | Original ARM64 APK |
-| TAGTHAi | `com.thaidigitalplatform.tagthai` | 4.26.3 | Original APKM |
 | PushPress | `com.pushpress.memberportal` | 3.49.0 | Original XAPK |
 
 Targets marked experimental may patch successfully but still need phone testing. Always begin with the original input and keep a backup of app data.
@@ -144,7 +143,6 @@ sorting existing apps, and restoring icons. See [Niagara details](docs/apps/niag
 | PushPress Members | `com.pushpress.memberportal` 3.47.0, 3.46.0, 3.45.0, 3.44.0, 3.42.0 | CrossFit-only selector | Experimental; phone testing pending |
 | Open with | `com.openwith.app` 1.2.1 (11), 1.4 (20) | Pro file-type handling | Opt-in beta; phone testing pending |
 | GPS Emulator | `com.rosteam.gpsemulator` 3.36 (336) | Fresh Pro patch; 1,000 favourites | Opt-in beta; phone testing pending |
-| TAGTHAi | `com.thaidigitalplatform.tagthai` 4.26.2 and 4.26.1 (text selection), 4.25.1 | Accessibility, screenshots, text panel | Known white-screen launch failure in dev.7 and dev.8; diagnosis pending |
 | Songsterr | `com.songsterr` 7.1.6 (2012282388) | Highest local premium tier; player/UI/ad gates | Opt-in; server features and phone runtime unverified |
 | Gboard | `com.google.android.inputmethod.latin` 18.8.4, 18.8.3, 18.6.10, 18.6.7 and 18.5.4 ARM64 releases, plus 18.8.2 and 18.8.0 ARM64 betas | Optional floating and one-handed mode block alongside standard Gboard patches | Opt-in beta. Phone testing pending. |
 | Merge XAPK only | Universal | Merge-only 1.0.0 | Opt-in; uses Morphe's merge/sign flow |
