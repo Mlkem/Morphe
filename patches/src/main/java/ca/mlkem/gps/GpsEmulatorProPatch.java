@@ -11,7 +11,7 @@ import com.android.tools.smali.dexlib2.immutable.reference.*;
 import java.util.*;
 import kotlin.Unit;
 
-/** Fresh patch for the original 3.36/336 release; no APK code is bundled. */
+/** Patch for the reviewed original 3.36/336 and 3.44/344 releases; no APK code is bundled. */
 public final class GpsEmulatorProPatch {
     private static final String APP = "Lcom/rosteam/gpsemulator/App;";
     private static final String MAIN = "Lcom/rosteam/gpsemulator/MainActivity;";
@@ -22,22 +22,26 @@ public final class GpsEmulatorProPatch {
 
     public static final BytecodePatch ENABLE_PRO = PatchKt.bytecodePatch(
         "Enable GPS Emulator Pro",
-        "GPS Emulator 3.36 (336): enables the app's shared Pro setting and 1,000 " +
+        "GPS Emulator 3.36 (336) and 3.44 (344): enables the app's shared Pro setting and 1,000 " +
         "favourites at startup, and prevents billing callbacks from resetting Pro " +
         "settings. Built against the original APKMirror APKM. Phone testing pending.",
         false,
         builder -> {
             builder.dependsOn(ca.mlkem.updates.StartupUpdatesKt.getStartupUpdates());
             builder.compatibleWith(new Compatibility(
-                "com.rosteam.gpsemulator", "GPS Emulator", "Enable Pro on original 3.36",
+                "com.rosteam.gpsemulator", "GPS Emulator", "Enable Pro on original 3.36 or 3.44",
                 ApkFileType.APKM, (Integer)null, null,
-                Collections.singletonList(new AppTarget("3.36", Collections.emptyMap(),
-                    true, 29, "Version code 336; phone testing pending")), FormFactor.MOBILE));
+                Arrays.asList(
+                    new AppTarget("3.44", Collections.emptyMap(), true, 26, "Version code 344; structural match and phone testing pending"),
+                    new AppTarget("3.36", Collections.emptyMap(), true, 29, "Version code 336; phone testing pending")
+                ), FormFactor.MOBILE));
             builder.execute(context -> {
+                String version = context.getPackageMetadata().getVersionName();
+                String code = context.getPackageMetadata().getVersionCode();
                 if (!"com.rosteam.gpsemulator".equals(context.getPackageMetadata().getPackageName()) ||
-                    !"3.36".equals(context.getPackageMetadata().getVersionName()) ||
-                    !"336".equals(context.getPackageMetadata().getVersionCode()))
-                    throw new IllegalArgumentException("Requires original GPS Emulator 3.36 (336).");
+                    !("3.36".equals(version) && "336".equals(code)) &&
+                    !("3.44".equals(version) && "344".equals(code)))
+                    throw new IllegalArgumentException("Requires original GPS Emulator 3.36 (336) or 3.44 (344).");
 
                 MutableMethod startup = method(context, APP, "onCreate");
                 MutableMethod mainReset = method(context, MAIN, "deshabilitarPRO");
@@ -109,3 +113,4 @@ public final class GpsEmulatorProPatch {
         return matches.get(0);
     }
 }
+
