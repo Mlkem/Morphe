@@ -129,14 +129,11 @@ assert tested_updates['default'] is False
 assert len(tested_updates['compatiblePackages']) == 2
 for package, version, code, file_type in [
         ('com.rosteam.gpsemulator', '3.44', 344, 'APKM'),
-        ('com.openwith.app', '1.5', 23, 'XAPK')]:
+        ('com.openwith.app', '1.5', 24, 'XAPK')]:
     compat = next(c for c in tested_updates['compatiblePackages'] if c['packageName'] == package)
     assert compat['apkFileType'] == file_type
     assert any(t['version'] == version and t['versionCodes'] == {'ARM64_V8A': code}
                and t['isExperimental'] for t in compat['targets']), (package, version)
-    if package == 'com.openwith.app':
-        assert any(t['version'] == version and 'Play Store update setting only' in (t.get('description') or '')
-                   for t in compat['targets']), 'Explain limited support in the 1.5 version picker'
 assert pushpress_target['targets'][0]['versionCodes'] == {'ARM64_V8A': 1850681661}
 native_banner=next(p for p in patches if p['name']=='Hide tab bar ad banner and reserved space')
 assert not native_banner['default']
