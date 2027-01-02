@@ -1,7 +1,7 @@
 {
-  "created_at": "2027-01-02T12:18:38",
-  "description": "## [1.0.0-dev.69](https://github.com/Mlkem/Morphe/compare/v1.0.0-dev.68...v1.0.0-dev.69) (2027-01-02)\n\n### 🐛 Bug Fixes\n\n* remove orphaned TAGTHAi verifier lines ([6bd6aa3](https://github.com/Mlkem/Morphe/commit/6bd6aa37a3a9245233b4b5202d952f5023266283))\n* remove remaining TAGTHAi release checks ([860640e](https://github.com/Mlkem/Morphe/commit/860640e96565262e3f57199afd87e64015106453))\n* support GPS Emulator 3.44 build 344 ([c9d38df](https://github.com/Mlkem/Morphe/commit/c9d38df249989d0b6b3dcf2ac32a74d90bc02b82))\n* support GPS Emulator 3.44 build 344 ([63a7f05](https://github.com/Mlkem/Morphe/commit/63a7f0566c09bd1970c69bb7b5a429b69bc9863f))\n* support Open with build 24 ([5eea7f5](https://github.com/Mlkem/Morphe/commit/5eea7f5f2e6112394484765bc9d68fb3b2a802dd))\n* support Open with build 24 ([eeeb6bb](https://github.com/Mlkem/Morphe/commit/eeeb6bb0c8a008308ad81bfe178bb3ec18e40169))",
-  "download_url": "https://github.com/Mlkem/Morphe/releases/download/v1.0.0-dev.69/patches-1.0.0-dev.69.mpp",
+  "created_at": "2027-01-02T12:30:54",
+  "description": "## [1.0.0-dev.70](https://github.com/Mlkem/Morphe/compare/v1.0.0-dev.69...v1.0.0-dev.70) (2027-01-02)\n\n### 🐛 Bug Fixes\n\n* define GPS Emulator 3.44 compatibility branch ([a393f9e](https://github.com/Mlkem/Morphe/commit/a393f9e44b4f5d86f7dc7f42604d710b8cf96ec6))\n* define GPS Emulator 3.44 compatibility branch ([ed494f3](https://github.com/Mlkem/Morphe/commit/ed494f3079bbeda95b2113fdcb93101c91026202))\n* locate GPS Emulator 3.44 reset methods safely ([c401f26](https://github.com/Mlkem/Morphe/commit/c401f265a7d4341d781c412fe4cce97737f41098))",
+  "download_url": "https://github.com/Mlkem/Morphe/releases/download/v1.0.0-dev.70/patches-1.0.0-dev.70.mpp",
   "signature_download_url": "",
-  "version": "1.0.0-dev.69"
+  "version": "1.0.0-dev.70"
 }

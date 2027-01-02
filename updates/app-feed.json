@@ -202,7 +202,7 @@
     },
     "com.rosteam.gpsemulator": {
       "name": "GPS Emulator",
-      "revision": "65aaede3c6ad08be1bbbcb481198eb4c42ddaafec9ce3e801f101790600440e9",
+      "revision": "33d82c5e33e596886edcd83a6dcbd679ab3f82b6e12f001640c6181150ddc57f",
       "supportedVersions": [
         "3.44",
         "3.36"
@@ -249,9 +249,8 @@
       }
     }
   },
-  "generatedAt": "2027-01-02T12:18:56.337088+00:00",
-  "releaseUrl": "https://github.com/Mlkem/Morphe/releases/tag/v1.0.0-dev.69",
-  "releaseVersion": "1.0.0-dev.69",
-  "schema": 1,
-  "upstreamCheckedAt": "2027-01-02T12:19:40.277759+00:00"
+  "generatedAt": "2027-01-02T12:31:11.095894+00:00",
+  "releaseUrl": "https://github.com/Mlkem/Morphe/releases/tag/v1.0.0-dev.70",
+  "releaseVersion": "1.0.0-dev.70",
+  "schema": 1
 }

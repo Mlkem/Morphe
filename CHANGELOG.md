@@ -1,3 +1,11 @@
+## [1.0.0-dev.70](https://github.com/Mlkem/Morphe/compare/v1.0.0-dev.69...v1.0.0-dev.70) (2027-01-02)
+
+### 🐛 Bug Fixes
+
+* define GPS Emulator 3.44 compatibility branch ([a393f9e](https://github.com/Mlkem/Morphe/commit/a393f9e44b4f5d86f7dc7f42604d710b8cf96ec6))
+* define GPS Emulator 3.44 compatibility branch ([ed494f3](https://github.com/Mlkem/Morphe/commit/ed494f3079bbeda95b2113fdcb93101c91026202))
+* locate GPS Emulator 3.44 reset methods safely ([c401f26](https://github.com/Mlkem/Morphe/commit/c401f265a7d4341d781c412fe4cce97737f41098))
+
 ## [1.0.0-dev.69](https://github.com/Mlkem/Morphe/compare/v1.0.0-dev.68...v1.0.0-dev.69) (2027-01-02)
 
 ### 🐛 Bug Fixes
