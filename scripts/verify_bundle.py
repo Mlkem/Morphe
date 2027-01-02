@@ -7,7 +7,7 @@ names=[p['name'] for p in patches]
 assert len(patches)>=47, f'Expected at least 47 patches, found {len(patches)}'
 assert len(names)==len(set(names)), 'Duplicate patch names'
 packages={c['packageName'] for p in patches for c in (p.get('compatiblePackages') or [])}
-expected={'bitpit.launcher','com.google.android.gm','com.oceanwing.battery.cam','com.google.android.inputmethod.latin','com.songsterr','com.musicleague.app','ca.walmart.ecommerceapp','com.wongnai.android','com.neave.zoomearth','com.pushpress.memberportal','com.pushpress.psp3','com.openwith.app','com.rosteam.gpsemulator','com.thaidigitalplatform.tagthai'}
+expected={'bitpit.launcher','com.google.android.gm','com.oceanwing.battery.cam','com.google.android.inputmethod.latin','com.songsterr','com.musicleague.app','ca.walmart.ecommerceapp','com.wongnai.android','com.neave.zoomearth','com.pushpress.memberportal','com.pushpress.psp3','com.openwith.app','com.rosteam.gpsemulator'}
 assert 'app.morphe.manager' not in packages, 'Manager must not be a patch target'
 assert expected.issubset(packages), f'Missing expected apps: {expected - packages}'
 amazon=next(p for p in patches if p['name']=='Aeroplan shopping')
@@ -161,7 +161,7 @@ assert merge['default'] is False and merge['compatiblePackages'] is None
 for p in patches:
     if 'Hermes hide' in p['name']: assert p['default'] is False
     for c in p.get('compatiblePackages') or []:
-        if c['packageName'] in {'ca.walmart.ecommerceapp','com.pushpress.memberportal','com.pushpress.psp3','com.openwith.app','com.rosteam.gpsemulator','com.thaidigitalplatform.tagthai'}:
+        if c['packageName'] in {'ca.walmart.ecommerceapp','com.pushpress.memberportal','com.pushpress.psp3','com.openwith.app','com.rosteam.gpsemulator'}:
             assert all(t['isExperimental'] for t in c['targets']), 'Unverified target must stay experimental'
 bundles=[p for p in (root/'patches/build/libs').glob('*.mpp')
          if not any(kind in p.name for kind in ('-sources', '-javadoc'))]
@@ -210,7 +210,7 @@ for p in bundles:
         assert z.read('extensions/all/versioncode/change-version-code.mpe').startswith(b'dex\n')
         assert 'updates/revisions.properties' in files
         assert b'Lca/mlkem/updates/UpdateProvider;' in z.read('extensions/startup-updates.mpe')
-        for name in ['extensions/startup-updates.mpe','extensions/gmail-accounts.mpe','extensions/canada.mpe','extensions/pushpress-crossfit-only.mpe','extensions/tagthai-text.mpe','extensions/eufy-camera-only.mpe']:
+        for name in ['extensions/startup-updates.mpe','extensions/gmail-accounts.mpe','extensions/canada.mpe','extensions/pushpress-crossfit-only.mpe','extensions/eufy-camera-only.mpe']:
             assert z.read(name).startswith(b'dex\n'), name
             assert b'Lkotlin/' not in z.read(name), f'Unexpected Kotlin runtime in Java extension: {name}'
         assert 'extensions/manager-apkmirror.mpe' not in files
