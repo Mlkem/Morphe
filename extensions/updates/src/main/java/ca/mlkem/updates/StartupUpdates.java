@@ -8,6 +8,7 @@ import android.os.*;
 import java.io.*;
 import java.lang.ref.WeakReference;
 import java.net.*;
+import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.util.concurrent.*;
 import java.util.function.LongSupplier;
@@ -129,6 +130,7 @@ public final class StartupUpdates implements Application.ActivityLifecycleCallba
                     android.R.style.Theme_Material_Dialog_Alert : android.R.style.Theme_Material_Light_Dialog_Alert)
                     .setTitle(notice.title).setMessage(notice.message)
                     .setPositiveButton("Open Morphe", (d, w) -> openManager(activity))
+                    .setNeutralButton("Get APK", (d, w) -> openDownload(activity, notice.downloadUrl, packageName))
                     .setNegativeButton("Later", (d, w) -> {})
                     .setNeutralButton("Ignore this update", (d, w) ->
                             prefs.edit().putString("ignored", notice.key).apply()).create();
@@ -155,6 +157,21 @@ public final class StartupUpdates implements Application.ActivityLifecycleCallba
         }
     }
 
+    static void openDownload(Context context, String preferred, String packageName) {
+        String url = preferred;
+        if (url == null || url.isEmpty()) {
+            try { url = "https://www.apkmirror.com/?post_type=app_release&searchtype=apk&s=" +
+                    URLEncoder.encode(packageName, "UTF-8"); }
+            catch (Exception ignored) { url = "https://www.apkmirror.com/"; }
+        }
+        try { context.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url))); }
+        catch (RuntimeException ignored) {
+            try { context.startActivity(new Intent(Intent.ACTION_VIEW,
+                    Uri.parse("https://play.google.com/store/apps/details?id=" + packageName))); }
+            catch (RuntimeException ignoredAgain) {}
+        }
+    }
+
     @Override public void onActivityResumed(Activity activity) {
         current = new WeakReference<>(activity);
         main.postDelayed(this::check, 1500);
@@ -175,3 +192,4 @@ public final class StartupUpdates implements Application.ActivityLifecycleCallba
     @Override public void onActivityStopped(Activity activity) {}
     @Override public void onActivitySaveInstanceState(Activity activity, Bundle state) {}
 }
+
