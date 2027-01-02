@@ -1,3 +1,14 @@
+## [1.0.0-dev.69](https://github.com/Mlkem/Morphe/compare/v1.0.0-dev.68...v1.0.0-dev.69) (2027-01-02)
+
+### 🐛 Bug Fixes
+
+* remove orphaned TAGTHAi verifier lines ([6bd6aa3](https://github.com/Mlkem/Morphe/commit/6bd6aa37a3a9245233b4b5202d952f5023266283))
+* remove remaining TAGTHAi release checks ([860640e](https://github.com/Mlkem/Morphe/commit/860640e96565262e3f57199afd87e64015106453))
+* support GPS Emulator 3.44 build 344 ([c9d38df](https://github.com/Mlkem/Morphe/commit/c9d38df249989d0b6b3dcf2ac32a74d90bc02b82))
+* support GPS Emulator 3.44 build 344 ([63a7f05](https://github.com/Mlkem/Morphe/commit/63a7f0566c09bd1970c69bb7b5a429b69bc9863f))
+* support Open with build 24 ([5eea7f5](https://github.com/Mlkem/Morphe/commit/5eea7f5f2e6112394484765bc9d68fb3b2a802dd))
+* support Open with build 24 ([eeeb6bb](https://github.com/Mlkem/Morphe/commit/eeeb6bb0c8a008308ad81bfe178bb3ec18e40169))
+
 ## [1.0.0-dev.68](https://github.com/Mlkem/Morphe/compare/v1.0.0-dev.67...v1.0.0-dev.68) (2027-01-02)
 
 ### ✨ New Features

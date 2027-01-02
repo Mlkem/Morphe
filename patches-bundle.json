@@ -1,7 +1,7 @@
 {
-  "created_at": "2027-01-02T03:00:13",
-  "description": "## [1.0.0-dev.68](https://github.com/Mlkem/Morphe/compare/v1.0.0-dev.67...v1.0.0-dev.68) (2027-01-02)\n\n### ✨ New Features\n\n* add Amazon search contrast patch ([69c0360](https://github.com/Mlkem/Morphe/commit/69c03600808e5547a646de30dbec432080126705))\n* add APK download action to startup update notifier ([e544897](https://github.com/Mlkem/Morphe/commit/e544897ccc9ee98df35ad627fc131a7275b86c91))\n* add APK download action to startup update notifier ([77e10e8](https://github.com/Mlkem/Morphe/commit/77e10e828af92b6cc77d5a507cb5a8190aa77845))\n* fix Amazon search field contrast ([636c32c](https://github.com/Mlkem/Morphe/commit/636c32cb9bc52d1083e490b299fdd8222eb34361))\n\n### 🐛 Bug Fixes\n\n* add Niagara 1.16.43 to supported builds ([0041fcf](https://github.com/Mlkem/Morphe/commit/0041fcfe2702808f19a5dbe0b2d370a7ba6e26ff))\n* publish Niagara 1.16.43 build 1650 support ([f594b7e](https://github.com/Mlkem/Morphe/commit/f594b7e5a43676d183999faa0d69c8b16b0aa782))",
-  "download_url": "https://github.com/Mlkem/Morphe/releases/download/v1.0.0-dev.68/patches-1.0.0-dev.68.mpp",
+  "created_at": "2027-01-02T12:18:38",
+  "description": "## [1.0.0-dev.69](https://github.com/Mlkem/Morphe/compare/v1.0.0-dev.68...v1.0.0-dev.69) (2027-01-02)\n\n### 🐛 Bug Fixes\n\n* remove orphaned TAGTHAi verifier lines ([6bd6aa3](https://github.com/Mlkem/Morphe/commit/6bd6aa37a3a9245233b4b5202d952f5023266283))\n* remove remaining TAGTHAi release checks ([860640e](https://github.com/Mlkem/Morphe/commit/860640e96565262e3f57199afd87e64015106453))\n* support GPS Emulator 3.44 build 344 ([c9d38df](https://github.com/Mlkem/Morphe/commit/c9d38df249989d0b6b3dcf2ac32a74d90bc02b82))\n* support GPS Emulator 3.44 build 344 ([63a7f05](https://github.com/Mlkem/Morphe/commit/63a7f0566c09bd1970c69bb7b5a429b69bc9863f))\n* support Open with build 24 ([5eea7f5](https://github.com/Mlkem/Morphe/commit/5eea7f5f2e6112394484765bc9d68fb3b2a802dd))\n* support Open with build 24 ([eeeb6bb](https://github.com/Mlkem/Morphe/commit/eeeb6bb0c8a008308ad81bfe178bb3ec18e40169))",
+  "download_url": "https://github.com/Mlkem/Morphe/releases/download/v1.0.0-dev.69/patches-1.0.0-dev.69.mpp",
   "signature_download_url": "",
-  "version": "1.0.0-dev.68"
+  "version": "1.0.0-dev.69"
 }
