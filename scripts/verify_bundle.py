@@ -109,7 +109,7 @@ assert len(gps['compatiblePackages']) == 1
 gps_target=gps['compatiblePackages'][0]
 assert gps_target['packageName'] == 'com.rosteam.gpsemulator'
 assert [t['version'] for t in gps_target['targets']] == ['3.44', '3.36']
-assert all(t['minSdk'] == 29 for t in gps_target['targets'])
+assert [(t['version'], t['minSdk']) for t in gps_target['targets']] == [('3.44', 26), ('3.36', 29)]
 assert 'Enable Pro file-type handling' not in names, 'Do not restore the stale cross-version selection'
 openwith=next(p for p in patches if p['name']=='Enable Pro file-type handling (1.2.1 and 1.4 only)')
 assert openwith['default'] is False, 'Open with must remain opt-in'
