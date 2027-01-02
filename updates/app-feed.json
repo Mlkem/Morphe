@@ -2,8 +2,9 @@
   "apps": {
     "bitpit.launcher": {
       "name": "Niagara Launcher",
-      "revision": "bace75605c957ed6071c1607e60f373b0825f868bf8f26404e099f2117a0aaf1",
+      "revision": "36d11589adcf767b2e7cede2e577681b7a134692e927e9732e7a87bcb2d1d173",
       "supportedVersions": [
+        "1.16.43",
         "1.16.42",
         "1.16.41",
         "1.16.40",
@@ -29,7 +30,7 @@
     },
     "ca.walmart.ecommerceapp": {
       "name": "Walmart Canada",
-      "revision": "6f7845d9d724a767c5115105e46ca12e4d5716f60d8c57c37f0175d4342d8052",
+      "revision": "51b57cfa17eb20d397dafac8ac3b8079b5cdb682b50096c664229cc980dc830a",
       "supportedVersions": [
         "26.41.4",
         "26.41.3",
@@ -47,7 +48,7 @@
     },
     "com.amazon.mShop.android.shopping": {
       "name": "Amazon Shopping",
-      "revision": "213d615a6513456c5b3de7abac9f6479ca4ee2dbcb760f1e165c5e6d9905ac75",
+      "revision": "f29ec352feebf3339fc480d5074ec590961a9b4bb1a0a97e5dadaa2d0036beef",
       "supportedVersions": [
         "32.21.0.100",
         "32.20.2.100",
@@ -65,7 +66,7 @@
     },
     "com.google.android.gm": {
       "name": "Gmail",
-      "revision": "fd199737cfc424404a15c0ab9889261f3183faa7f1dd9ef1dc4379699c1d37b2",
+      "revision": "a49ee435c4531d99b64878f1b587e9811fffa8ecbdd7d4b55632119674fb2567",
       "supportedVersions": [
         "2026.10.26.1012468012.Release"
       ],
@@ -79,7 +80,7 @@
     },
     "com.google.android.inputmethod.latin": {
       "name": "Gboard",
-      "revision": "8e63d89358479a8c763710109830fc384aed5be72e8d400dda22286c151d4e6c",
+      "revision": "34965004808b23738fc3e487916bb45929b6188250595ea8d10707c76762d6de",
       "supportedVersions": [
         "18.8.4.1022711984-release-arm64-v8a",
         "18.8.3.1022711984-release-arm64-v8a",
@@ -99,7 +100,7 @@
     },
     "com.musicleague.app": {
       "name": "Music League",
-      "revision": "529d68f0ec2cfed77b4a4b2841d0865abfc49d2feab06991f3af45cfcded8431",
+      "revision": "a497db78957539ba720d0dd3833797bc849af430b701dd531d9161c351c3e972",
       "supportedVersions": [
         "1.4.9",
         "1.4.11",
@@ -116,7 +117,7 @@
     },
     "com.neave.zoomearth": {
       "name": "Zoom Earth",
-      "revision": "f06f6f6caaadb4a38c084ebcae3fabb2a1689761c3d001d77a261dffe96abd61",
+      "revision": "7b4cbb804c5490d67311d51ff70c626565d9f900093358c58795ebc9c6201008",
       "supportedVersions": [
         "6.3.3",
         "6.1"
@@ -132,7 +133,7 @@
     },
     "com.oceanwing.battery.cam": {
       "name": "Anker eufy",
-      "revision": "cc90e7d765e84c2265e6e352514d4f4468cdf8d030581d4d7ae0bfca91e6561b",
+      "revision": "cf1aa9d38f1b8a200058e2863f95ca2a2893dd2afc12d0099dc5daf87edc9715",
       "supportedVersions": [
         "6.1.50_33652",
         "6.1.40_33274",
@@ -151,7 +152,7 @@
     },
     "com.openwith.app": {
       "name": "Open With",
-      "revision": "f1f7823e2058a657ffc51ca014fb79fee125bf7fe20eaff936fff17cc907e8b9",
+      "revision": "a8f859a92cda195a8681703da3516b3c632bcca05386f835bd15cca9771fd3cf",
       "supportedVersions": [
         "1.5",
         "1.2.1",
@@ -166,7 +167,7 @@
     },
     "com.pushpress.memberportal": {
       "name": "PushPress Members",
-      "revision": "015d95f2dd77643a04836d7758020b49dec4432b89aee9b58a3b8f9079a4dfc5",
+      "revision": "257e93cf698274085cfdbee2828431705da19e4298f9c67a9188bafa459911bb",
       "supportedVersions": [
         "3.49.0",
         "3.48.0",
@@ -187,8 +188,9 @@
     },
     "com.pushpress.psp3": {
       "name": "PSP3",
-      "revision": "015d95f2dd77643a04836d7758020b49dec4432b89aee9b58a3b8f9079a4dfc5",
+      "revision": "257e93cf698274085cfdbee2828431705da19e4298f9c67a9188bafa459911bb",
       "supportedVersions": [
+        "3.49.0",
         "3.48.0"
       ],
       "upstream": {
@@ -200,7 +202,7 @@
     },
     "com.rosteam.gpsemulator": {
       "name": "GPS Emulator",
-      "revision": "b8fd3d70f77fbe55579b33cd78122bf0eee2dfd97527ec2cd9f1d563f5c7c4fc",
+      "revision": "03d2543c10bda8fad064d2c0cb45e000b4f256f8689760cde56619e3bdb9abad",
       "supportedVersions": [
         "3.44",
         "3.36"
@@ -216,7 +218,7 @@
     },
     "com.songsterr": {
       "name": "Songsterr",
-      "revision": "df9f53e555ac1ee274b0b4f3fbd3eb5f89fc4c1437054462f32fb23d196d7a97",
+      "revision": "24a24e403982c2b8dd52f9833aa5b60871b576b59d2cd4f287ef865ed2ae0c68",
       "supportedVersions": [
         "7.1.6"
       ],
@@ -231,9 +233,10 @@
     },
     "com.thaidigitalplatform.tagthai": {
       "name": "TAGTHAi",
-      "revision": "43a8f9f407dfe44ea89b400cb33f8a76c5202503afbc508166a0c0ab4dec570c",
+      "revision": "795044bb766411a6af617ffbe7e972990c280bea6ec47be2de9f588e21ad1f56",
       "supportedVersions": [
         "4.25.1",
+        "4.26.3",
         "4.26.2",
         "4.26.1"
       ],
@@ -248,7 +251,7 @@
     },
     "com.wongnai.android": {
       "name": "Wongnai",
-      "revision": "1c4ae5f68f0c044e9cd112998d7929a4abb15589f90cc0f4cc1d27a003b92c98",
+      "revision": "4f2d7b146ffe2bbb392481a17c6d45887598ef780ad73a2bd5c19fdbefe1782d",
       "supportedVersions": [
         "12.11.2",
         "12.11.1",
@@ -264,9 +267,8 @@
       }
     }
   },
-  "generatedAt": "2026-12-23T13:00:07.124127+00:00",
-  "releaseUrl": "https://github.com/Mlkem/Morphe/releases/tag/v1.0.0-dev.67",
-  "releaseVersion": "1.0.0-dev.67",
-  "schema": 1,
-  "upstreamCheckedAt": "2027-01-01T20:03:42.039385+00:00"
+  "generatedAt": "2027-01-02T03:00:29.803373+00:00",
+  "releaseUrl": "https://github.com/Mlkem/Morphe/releases/tag/v1.0.0-dev.68",
+  "releaseVersion": "1.0.0-dev.68",
+  "schema": 1
 }

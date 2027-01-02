@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-23T12:59:45",
-  "description": "## [1.0.0-dev.67](https://github.com/Mlkem/Morphe/compare/v1.0.0-dev.66...v1.0.0-dev.67) (2026-12-23)\n\n### 🐛 Bug Fixes\n\n* **eufy:** integrate verified 6.1.50 ARM64 hooks for the next collection build [skip ci] ([630b0ed](https://github.com/Mlkem/Morphe/commit/630b0edcf29545f3d8506626ca0ef38667dd2692))\n* publish Walmart Canada 26.41.4, Music League 2.0.0, PushPress Members 3.49.0, Anker eufy 6.1.50_33652 and optional update settings for GPS Emulator 3.44 and Open With 1.5 in the combined source ([308cbf6](https://github.com/Mlkem/Morphe/commit/308cbf6268e94364760bf2eac6d2541c8393cedf))",
-  "download_url": "https://github.com/Mlkem/Morphe/releases/download/v1.0.0-dev.67/patches-1.0.0-dev.67.mpp",
+  "created_at": "2027-01-02T03:00:13",
+  "description": "## [1.0.0-dev.68](https://github.com/Mlkem/Morphe/compare/v1.0.0-dev.67...v1.0.0-dev.68) (2027-01-02)\n\n### ✨ New Features\n\n* add Amazon search contrast patch ([69c0360](https://github.com/Mlkem/Morphe/commit/69c03600808e5547a646de30dbec432080126705))\n* add APK download action to startup update notifier ([e544897](https://github.com/Mlkem/Morphe/commit/e544897ccc9ee98df35ad627fc131a7275b86c91))\n* add APK download action to startup update notifier ([77e10e8](https://github.com/Mlkem/Morphe/commit/77e10e828af92b6cc77d5a507cb5a8190aa77845))\n* fix Amazon search field contrast ([636c32c](https://github.com/Mlkem/Morphe/commit/636c32cb9bc52d1083e490b299fdd8222eb34361))\n\n### 🐛 Bug Fixes\n\n* add Niagara 1.16.43 to supported builds ([0041fcf](https://github.com/Mlkem/Morphe/commit/0041fcfe2702808f19a5dbe0b2d370a7ba6e26ff))\n* publish Niagara 1.16.43 build 1650 support ([f594b7e](https://github.com/Mlkem/Morphe/commit/f594b7e5a43676d183999faa0d69c8b16b0aa782))",
+  "download_url": "https://github.com/Mlkem/Morphe/releases/download/v1.0.0-dev.68/patches-1.0.0-dev.68.mpp",
   "signature_download_url": "",
-  "version": "1.0.0-dev.67"
+  "version": "1.0.0-dev.68"
 }

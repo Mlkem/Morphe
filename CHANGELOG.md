@@ -1,3 +1,17 @@
+## [1.0.0-dev.68](https://github.com/Mlkem/Morphe/compare/v1.0.0-dev.67...v1.0.0-dev.68) (2027-01-02)
+
+### ✨ New Features
+
+* add Amazon search contrast patch ([69c0360](https://github.com/Mlkem/Morphe/commit/69c03600808e5547a646de30dbec432080126705))
+* add APK download action to startup update notifier ([e544897](https://github.com/Mlkem/Morphe/commit/e544897ccc9ee98df35ad627fc131a7275b86c91))
+* add APK download action to startup update notifier ([77e10e8](https://github.com/Mlkem/Morphe/commit/77e10e828af92b6cc77d5a507cb5a8190aa77845))
+* fix Amazon search field contrast ([636c32c](https://github.com/Mlkem/Morphe/commit/636c32cb9bc52d1083e490b299fdd8222eb34361))
+
+### 🐛 Bug Fixes
+
+* add Niagara 1.16.43 to supported builds ([0041fcf](https://github.com/Mlkem/Morphe/commit/0041fcfe2702808f19a5dbe0b2d370a7ba6e26ff))
+* publish Niagara 1.16.43 build 1650 support ([f594b7e](https://github.com/Mlkem/Morphe/commit/f594b7e5a43676d183999faa0d69c8b16b0aa782))
+
 ## [1.0.0-dev.67](https://github.com/Mlkem/Morphe/compare/v1.0.0-dev.66...v1.0.0-dev.67) (2026-12-23)
 
 ### 🐛 Bug Fixes

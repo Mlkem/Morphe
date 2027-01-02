@@ -148,7 +148,7 @@ provide privacy.
 ## Patch catalog
 
 <!-- PATCHES_START -->
-> **[v1.0.0-dev.67](https://github.com/Mlkem/Morphe/releases/tag/v1.0.0-dev.67)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;53 patches total
+> **[v1.0.0-dev.68](https://github.com/Mlkem/Morphe/releases/tag/v1.0.0-dev.68)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;54 patches total
 <details>
 <summary>📦 Zoom Earth&nbsp;&nbsp;•&nbsp;&nbsp;7 patches</summary>
 <br>
@@ -173,7 +173,7 @@ provide privacy.
 </details>
 
 <details>
-<summary>📦 Amazon Shopping&nbsp;&nbsp;•&nbsp;&nbsp;1 patch</summary>
+<summary>📦 Amazon Shopping&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
 <br>
 
 **Package name:** `com.amazon.mShop.android.shopping`
@@ -186,6 +186,7 @@ provide privacy.
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
 | [Aeroplan shopping](#aeroplan-shopping) | Opens the official Aeroplan referral in Amazon Shopping and shows when the link was sent. Drag the tracking bar in Amazon or web cart review. Tap it for referral details. Optional web review checks cart timing, categories and local order summaries. |  |
+| [Fix Amazon search text contrast](#fix-amazon-search-text-contrast) | Makes Amazon search text and hint text readable in both light and dark themes. |  |
 
 </details>
 
@@ -266,12 +267,12 @@ provide privacy.
 
 **🎯 Supported versions:**
 
-| 🧪&nbsp;1.16.42 | 🧪&nbsp;1.16.41 | 🧪&nbsp;1.16.40 | 🧪&nbsp;1.16.39 | 🧪&nbsp;1.16.38 | 🧪&nbsp;1.16.37 |
-| :---: | :---: | :---: | :---: | :---: | :---: |
+| 🧪&nbsp;1.16.43 | 🧪&nbsp;1.16.42 | 🧪&nbsp;1.16.41 | 🧪&nbsp;1.16.40 | 🧪&nbsp;1.16.39 | 🧪&nbsp;1.16.38 | 🧪&nbsp;1.16.37 |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
-| [Automatic app folders](#automatic-app-folders) | Automatically sorts newly installed apps into native Niagara folders in Favorites, then hides their separate app-list icons after saving. Ten local categories with live switches in Settings > Productivity > Auto folders. Includes sort-existing and restore controls. Unknown apps go to Other Apps. Preserves pinned favorites, manually hidden apps and other profiles. Niagara 1.16.37 through 1.16.42; phone testing pending. |  |
+| [Automatic app folders](#automatic-app-folders) | Automatically sorts newly installed apps into native Niagara folders in Favorites, then hides their separate app-list icons after saving. Ten local categories with live switches in Settings > Productivity > Auto folders. Includes sort-existing and restore controls. Unknown apps go to Other Apps. Preserves pinned favorites, manually hidden apps and other profiles. Niagara 1.16.37 through 1.16.43; phone testing pending. |  |
 | [Enable Niagara Pro](#enable-niagara-pro) | Enables local Pro features in Niagara Launcher 1.16.37. Works independently of Automatic app folders. Online services still require their normal account authorization. Phone testing pending. |  |
 | [Restore Niagara Pro membership](#restore-niagara-pro-membership) | Adds Restore Niagara Pro to Android’s Share menu for membership email links. Niagara verifies the original purchase. Supports Niagara 1.16.42 (1649), 1.16.41 (1647 and 1648), 1.16.40 (1646), 1.16.39 (1645) or 1.16.38 (1644). |  |
 
@@ -433,9 +434,9 @@ provide privacy.
 
 **🎯 Supported versions:**
 
-| 🧪&nbsp;3.48.0 |
-| :---: |
-| PSP3 build 1850606950. Signed-in Workouts testing pending. |
+| 🧪&nbsp;3.49.0 | 🧪&nbsp;3.48.0 |
+| :---: | :---: |
+| PSP3 build 1850708354. Signed-in Workouts testing pending. | PSP3 build 1850606950. Signed-in Workouts testing pending. |
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
