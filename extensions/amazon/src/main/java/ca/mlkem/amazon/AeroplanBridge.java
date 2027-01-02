@@ -6,6 +6,11 @@ import android.content.Intent;
 import android.content.pm.ShortcutInfo;
 import android.content.pm.ShortcutManager;
 import android.graphics.drawable.Icon;
+import android.graphics.Color;
+import android.content.res.Configuration;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.EditText;
 import java.util.Collections;
 
 /** Entry point injected into the tested Amazon MainActivity resume method. */
@@ -60,6 +65,31 @@ public final class AeroplanBridge {
         });
     }
 
+    /** Keeps Amazon's search query and hint readable when its theme background changes. */
+    public static void fixSearchContrast(Activity activity) {
+        if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;
+        activity.getWindow().getDecorView().post(() -> {
+            boolean dark = (activity.getResources().getConfiguration().uiMode &
+                    Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
+            int text = dark ? Color.WHITE : Color.BLACK;
+            int hint = dark ? 0xFFBDBDBD : 0xFF616161;
+            applySearchContrast(activity.getWindow().getDecorView(), text, hint);
+        });
+    }
+
+    private static void applySearchContrast(View view, int text, int hint) {
+        if (view instanceof EditText) {
+            EditText input = (EditText) view;
+            input.setTextColor(text);
+            input.setHintTextColor(hint);
+        }
+        if (view instanceof ViewGroup) {
+            ViewGroup group = (ViewGroup) view;
+            for (int i = 0; i < group.getChildCount(); i++)
+                applySearchContrast(group.getChildAt(i), text, hint);
+        }
+    }
+
     static void open(Activity activity, boolean start) {
         Intent intent = new Intent(activity, AeroplanActivity.class);
         intent.setAction(start ? AeroplanActivity.ACTION_START : AeroplanActivity.ACTION_SETTINGS);
@@ -93,3 +123,4 @@ public final class AeroplanBridge {
         }
     }
 }
+
