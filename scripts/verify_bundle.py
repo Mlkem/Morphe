@@ -109,7 +109,7 @@ tagthai=[p for p in patches if any(c['packageName']=='com.thaidigitalplatform.ta
 assert len(tagthai)==3
 for p in tagthai:
     assert not p['default']
-    assert [t['version'] for t in p['compatiblePackages'][0]['targets']]==(['4.26.2', '4.26.1', '4.25.1'] if p['name'] == 'Select TAGTHAi text' else ['4.25.1'])
+    assert [t['version'] for t in p['compatiblePackages'][0]['targets']]==(['4.26.3', '4.26.2', '4.26.1', '4.25.1'] if p['name'] == 'Select TAGTHAi text' else ['4.25.1'])
     assert all(t['minSdk']==28 and t['isExperimental'] for t in p['compatiblePackages'][0]['targets'])
 gps=next(p for p in patches if p['name']=='Enable GPS Emulator Pro')
 assert gps['default'] is False, 'GPS Emulator must remain opt-in'
