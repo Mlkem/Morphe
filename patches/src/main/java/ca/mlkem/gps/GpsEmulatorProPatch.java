@@ -44,8 +44,12 @@ public final class GpsEmulatorProPatch {
                     throw new IllegalArgumentException("Requires original GPS Emulator 3.36 (336) or 3.44 (344).");
 
                 MutableMethod startup = method(context, APP, "onCreate");
-                MutableMethod mainReset = method(context, MAIN, "deshabilitarPRO");
-                MutableMethod settingsReset = method(context, SETTINGS, "deshabilitarPRO");
+                MutableMethod mainReset = latest
+                    ? methodByPreferenceKeys(context, MAIN)
+                    : method(context, MAIN, "deshabilitarPRO");
+                MutableMethod settingsReset = latest
+                    ? methodByPreferenceKeys(context, SETTINGS)
+                    : method(context, SETTINGS, "deshabilitarPRO");
                 MutableMethodImplementation impl = startup.getImplementation();
                 List<? extends Instruction> ins = impl.getInstructions();
                 int insertion = -1;
@@ -110,6 +114,29 @@ public final class GpsEmulatorProPatch {
             if(m.getName().equals(name) && m.getReturnType().equals("V") &&
                 m.getParameterTypes().isEmpty() && m.getImplementation()!=null) matches.add(m);
         if(matches.size()!=1) throw new IllegalArgumentException("Expected one method: "+type+"->"+name);
+        return matches.get(0);
+    }
+
+    /** 3.44 renamed the reset methods; identify them by the complete verified preference set. */
+    private static MutableMethod methodByPreferenceKeys(BytecodePatchContext context, String type) {
+        Set<String> expected = new HashSet<>(Arrays.asList(
+            "noads", "launchonstop", "startlastlocation", "hidenotif",
+            "randomize", "numerofavoritos", "decimal_places"));
+        List<MutableMethod> matches = new ArrayList<>();
+        for (MutableMethod m : context.mutableClassDefBy(type).getMethods()) {
+            if (!"V".equals(m.getReturnType()) || !m.getParameterTypes().isEmpty() ||
+                m.getImplementation() == null) continue;
+            Set<String> strings = new HashSet<>();
+            for (Instruction item : m.getImplementation().getInstructions()) {
+                if (item instanceof ReferenceInstruction) {
+                    String ref = ((ReferenceInstruction)item).getReference().toString();
+                    if (expected.contains(ref)) strings.add(ref);
+                }
+            }
+            if (strings.containsAll(expected)) matches.add(m);
+        }
+        if (matches.size() != 1)
+            throw new IllegalArgumentException("Expected one GPS Pro reset method in " + type + "; found " + matches.size());
         return matches.get(0);
     }
 }
