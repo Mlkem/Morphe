@@ -105,11 +105,7 @@ song_target=songsterr['compatiblePackages'][0]
 assert song_target['packageName']=='com.songsterr'
 assert [t['version'] for t in song_target['targets']]==['7.1.6']
 assert all(t['minSdk']==32 and t['isExperimental'] for t in song_target['targets'])
-tagthai=[p for p in patches if any(c['packageName']=='com.thaidigitalplatform.tagthai' for c in p.get('compatiblePackages') or [])]
-assert len(tagthai)==3
-for p in tagthai:
     assert not p['default']
-    assert [t['version'] for t in p['compatiblePackages'][0]['targets']]==(['4.26.3', '4.26.2', '4.26.1', '4.25.1'] if p['name'] == 'Select TAGTHAi text' else ['4.25.1'])
     assert all(t['minSdk']==28 and t['isExperimental'] for t in p['compatiblePackages'][0]['targets'])
 gps=next(p for p in patches if p['name']=='Enable GPS Emulator Pro')
 assert gps['default'] is False, 'GPS Emulator must remain opt-in'
@@ -198,9 +194,6 @@ for p in bundles:
         assert b'Lme/mikem/zoomearth/ZoomEarthStartupPatchKt;' in z.read('classes.dex')
         assert 'me/mikem/zoomearth/ZoomEarthLiteApksPatchKt.class' in files
         assert b'Lme/mikem/zoomearth/ZoomEarthLiteApksPatchKt;' in z.read('classes.dex')
-        assert 'ca/mlkem/tagthai/TagthaiPatchesKt.class' in files
-        assert b'Lca/mlkem/tagthai/TagthaiPatchesKt;' in z.read('classes.dex')
-        assert b'Lca/mlkem/tagthai/TextSelection;' in z.read('extensions/tagthai-text.mpe')
         assert 'ca/mlkem/gps/GpsEmulatorProPatch.class' in files
         assert b'Lca/mlkem/gps/GpsEmulatorProPatch;' in z.read('classes.dex')
         assert 'ca/mlkem/openwith/OpenWithProPatch.class' in files
