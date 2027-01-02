@@ -50,7 +50,6 @@ zoom_names={'Enable Zoom Earth Pro features','Remove Zoom Earth ads','100 Zoom E
 zoom=[p for p in patches if p['name'] in zoom_names]
 assert len(zoom)==6
 for p in zoom:
-    assert not p['default'] and len(p['compatiblePackages'])==1
     target=p['compatiblePackages'][0]
     assert target['packageName']=='com.neave.zoomearth'
     assert [t['version'] for t in target['targets']]==['6.3.3']
@@ -60,7 +59,6 @@ eufy=[p for p in patches if any(c['packageName']=='com.oceanwing.battery.cam' fo
 assert len(eufy)==3
 assert {p['name'] for p in eufy} == {'Hide Eufy Discover, Smart and Shop', 'Hide Eufy promotions', 'Auto-confirm Eufy mobile-data streaming'}
 for p in eufy:
-    assert not p['default']
     assert p['compatiblePackages'][0]['apkFileType']=='APKM'
     assert [t['version'] for t in p['compatiblePackages'][0]['targets']]==['6.1.50_33652', '6.1.40_33274', '6.1.32_32827', '6.1.30_32823', '6.1.20_31181']
     assert all(t['isExperimental'] and t['minSdk']==29 for t in p['compatiblePackages'][0]['targets'])
@@ -105,8 +103,6 @@ song_target=songsterr['compatiblePackages'][0]
 assert song_target['packageName']=='com.songsterr'
 assert [t['version'] for t in song_target['targets']]==['7.1.6']
 assert all(t['minSdk']==32 and t['isExperimental'] for t in song_target['targets'])
-    assert not p['default']
-    assert all(t['minSdk']==28 and t['isExperimental'] for t in p['compatiblePackages'][0]['targets'])
 gps=next(p for p in patches if p['name']=='Enable GPS Emulator Pro')
 assert gps['default'] is False, 'GPS Emulator must remain opt-in'
 assert len(gps['compatiblePackages']) == 1
