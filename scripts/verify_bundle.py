@@ -27,7 +27,7 @@ assert wa['targets'][0]['versionCodes'] == {'ARM64_V8A': 26410415}
 niagara=next(p for p in patches if p['name']=='Automatic app folders')
 assert not niagara['default']
 assert niagara['compatiblePackages'][0]['packageName']=='bitpit.launcher'
-assert [t['version'] for t in niagara['compatiblePackages'][0]['targets']]==['1.16.43', '1.16.42', '1.16.41', '1.16.40', '1.16.39', '1.16.38', '1.16.37']
+assert [t['version'] for t in niagara['compatiblePackages'][0]['targets']]==['1.16.42', '1.16.41', '1.16.40', '1.16.39', '1.16.38', '1.16.37']
 assert niagara['compatiblePackages'][0]['targets'][0]['isExperimental']
 niagara_pro=next(p for p in patches if p['name']=='Enable Niagara Pro')
 assert niagara_pro['default'] is False and niagara_pro['options']==[]
@@ -40,7 +40,7 @@ restore = next(p for p in patches if p['name'] == 'Restore Niagara Pro membershi
 assert not restore['default'] and len(restore['compatiblePackages']) == 1
 restore_target = restore['compatiblePackages'][0]
 assert restore_target['packageName'] == 'bitpit.launcher'
-assert [(t['version'], t['isExperimental']) for t in restore_target['targets']] == [('1.16.43', True), ('1.16.42', True), ('1.16.41', True), ('1.16.40', True), ('1.16.39', True), ('1.16.38', True)]
+assert [(t['version'], t['isExperimental']) for t in restore_target['targets']] == [('1.16.42', True), ('1.16.41', True), ('1.16.40', True), ('1.16.39', True), ('1.16.38', True)]
 legacy_zoom=next(p for p in patches if p['name']=='Remove LiteAPKS nag')
 assert legacy_zoom['default'] is False, 'LiteAPKs popup patch must be opt-in'
 assert len(legacy_zoom['compatiblePackages']) == 1
@@ -93,7 +93,7 @@ assert len(pushpress['compatiblePackages']) == 2
 by_id = {c['packageName']: c for c in pushpress['compatiblePackages']}
 psp3 = by_id['com.pushpress.psp3']
 assert psp3['apkFileType'] == 'XAPK'
-assert [(t['version'], t['isExperimental']) for t in psp3['targets']] == [('3.49.0', True), ('3.48.0', True)]
+assert [(t['version'], t['isExperimental']) for t in psp3['targets']] == [('3.48.0', True)]
 pushpress_target=by_id['com.pushpress.memberportal']
 assert pushpress_target['packageName'] == 'com.pushpress.memberportal'
 assert pushpress_target['apkFileType'] == 'XAPK'
@@ -109,16 +109,17 @@ tagthai=[p for p in patches if any(c['packageName']=='com.thaidigitalplatform.ta
 assert len(tagthai)==3
 for p in tagthai:
     assert not p['default']
-    assert [t['version'] for t in p['compatiblePackages'][0]['targets']]==(['4.26.3', '4.26.2', '4.26.1', '4.25.1'] if p['name'] == 'Select TAGTHAi text' else ['4.25.1'])
+    assert [t['version'] for t in p['compatiblePackages'][0]['targets']]==(['4.26.2', '4.26.1', '4.25.1'] if p['name'] == 'Select TAGTHAi text' else ['4.25.1'])
     assert all(t['minSdk']==28 and t['isExperimental'] for t in p['compatiblePackages'][0]['targets'])
 gps=next(p for p in patches if p['name']=='Enable GPS Emulator Pro')
 assert gps['default'] is False, 'GPS Emulator must remain opt-in'
 assert len(gps['compatiblePackages']) == 1
 gps_target=gps['compatiblePackages'][0]
 assert gps_target['packageName'] == 'com.rosteam.gpsemulator'
-assert [t['version'] for t in gps_target['targets']] == ['3.36']
+assert [t['version'] for t in gps_target['targets']] == ['3.44', '3.36']
 assert all(t['minSdk'] == 29 for t in gps_target['targets'])
-openwith=next(p for p in patches if p['name']=='Enable Pro file-type handling')
+assert 'Enable Pro file-type handling' not in names, 'Do not restore the stale cross-version selection'
+openwith=next(p for p in patches if p['name']=='Enable Pro file-type handling (1.2.1 and 1.4 only)')
 assert openwith['default'] is False, 'Open with must remain opt-in'
 assert len(openwith['compatiblePackages']) == 1
 openwith_target=openwith['compatiblePackages'][0]
@@ -141,6 +142,9 @@ for package, version, code, file_type in [
     assert compat['apkFileType'] == file_type
     assert any(t['version'] == version and t['versionCodes'] == {'ARM64_V8A': code}
                and t['isExperimental'] for t in compat['targets']), (package, version)
+    if package == 'com.openwith.app':
+        assert any(t['version'] == version and 'Play Store update setting only' in (t.get('description') or '')
+                   for t in compat['targets']), 'Explain limited support in the 1.5 version picker'
 assert pushpress_target['targets'][0]['versionCodes'] == {'ARM64_V8A': 1850681661}
 native_banner=next(p for p in patches if p['name']=='Hide tab bar ad banner and reserved space')
 assert not native_banner['default']
@@ -216,3 +220,4 @@ for p in bundles:
         metadata=json.loads((root/'patches-list.json').read_text())
         assert f"Version: {metadata['version']}" in manifest, 'Bundle/catalog version mismatch'
 print(f'Verified {len(patches)} patches, {len(packages)} apps, plus universal merge-only.')
+
