@@ -111,13 +111,13 @@ assert gps_target['packageName'] == 'com.rosteam.gpsemulator'
 assert [t['version'] for t in gps_target['targets']] == ['3.44', '3.36']
 assert [(t['version'], t['minSdk']) for t in gps_target['targets']] == [('3.44', 26), ('3.36', 29)]
 assert 'Enable Pro file-type handling' not in names, 'Do not restore the stale cross-version selection'
-openwith=next(p for p in patches if p['name']=='Enable Pro file-type handling (1.2.1 and 1.4 only)')
+openwith=next(p for p in patches if p['name']=='Enable Pro file-type handling (1.2.1, 1.4 and 1.5)')
 assert openwith['default'] is False, 'Open with must remain opt-in'
 assert len(openwith['compatiblePackages']) == 1
 openwith_target=openwith['compatiblePackages'][0]
 assert openwith_target['packageName'] == 'com.openwith.app'
 assert [t['version'] for t in openwith_target['targets']] == ['1.2.1', '1.4', '1.5']
-assert all(t['minSdk'] == 32 for t in openwith_target['targets'])
+assert [(t['version'], t['minSdk']) for t in openwith_target['targets']] == [('1.2.1', 32), ('1.4', 32), ('1.5', 29)]
 playstore=next(p for p in patches if p['name']=='Disable Play Store updates')
 assert playstore['default'] is False, 'Play Store update blocker must be opt-in'
 assert playstore['compatiblePackages'] is None, 'Play Store update blocker must remain universal'
